@@ -1,0 +1,28 @@
+# The site and its papers. Everything a page shows comes from the records make fetch stores under records/<name>/
+# (the Zenodo records, the deposited PDF, the abstract's source at the release tag); this file only names them.
+site:
+  # Where Pages serves the site: every absolute address the pages carry starts here.
+  base: https://davidtswanson903.github.io/
+  # Google Search Console's verification file, as Google names it (googleXXXXXXXXXXXXXXXX.html), or null. The build
+  # writes it into site/ with the one line Google asks for.
+  google_verification_file: null
+
+papers:
+  # name: the paper's public name; its page is papers/<name>/ and its PDF papers/<name>/<name>.pdf, one stable
+  #   address across versions.
+  # record, repository_record: the paper's Zenodo record and its repository's, by DOI.
+  # file: the deposited PDF, by its name in the paper record.
+  # route: deposited (the site carries the deposited bytes) or scholar-copy (a copy built in the paper's repository
+  #   under its Scholar flag, for a PDF that fails one of Scholar's rules).
+  # source: the paper's public repository, the release tag, the file the paper was built from, and how the abstract
+  #   is marked in it (latex-abstract: the abstract environment).
+  - name: credit-not-integrity
+    record: 10.5281/zenodo.24825751
+    repository_record: 10.5281/zenodo.24825724
+    file: credit-not-integrity-v0.1.0.pdf
+    route: deposited
+    source:
+      repository: https://github.com/davidtswanson903/credit-not-integrity
+      tag: v0.1.0
+      file: paper/paper.tex
+      abstract: latex-abstract

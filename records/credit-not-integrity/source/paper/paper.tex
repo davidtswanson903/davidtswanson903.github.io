@@ -1,0 +1,1520 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% The PDF carries no date of its own: no creation or modification date, no trailer ID, and no pdfTeX banner or
+% included file's info, so two builds of the same source give the same bytes. pdfTeX's primitives; other engines
+% skip them.
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=-1 \fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Credit{,} not integrity: the rules on AI and authorship in research publishing},
+  pdfauthor={David T. Swanson},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Credit, not integrity: the rules on AI and authorship in research
+publishing}
+\author{David T. Swanson}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Rules on AI use in research papers are framed as matters of integrity,
+transparency and trust. This paper argues that the parts specific to AI
+track the producer, not the claim, and that what most of them regulate
+is credit, not the integrity they invoke. It reads five policies, from
+two editorial bodies and three large publishers, against one test: hold
+a claim and its checks fixed, change only who or what produced it, and
+see whether the rule's verdict moves. Each conclusion names the premises
+it uses. Every part specific to AI fails the test, and every criterion
+that passes bound authors before AI. Seven contradictions follow, mostly
+from the policies' own words, each a place where a rule framed as
+protecting the record turns on who produced the work. What the failing
+parts settle is who is listed and recognised for the work, and the costs
+fall on authors who disclose or lack standing. From two norms, like
+treatment for cases alike and the real reason for any burden, it finds
+these rules unfair and, since the reason they give fails the test,
+unethical to that extent. Venues owe authors their real reason before
+the work, a declared ranking where they ration reading, and like
+treatment; one arrangement that passes publishes the AI statement for
+readers and keeps it, with the authors' identities, from everyone who
+decides. The paper judges rules, not motives, and stops where a venue
+assesses the person or AI use is material to a result.
+\end{abstract}
+
+\setstretch{1.12}
+The paper is not an account of why the rules take their shape, a theory
+of who deserves credit, a case against accountability, or a challenge to
+how education assesses students. What it adds is the invariance test,
+the reading of five policies, seven contradictions drawn mostly from
+their own texts, the line between assessing a person and assessing a
+claim, a verdict resting on two stated norms, what venues owe, and an
+arrangement that passes the test.
+
+\section{Introduction}\label{sec-intro}
+
+A proof of the Riemann Hypothesis has been checked in Lean, a proof
+assistant that accepts nothing unless every step is valid (Lean FRO and
+Mathlib Initiative 2026). The Lean FRO and the Mathlib Initiative
+certified it and congratulated its author, Levent Alpöge, who credits
+Claude with key steps (Alpöge 2026). No one has yet explained in full
+why it works (Brynjolfsson et al.~2026). The check settled whether the
+proof holds. It left open who should be credited with it.
+
+Now take a paper whose every claim has been checked, produced entirely
+by an AI, with a statement that says so. Springer Nature's framework
+bans it, and with AI barred from authorship, that venue refuses the
+checked result along with the credit. In both cases the claims check.
+What differs is who or what produced the work. That bears on who is
+credited, not on what holds, and it is what the rules on AI turn on.
+
+The argument does not need a paper checked this fully. AI use in a step
+left closed is material (\hyperref[st-2.5]{Term 2.5}), and its
+disclosure is a report on method; elsewhere, provenance bears only on
+trust in the person, which readers stay free to weigh
+(\hyperref[sec-concessions]{§9}, \hyperref[sec-arrangement]{§11}).
+
+\protect\phantomsection\label{st-1.1}{\textbf{Claim 1.1 (Producer, not
+claim).}} Rules on AI and authorship track the producer, not the claim,
+and what most of them regulate is credit. \emph{Derived in
+\hyperref[sec-record]{§4} as \hyperref[st-4.8]{Conclusion 4.8}.}
+
+The policies present their rules on AI as guarding the integrity of the
+record, transparency and trust, and the paper takes them at their word.
+A rule that guards a property of the record should give the same verdict
+on a checked claim whoever or whatever produced it. Whether a rule does
+can be read off the policy, and reading it is how the paper derives the
+claim.
+
+Integrity has two senses here. The policies invoke the record's
+epistemic integrity, whether its claims hold, and the title sets credit
+against that sense. The integrity codes add attributional integrity,
+whether the record says truly who produced what (ALLEA 2023). Screening
+on the producer can serve only the second sense, and publishing the
+AI-use statement serves it fully (\hyperref[st-8.11]{Conclusion 8.11},
+\hyperref[sec-arrangement]{§11}).
+
+The paper then judges the rules against two norms, that cases alike be
+treated alike and that a burden come with its real reason, and finds
+them unfair and, since the reason they give fails the test, unethical to
+that extent (\hyperref[st-8.10]{Conclusion 8.10}).
+
+If the claim is right, six positions fall: (1) that a byline settles
+whether a claim holds (\hyperref[sec-method]{§2}), (2) that a rule
+guards integrity because it is named for it (\hyperref[sec-test]{§3}),
+(3) that AI is kept off bylines for reasons of knowledge
+(\hyperref[sec-record]{§4}), and, in \hyperref[sec-concessions]{§9}, (4)
+that an author must be able to reconstruct and defend each claim, (5)
+that accountability needs a byline, and (6) that education's frame
+transfers to publishing.
+
+\hyperref[sec-method]{Section 2} sets out the method and terms,
+\hyperref[sec-test]{§3} the test, and \hyperref[sec-record]{§4} runs it
+on five policies. Sections \hyperref[sec-contradictions]{5} to
+\hyperref[sec-verdict]{8} give the contradictions, where credit falls,
+who pays and the verdict; \hyperref[sec-concessions]{§9} marks where it
+stops, \hyperref[sec-similars]{§10} names the nearest work and
+\hyperref[sec-arrangement]{§11} gives an arrangement that passes.
+
+\section{Method and terms}\label{sec-method}
+
+The paper is set out like a mathematics paper rather than an essay:
+numbered premises, conclusions derived from them, and a verdict on
+rules. A premise is a policy's text, a statement from the terms, a
+general statement of fact, or one of two norms. Each conclusion names
+the premises and earlier conclusions it uses, so a reader who rejects
+one has to say which premise goes, and no conclusion rests on a later
+one.
+
+One test decides what a rule tracks: hold a claim and its checks fixed,
+change only the producer, and see whether the rule's verdict moves
+(\hyperref[sec-test]{§3}). It is run on five policies, two from bodies
+whose guidance journals adopt (COPE, ICMJE) (COPE 2018; ICMJE's FAQs)
+and three from large publishers (Elsevier, Springer Nature, Taylor \&
+Francis), read in their current texts and quoted in the repository
+(\hyperref[sec-record]{§4}). They are chosen as the texts journals most
+often answer to, by adoption or by ownership: the three publishers alone
+issued 23 per cent of 2025's journal articles (S59 in the repository).
+
+Cases and studies are chosen for the argument and enter only as support
+for premises, at the grade the verdict needs: that a cost can occur, not
+how large it is. Preprints and workshop papers are marked as such. The
+one systematic search is for work that anticipates the paper; in English
+and weighted to 2023 to 2026, it is recorded in the repository with what
+it did not reach, and \hyperref[sec-similars]{§10} reports what it
+found. The repository also holds the quoted texts and every number taken
+from a source, so each premise can be checked against its source.
+
+The paper's own commitments are two norms, stated in
+\hyperref[sec-verdict]{§8}: like treatment for cases alike, and the real
+reason for a burden. Everything else it uses is a text, a definition or
+a fact. Concessions mark where the verdict stops
+(\hyperref[sec-concessions]{§9}), consequences are stated and not
+argued, and objections are met where they land and listed in an index.
+
+The paper hedges no conclusion, because a hedge cannot change what
+follows. A \emph{may} adds no premise and removes none, so where a
+premise is uncertain, the uncertainty is stated at that premise, where
+it can be checked. Without a hedge, a conclusion claims its stated
+domain, not a universal law; hedged until it could not be wrong, it
+would claim nothing. The author answers for the argument as it stands
+(\hyperref[st-2.3]{Term 2.3}), and it is stated so that it can be wrong
+and a reader who finds it wrong can say where.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{../figures/figure-1.pdf}
+\caption{The argument's main lines. Each arrow runs from a statement to one that names it in its \emph{From} line: from soundness through the test to the record's failure and the claim, and from the two norms, shaded, through the routes by which a rule settles credit at the gate and the two kinds of unfairness to the verdict, drawn in bold. Rectangles are premises, ellipses conclusions and the diamond the test. The full dependency graph, every statement and every arrow, is in the repository.}
+\label{fig-graph}
+\end{figure}
+
+The argument runs on six terms, each fixed here once and used in one
+sense throughout.
+
+\protect\phantomsection\label{st-2.1}{\textbf{Term 2.1 (Credit).}}
+Recognition conferred on persons or groups for a contribution, by
+readers through citation and use and by venues through acceptance, which
+committees count; the byline names who may receive it, and its worth
+varies with the holder and with the purpose of whoever confers it.
+
+\protect\phantomsection\label{st-2.2}{\textbf{Term 2.2 (Knowledge).}}
+What holds of a claim, settled by checking the claim.
+
+On this term, a criterion that is not a check does not settle knowledge,
+so part of the claim holds by definition. Its substance is that the
+criteria failing the test move with the producer, and that most are
+better explained as settling credit than as managing the risk that a
+claim is false (\hyperref[sec-record]{§4}, \hyperref[sec-verdict]{§8}).
+
+\protect\phantomsection\label{st-2.3}{\textbf{Term 2.3 (Producer).}} Who
+or what generated a work's text, analysis or steps, as distinct from the
+person who submits the work and answers for it.
+
+\protect\phantomsection\label{st-2.4}{\textbf{Term 2.4 (Standing).}} An
+author's position as it shows at submission: affiliation, credential,
+prominence.
+
+\protect\phantomsection\label{st-2.5}{\textbf{Term 2.5 (Material use).}}
+AI use in a step that a result rests on and that the paper leaves
+closed, so that no reader can re-run or inspect it; use in an open step
+is immaterial.
+
+AI that codes interview data the authors cannot release is material use;
+AI that polishes the prose is not.
+
+\protect\phantomsection\label{st-2.6}{\textbf{Term 2.6 (Aim).}} What a
+venue exists to assess: a claim, where its aim is knowledge, or a
+person, as in certification or craft.
+
+\protect\phantomsection\label{st-2.7}{\textbf{Premise 2.7 (Soundness).}}
+A claim's soundness does not depend on who produced it. \emph{From}
+\hyperref[st-2.2]{Term 2.2}. \emph{Support:} the 2012 Higgs papers
+(ATLAS Collaboration 2012; CMS Collaboration 2012); the Riemann proof
+(Brynjolfsson et al.~2026); universalism (Merton 1942).
+
+\protect\phantomsection\label{st-2.8}{\textbf{Premise 2.8 (Byline).}}
+The byline is a ledger kept for people and the record's only slot for
+authorship credit; acknowledgements and contributor statements record
+other credit. \emph{Support:} Alpöge's certified proof (Alpöge 2026;
+Lean FRO and Mathlib Initiative 2026); ICMJE's own text, which says
+authorship confers credit.
+
+\protect\phantomsection\label{st-2.9}{\textbf{Premise 2.9 (Byline
+conventions).}} Fields order the byline by conventions that differ from
+one field to the next and say nothing about whether a claim holds.
+\emph{Support:} author order by field (American Mathematical Society
+2004; Waltman 2012; Tscharntke et al.~2007); the 2012 Higgs papers
+(ATLAS Collaboration 2012; CMS Collaboration 2012).
+
+\protect\phantomsection\label{st-2.10}{\textbf{Conclusion 2.10 (What
+byline rules settle).}} A rule about who may stand on the byline settles
+who is credited and who answers, not whether a claim holds. \emph{From}
+\hyperref[st-2.1]{Term 2.1}, \hyperref[st-2.2]{Term 2.2},
+\hyperref[st-2.8]{Premise 2.8}.
+
+\protect\phantomsection\label{st-2.11}{\textbf{Conclusion 2.11 (The
+byline settles no claim).}} A byline does not settle whether a claim
+holds; where it works as evidence, it stands in for a check no one ran.
+\emph{From} \hyperref[st-2.7]{Premise 2.7}, \hyperref[st-2.9]{Premise
+2.9}.
+
+A byline, in short, is a record of people: who may be credited and who
+answers for the work. It does not record whether the claims hold, which
+only checking them settles.
+
+\section{The test}\label{sec-test}
+
+Springer Nature's framework opens its list of banned uses with passing
+off AI-generated hypotheses, analyses or conclusions as human-derived. A
+conclusion passed off in that way is as true or as false as it was
+before; what has changed is whom it is attributed to. The rule's wording
+shows what it guards. This section turns that reading into a test, sized
+for a reviewer: it runs on any criterion by reading the policy, with
+nothing to measure.
+
+\protect\phantomsection\label{st-3.1}{\textbf{Test 3.1 (Invariance).}} A
+rule that protects a property of the record gives the same verdict when
+only the producer changes. Hold a claim and its checks fixed and change
+only who or what produced it: a criterion whose verdict changes tracks
+the producer, and one whose verdict stays tracks the claim. It is
+decisive where the checks are complete or the producer carries no
+information about what they leave unchecked; elsewhere a moving verdict
+can also track evidence, as \hyperref[sec-concessions]{§9} grants.
+\emph{From} \hyperref[st-2.7]{Premise 2.7}.
+
+Running the test takes one reading. Take a criterion, picture the same
+checked claim submitted twice, once produced by a person and once by an
+AI, and ask whether the criterion's verdict differs. If it does, the
+criterion concerns the producer, whatever its name. A criterion's
+verdict is whatever it decides: whether the work is accepted, whether a
+use is permitted, or who may be listed.
+
+\protect\phantomsection\label{st-3.2}{\textbf{Premise 3.2 (Checks settle
+truth).}} A check settles whether a claim holds and leaves open who may
+be credited for it. \emph{Support:} the Riemann proof (Brynjolfsson et
+al.~2026); Alpöge's certified proof (Lean FRO and Mathlib Initiative
+2026); the formal proof of the Kepler conjecture (Hales et al.~2017).
+
+\protect\phantomsection\label{st-3.3}{\textbf{Premise 3.3 (Credential as
+evidence).}} A credential is good evidence of training, and its absence
+is weak evidence of none. \emph{Support:} Ramanujan (O'Connor and
+Robertson 1998); signalling (Spence 1973).
+
+\protect\phantomsection\label{st-3.4}{\textbf{Premise 3.4 (Passing
+off).}} The first use Springer Nature's framework bans is passing off
+AI-generated hypotheses, analyses or conclusions as human-derived.
+\emph{Source:} Springer Nature's framework.
+
+\protect\phantomsection\label{st-3.5}{\textbf{Premise 3.5 (Checks on AI
+output).}} ICMJE asks authors to review and edit AI output, which can be
+incorrect, incomplete or biased, and Taylor \& Francis requires rigorous
+revision of generated text; both apply to AI output alone.
+\emph{Source:} ICMJE; Taylor \& Francis.
+
+\protect\phantomsection\label{st-3.6}{\textbf{Premise 3.6 (Prior
+bans).}} Elsevier and Springer Nature bar fabricated data, results or
+references, and Taylor \& Francis bars generative AI from creating or
+manipulating research outputs. \emph{Source:} the three policies.
+
+\protect\phantomsection\label{st-3.7}{\textbf{Premise 3.7 (Cost of
+standing).}} An author's standing can change the verdict on the same
+content. \emph{Support:} Peters and Ceci (1982); Huber et al.~(2022);
+S60 in the repository.
+
+\protect\phantomsection\label{st-3.8}{\textbf{Premise 3.8 (Runs on
+reviewers).}} The test has been run on reviewers, with standing varied
+and with disclosure varied. \emph{Support:} Huber et al.~(2022); Leysen
+et al.~(2026, preprint); S61 in the repository.
+
+\protect\phantomsection\label{st-3.9}{\textbf{Premise 3.9 (Apparatus
+error).}} Any apparatus a paper relies on can return wrong output.
+\emph{Support:} the Reinhart--Rogoff spreadsheet (Herndon, Ash and
+Pollin 2014); gene names converted by spreadsheets (Ziemann et
+al.~2016); fMRI software (Eklund et al.~2016).
+
+\protect\phantomsection\label{st-3.10}{\textbf{Conclusion 3.10 (The
+witness).}} The passing-off rule moves a conclusion's attribution and
+leaves its truth where it was. \emph{From} \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-3.4]{Premise 3.4}, \hyperref[st-2.7]{Premise 2.7}.
+
+Two limit cases show what the test separates. In the Riemann proof the
+check is complete, so the claim's truth is fixed, and credit is still
+open. Ramanujan had no degree; two eminent mathematicians returned his
+manuscripts without comment, and Hardy, who at first suspected a fraud,
+worked through them with Littlewood (O'Connor and Robertson 1998; Snow
+in Hardy 1967). A gate that asked for the credential would have turned
+the work away, and what the credential stood in for was the check that
+Hardy ran and the others did not.
+
+\protect\phantomsection\label{st-3.11}{\textbf{Conclusion 3.11 (Checked
+claims).}} Under the test, a checked claim's truth is fixed, and only
+who may take credit for it waits on an explanation. \emph{From}
+\hyperref[st-3.1]{Test 3.1}, \hyperref[st-3.2]{Premise 3.2}.
+
+\protect\phantomsection\label{st-3.12}{\textbf{Conclusion 3.12
+(Credential gates).}} A gate that requires a credential turns away
+training that lacks one, and the test catches it when standing is what
+varies. \emph{From} \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-3.3]{Premise 3.3}, \hyperref[st-3.7]{Premise 3.7}.
+
+\protect\phantomsection\label{st-3.13}{\textbf{Conclusion 3.13 (Checks
+on AI output alone).}} A check applied only to AI output fails the test
+even when its object is accuracy, since the same claim from a person
+need not meet it. \emph{From} \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-3.5]{Premise 3.5}.
+
+A rule that assigns checks by producer varies the checks instead of
+holding them fixed. It allocates scrutiny, which is rationing, and it is
+legitimate on \hyperref[sec-verdict]{§8}'s terms for rationing: a
+declared reason and a declared ranking (\hyperref[st-8.14]{Conclusion
+8.14}, \hyperref[st-8.15]{Conclusion 8.15}).
+
+\protect\phantomsection\label{st-3.14}{\textbf{Conclusion 3.14 (What
+passes predates AI).}} In the five policies, the criteria that pass the
+test bound people before AI and need no AI rule, so their parts specific
+to AI concern credit and the person, or assign checks by producer.
+\emph{From} \hyperref[st-3.6]{Premise 3.6},
+\hyperref[st-3.13]{Conclusion 3.13}.
+
+This is the section's main result. In the five policies, what passes the
+test was already required of everyone, and what is new in their rules on
+AI is what fails it.
+
+The test has already been run on reviewers, by others and for other
+reasons. Peters and Ceci (1982) resubmitted published papers under
+invented names and institutions; most went unrecognised, and most of
+those were rejected. Huber and colleagues (2022) sent one paper out
+under a Nobel laureate's name, a junior author's or no name, and
+reviewers' verdicts moved with the name. Leysen and colleagues (2026)
+held submissions fixed and varied only the AI-use statement.
+
+\protect\phantomsection\label{st-3.15}{\textbf{Conclusion 3.15
+(Reviewers).}} The test runs on reviewers as on rules. \emph{From}
+\hyperref[st-3.1]{Test 3.1}, \hyperref[st-3.8]{Premise 3.8}.
+
+\protect\phantomsection\label{st-3.16}{\textbf{Conclusion 3.16 (What
+would refute the claim).}} The claim fails for any rule on AI whose
+criteria survive the test while it still excludes AI-assisted work; such
+a rule regulates knowledge, and the claim is scoped to the rest.
+\emph{From} \hyperref[st-3.1]{Test 3.1}.
+
+Springer Nature's expectation against outputs no one can verify shows
+what such a rule looks like: it tracks verifiability, the property
+\hyperref[st-2.5]{Term 2.5} uses, and fails the test only because it is
+confined to AI.
+
+\protect\phantomsection\label{st-3.17}{\textbf{Conclusion 3.17 (Named
+for integrity).}} A rule does not guard integrity because it is named
+for it; its verdict shows what it guards. \emph{From}
+\hyperref[st-3.1]{Test 3.1}.
+
+\textbf{Objection.} AI output is unreliable, so it needs extra scrutiny.
+\textbf{Reply.} Stated of all AI output, the claim holds of every
+apparatus a paper relies on, which is why output is checked whatever
+produced it. It also assumes the author cannot correct what the AI
+returns, when checking and correcting an apparatus's output is ordinary
+work. Unreliability shows in claims, which are checked whoever made
+them; fabricated data and references were already barred for everyone.
+\emph{Uses} \hyperref[st-3.9]{Premise 3.9}, \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-3.6]{Premise 3.6}, \hyperref[st-3.13]{Conclusion 3.13}.
+
+\textbf{Objection.} Conflict-of-interest and funding disclosures are
+about the producer too. \textbf{Reply.} They pass the test, since they
+tell readers about steps no one can check, such as selection, funding
+and what went unreported, and leave the verdict on a checked claim
+alone. \emph{Uses} \hyperref[st-3.1]{Test 3.1}.
+
+\section{The record}\label{sec-record}
+
+\input{../tables/table-1.tex}
+
+Table 1 sets the five policies side by side: what each asks of AI use,
+what kind of criterion each part is and what it does, and whether it
+survives the test, with the passages quoted and dated in the repository.
+COPE and ICMJE bar AI from the byline and ask for disclosure without
+prohibiting AI-produced content, so for them the verdict that moves is
+who may be listed; the three publishers also restrict what AI may
+produce.
+
+\protect\phantomsection\label{st-4.1}{\textbf{Premise 4.1 (COPE).}} No
+AI author, since a tool cannot take responsibility for the work;
+disclose which tool was used and how. \emph{Source:} COPE (2023).
+
+\protect\phantomsection\label{st-4.2}{\textbf{Premise 4.2 (ICMJE).}} No
+AI author, since a tool cannot be responsible for accuracy, integrity
+and originality; review and edit AI output. \emph{Source:} ICMJE.
+
+\protect\phantomsection\label{st-4.3}{\textbf{Premise 4.3 (Elsevier).}}
+The manuscript must reflect the authors' own analysis, interpretation,
+insights and ideas, with no sections generated without the author's
+intellectual contribution. \emph{Source:} Elsevier.
+
+\protect\phantomsection\label{st-4.4}{\textbf{Premise 4.4 (Taylor \&
+Francis).}} No text or code generation without rigorous revision, and
+content created by the author; no first draft of a manuscript or of any
+section by generative AI, nor any use that creates or concludes the
+argument; tool, version, use and reason disclosed, with the tool's terms
+of use checked and full responsibility taken for the whole content.
+\emph{Source:} Taylor \& Francis's policy and guidance.
+
+\protect\phantomsection\label{st-4.5}{\textbf{Premise 4.5 (Springer
+Nature on judgement).}} AI may support but not replace scholarly
+judgement, which must be demonstrable where AI use is evaluative or
+interpretive. \emph{Source:} Springer Nature's framework.
+
+\protect\phantomsection\label{st-4.6}{\textbf{Conclusion 4.6 (The record
+fails the test).}} Each of the five fails the test in every part
+specific to AI, and each failing part is of one of four kinds:
+attribution, who answers, the person's conduct, or checks assigned by
+producer. \emph{From} \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-4.1]{Premises 4.1 to 4.5}.
+
+\protect\phantomsection\label{st-4.7}{\textbf{Conclusion 4.7 (No reason
+of knowledge).}} AI is not kept off bylines for reasons of knowledge;
+the stated reason is accountability, which concerns who answers, not
+what holds. \emph{From} \hyperref[st-4.1]{Premise 4.1},
+\hyperref[st-4.2]{Premise 4.2}, \hyperref[st-2.10]{Conclusion 2.10}.
+
+\protect\phantomsection\label{st-4.8}{\textbf{Conclusion 4.8 (Claim
+1.1).}} In the five policies read here, rules on AI and authorship track
+the producer, not the claim, and what most of them regulate is credit.
+\emph{From} \hyperref[st-4.6]{Conclusion 4.6},
+\hyperref[st-3.14]{Conclusion 3.14}, \hyperref[st-2.10]{Conclusion
+2.10}.
+
+Read part by part, the five policies settle who answers, whose analysis
+a paper is, how its results are attributed, and which checks it receives
+because of who produced it, and none of their parts specific to AI
+settles whether a claim holds. With the claim derived, the paper turns
+from what the rules track to what their own texts commit them to.
+
+\section{Contradictions}\label{sec-contradictions}
+
+Springer Nature's first core expectation holds that accountability
+cannot be transferred, and its banned tier lists responsibility
+delegated to AI, peer review handed to a model among it. If
+accountability stays with the reviewer whatever the AI did, the ban
+cannot rest on accountability, and something else must carry it. That is
+the first of seven contradictions this section derives, each an instance
+of the test. A contradiction here is a place where a rule framed as
+protecting the record turns on who produced the work, not two passages
+that cannot both hold. Each concludes no more than its premises allow,
+so a reader who rejects a conclusion has to reject a premise, and a
+policy states most of them.
+
+\subsection*{Responsibility}\label{responsibility}
+\addcontentsline{toc}{subsection}{Responsibility}
+
+\protect\phantomsection\label{st-5.1}{\textbf{Premise 5.1
+(Accountability stays human).}} Springer Nature's first core expectation
+holds that human accountability cannot be transferred. \emph{Source:}
+Springer Nature's framework.
+
+\protect\phantomsection\label{st-5.2}{\textbf{Premise 5.2 (Delegation
+banned).}} Its banned tier lists responsibility delegated to AI, with
+two examples: authorship or accountability assigned to an AI, and peer
+review delegated to a language model. \emph{Source:} Springer Nature's
+framework.
+
+\protect\phantomsection\label{st-5.3}{\textbf{Conclusion 5.3
+(Responsibility).}} The first example rests on accountability, which
+bound authors before AI, and passes the test, since a person answers
+whoever produced the work. The second does not: a reviewer who hands the
+review to a model still holds accountability, so the ban cannot rest on
+it, and what remains is who did the judging, which is production, the
+thing credit rewards. \emph{From} \hyperref[st-5.1]{Premise 5.1},
+\hyperref[st-5.2]{Premise 5.2}, \hyperref[st-3.1]{Test 3.1}.
+
+\subsection*{Purpose}\label{purpose}
+\addcontentsline{toc}{subsection}{Purpose}
+
+The framework says it exists to preserve the integrity of the record,
+yet its verdict on a checked paper moves with the producer.
+
+\protect\phantomsection\label{st-5.4}{\textbf{Premise 5.4 (Integrity of
+the record).}} The framework supports AI use that preserves the
+integrity of the scholarly record. \emph{Source:} Springer Nature's
+framework.
+
+\protect\phantomsection\label{st-5.5}{\textbf{Premise 5.5 (Judgement not
+replaced).}} The framework's core expectations forbid AI from replacing
+scholarly judgement, and its red column covers AI that replaces
+scholarly judgement as well as AI use that lacks transparency.
+\emph{Source:} Springer Nature's framework. \emph{Support:} the
+constructed all-AI paper.
+
+\protect\phantomsection\label{st-5.6}{\textbf{Premise 5.6 (No AI
+author).}} AI is barred from authorship. \emph{Source:} COPE; ICMJE;
+Springer Nature.
+
+\protect\phantomsection\label{st-5.7}{\textbf{Conclusion 5.7 (A checked
+paper refused).}} The framework refuses a fully disclosed paper that the
+AI did entirely, though every claim checks, and with AI barred from
+authorship, the checked result is refused by that venue along with the
+credit. \emph{From} \hyperref[st-5.5]{Premise 5.5},
+\hyperref[st-5.6]{Premise 5.6}.
+
+\protect\phantomsection\label{st-5.8}{\textbf{Conclusion 5.8
+(Purpose).}} The refusal turns on who produced the paper and on nothing
+in its claims, so the framework fails the test on the property it says
+it exists to preserve. \emph{From} \hyperref[st-5.4]{Premise 5.4},
+\hyperref[st-5.7]{Conclusion 5.7}, \hyperref[st-2.7]{Premise 2.7},
+\hyperref[st-3.1]{Test 3.1}.
+
+\textbf{Objection.} The paper the AI did entirely is hypothetical.
+\textbf{Reply.} A rule is judged by what it would decide, and the case
+is not far off: the Riemann proof is a checked result whose author
+credits the AI with key steps. \emph{Uses} \hyperref[st-3.2]{Premise
+3.2}, \hyperref[st-5.7]{Conclusion 5.7}.
+
+\subsection*{Method}\label{method}
+\addcontentsline{toc}{subsection}{Method}
+
+The framework files AI use under method, then asks for declarations of
+uses that bear on no result.
+
+\protect\phantomsection\label{st-5.9}{\textbf{Premise 5.9 (The methods
+section).}} Springer Nature gives two answers on where AI use is
+recorded: research use in the methods section and manuscript preparation
+in an AI use declaration, or, in its answer on AI authorship, any use in
+the methods section or its equivalent. \emph{Source:} Springer Nature's
+framework.
+
+\protect\phantomsection\label{st-5.10}{\textbf{Premise 5.10 (Copy
+editing declared).}} AI-assisted copy editing should be declared.
+\emph{Source:} Springer Nature's framework.
+
+\protect\phantomsection\label{st-5.11}{\textbf{Premise 5.11 (What a
+methods section records).}} A methods section records what bears on the
+results, which copy editing does not. \emph{Support:} ICMJE's
+recommendations for the Methods section.
+
+\protect\phantomsection\label{st-5.12}{\textbf{Premise 5.12 (Terms of
+use).}} Disclosure also serves compliance with a tool's terms.
+\emph{Source:} Elsevier.
+
+\protect\phantomsection\label{st-5.13}{\textbf{Conclusion 5.13
+(Method).}} The declaration cannot be both a report on method and a
+declaration of immaterial use, and Springer Nature's own answers
+disagree on which it is. On either answer, where use is immaterial,
+disclosure serves credit and compliance, and none of its purposes
+concerns the claims. \emph{From} \hyperref[st-5.9]{Premises 5.9 to
+5.12}.
+
+\subsection*{Grounds}\label{grounds}
+\addcontentsline{toc}{subsection}{Grounds}
+
+ICMJE lists the grounds editorial decisions rest on, so it can be asked
+which of them a producer could change.
+
+\protect\phantomsection\label{st-5.14}{\textbf{Premise 5.14 (Grounds for
+decisions).}} Editorial decisions rest on a manuscript's relevance to
+the journal and on its originality, quality and contribution, and
+grounds unrelated to quality, such as suitability, are admitted.
+\emph{Source:} ICMJE.
+
+\protect\phantomsection\label{st-5.15}{\textbf{Conclusion 5.15
+(Grounds).}} With the claims checked, the producer changes none of
+quality, contribution or originality read as novelty, so a refusal on
+the producer can rest only on suitability, a preference of the venue, or
+on originality as the authors' own work, which is attribution, while the
+policies give the integrity of the record. \emph{From}
+\hyperref[st-5.14]{Premise 5.14}, \hyperref[st-2.7]{Premise 2.7},
+\hyperref[st-5.4]{Premise 5.4}.
+
+\subsection*{Verification}\label{verification}
+\addcontentsline{toc}{subsection}{Verification}
+
+A requirement that judgement be demonstrable is only as good as the
+means of demonstrating it, and after the fact, by present means, there
+are none.
+
+\protect\phantomsection\label{st-5.16}{\textbf{Premise 5.16 (Production
+unverifiable).}} By present means, how a paper's text was produced
+cannot be shown after the fact: Taylor \& Francis requires records only
+of AI used in methods, reviews and plain-language summaries, Elsevier
+asks authors to keep a record of AI used in preparing the manuscript,
+and Springer Nature asks that prompts and usage dates be declared, but
+each record is the author's own; and detection fails on rewritten text
+and misreads non-native English writing as generated. \emph{Source:}
+Taylor \& Francis's guidance; Elsevier; Springer Nature's framework.
+\emph{Support:} Weber-Wulff et al.~(2023); Liang et al.~(2023); S62 in
+the repository.
+
+\protect\phantomsection\label{st-5.17}{\textbf{Premise 5.17 (Standing
+fills the gap).}} Where those who decide cannot verify what a
+requirement asks of an author, the author's standing can settle it for
+them. \emph{Support:} Peters and Ceci (1982); Huber et al.~(2022).
+
+\protect\phantomsection\label{st-5.18}{\textbf{Conclusion 5.18
+(Verification).}} Springer Nature's requirement that judgement be
+demonstrable is met by presumption: a credential stands in for the
+demonstration and its absence for the failure, so the same unknowable
+fact is settled for the insider and against the outsider, and the rule
+tracks standing. \emph{From} \hyperref[st-4.5]{Premise 4.5},
+\hyperref[st-5.16]{Premise 5.16}, \hyperref[st-5.17]{Premise 5.17},
+\hyperref[st-3.3]{Premise 3.3}.
+
+\subsection*{Tiers}\label{tiers}
+\addcontentsline{toc}{subsection}{Tiers}
+
+Taylor \& Francis lets AI code interview responses, which no reader can
+re-run where the data stay closed, and bars it from drafting a section,
+which every reader has in front of them. Its table of permitted uses,
+Springer Nature's tiers and Elsevier's declaration line all sort uses of
+AI by how the use shows in the writing.
+
+\protect\phantomsection\label{st-5.19}{\textbf{Premise 5.19 (Tiers).}}
+The framework permits data cleaning and deduplication outright and lists
+extensive copy editing under caution. \emph{Source:} Springer Nature's
+framework.
+
+\protect\phantomsection\label{st-5.20}{\textbf{Premise 5.20 (Declaration
+line).}} Elsevier exempts grammar, spelling and punctuation checks from
+declaration and requires one once AI makes substantive changes to
+sentence structure or organization. \emph{Source:} Elsevier.
+
+\protect\phantomsection\label{st-5.21}{\textbf{Premise 5.21 (What
+results rest on).}} Results rest on data handling, and no result rests
+on copy editing or sentence structure. \emph{Support:} the
+Reinhart--Rogoff spreadsheet (Herndon, Ash and Pollin 2014); seventy
+teams on one dataset (Botvinik-Nezer et al.~2020).
+
+\protect\phantomsection\label{st-5.22}{\textbf{Premise 5.22 (Permitted
+uses).}} Taylor \& Francis bars generative AI from drafting a manuscript
+or any section of it, and permits it in data cleaning and analysis and
+for coding interview responses. \emph{Source:} Taylor \& Francis's
+guidance.
+
+\protect\phantomsection\label{st-5.23}{\textbf{Conclusion 5.23
+(Tiers).}} Data cleaning and the coding of interview responses are
+material wherever the data stay closed, while copy editing never is, and
+drafting is not wherever the text it produces can be checked on the
+page. So Springer Nature's tiers, Elsevier's declaration line and Taylor
+\& Francis's table each contain at least one pairing ranked by how the
+use shows in the writing rather than by what the results rest on, and
+the table bars the step that lies open while permitting the one that can
+stay closed. \emph{From} \hyperref[st-5.19]{Premises 5.19 to 5.22},
+\hyperref[st-2.5]{Term 2.5}.
+
+A methods section describing a procedure the paper does not release is
+what that limit leaves out: it cannot be checked on the page, and
+whoever drafted it, the reader has the author's testimony
+(\hyperref[st-9.1]{Premise 9.1}).
+
+\subsection*{Draft}\label{draft}
+\addcontentsline{toc}{subsection}{Draft}
+
+Taylor \& Francis's line between drafting and revising assumes a paper
+is generated once and then revised. Picture one written in rounds
+instead: the author writes a sentence, the AI expands it, the author
+corrects the expansion and the AI revises again, a hundred times over.
+No round of that process is the first draft except the one somebody
+names.
+
+\protect\phantomsection\label{st-5.24}{\textbf{Premise 5.24 (Revision
+permitted).}} Taylor \& Francis permits generative AI to improve the
+spelling, grammar, formatting and flow of an article, though not to
+create or conclude its argument. \emph{Source:} Taylor \& Francis's
+guidance.
+
+\protect\phantomsection\label{st-5.25}{\textbf{Premise 5.25 (First
+draft).}} In work done in rounds, each round revises the one before, so
+the first draft is whichever round is named as such, from an opening
+sentence to the first full text, and who created the argument is settled
+the same way. \emph{Support:} the constructed paper written in rounds.
+
+\protect\phantomsection\label{st-5.26}{\textbf{Conclusion 5.26
+(Draft).}} The guidance bans or permits the same process according to
+which round is named its first draft and who is said to have created the
+argument. A full record of the rounds would not settle the naming, since
+nothing in it marks one round as the first draft, so the line cannot be
+located in the work at all; without a record, the author does the
+naming. Either way its verdict follows the description of the work, not
+the work. \emph{From} \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-5.16]{Premise 5.16}, \hyperref[st-5.22]{Premise 5.22},
+\hyperref[st-5.24]{Premise 5.24}, \hyperref[st-5.25]{Premise 5.25}.
+
+Any criterion is vague at its edge, as ICMJE's substantial contribution
+is (ICMJE); in work done in rounds, this one has no place to fall.
+
+\section{Where credit falls}\label{sec-credit}
+
+Told that a famous composer and a student had both used AI, participants
+in one study lowered their evaluations of both, yet more readily assumed
+that the famous one still drove the work (Benegal et al.~2026). Credit
+can follow standing even through a disclosure. This section says where
+credit falls under the rules, by default and when the decisive step is
+the tool's, and leaves who deserves it to readers, who confer it in any
+case.
+
+\protect\phantomsection\label{st-6.1}{\textbf{Premise 6.1 (Credit by
+use).}} Credit for a contribution accrues through citation and use, and
+no author can assign it to themselves. \emph{Support:} citation as peer
+recognition (Merton 1988); citations as performance indicators (Aksnes
+et al.~2019); property through recognition alone (Cole and Cole 1973).
+
+\protect\phantomsection\label{st-6.2}{\textbf{Premise 6.2 (Purposes of
+credit).}} Credit serves purposes that differ by reader: a hiring
+committee, a funder, a prize panel and a reader deciding whom to trust
+each weigh a contribution for their own ends, and committees count where
+work was accepted. \emph{Support:} ICMJE on the merits read for hiring,
+promotion, tenure, prizes or funding; DORA (2012); Tscharntke et
+al.~(2007).
+
+\protect\phantomsection\label{st-6.3}{\textbf{Premise 6.3 (Presumption
+of reputation).}} Once AI use is disclosed, people can presume that a
+creator with a reputation still drove the work, and that an unknown
+creator relied on the AI more. \emph{Support:} Benegal et al.~(2026);
+the Matthew effect (Merton 1968).
+
+\protect\phantomsection\label{st-6.4}{\textbf{Premise 6.4 (Reading).}} A
+model's sources stand where any reading stands: the diffuse record goes
+uncredited, a source the author recognises is cited, and an idea can
+pass through unrecognised in reading too. \emph{Support:} hidden
+citations, or obliteration by incorporation (Meng et al.~2024);
+cryptomnesia (Marsh and Bower 1993).
+
+\protect\phantomsection\label{st-6.5}{\textbf{Conclusion 6.5 (Default
+credit).}} Credit falls to the people on the byline, by standing as much
+as by contribution, and a certification covers the proof rather than who
+found which step. \emph{From} \hyperref[st-2.8]{Premise 2.8},
+\hyperref[st-3.2]{Premise 3.2}, \hyperref[st-3.7]{Premise 3.7}.
+
+\protect\phantomsection\label{st-6.6}{\textbf{Conclusion 6.6 (Readers
+confer credit).}} Acceptance confers a credit of its own, which
+committees count, but credit for a contribution is conferred by readers
+through citation and use, not by the author, and opinions about what a
+contributor deserves move it only through what readers cite and use; who
+deserves credit is left to each reader, and the paper enters none of the
+allocation arguments. \emph{From} \hyperref[st-6.1]{Premise 6.1},
+\hyperref[st-6.2]{Premise 6.2}, \hyperref[st-2.1]{Term 2.1},
+\hyperref[st-2.2]{Term 2.2}.
+
+\protect\phantomsection\label{st-6.7}{\textbf{Conclusion 6.7 (Credit
+split by standing).}} When the decisive step is the tool's, credit can
+split by standing: an established laboratory can be credited for
+directing, while an unaffiliated author is told the AI did it.
+\emph{From} \hyperref[st-6.5]{Conclusion 6.5}, \hyperref[st-6.3]{Premise
+6.3}.
+
+\protect\phantomsection\label{st-6.8}{\textbf{Conclusion 6.8
+(Sources).}} Short of near-verbatim reproduction, the sources a model
+draws on raise no question of credit that reading does not already
+raise. \emph{From} \hyperref[st-6.4]{Premise 6.4}.
+
+Near-verbatim reproduction is the case reading does not cover, since an
+author cannot recognise a source never read. ICMJE meets it by requiring
+that authors be able to assert their paper contains no plagiarism, text
+produced by AI included (ICMJE), and applied to all text, the
+requirement passes the test.
+
+Under the rules, credit goes where it went before AI: to the byline,
+weighted by standing. When a tool takes the decisive step, the
+established laboratory can be credited for directing while the
+unaffiliated author is told the AI did it. Who deserves credit is not
+settled by any of this; readers settle it, as they always have.
+
+\textbf{Objection.} The rules protect credit, and credit matters for
+careers. \textbf{Reply.} AI holds no credit, so a rule protecting credit
+can only refuse the AI-assisted contributor, and with them the work and
+its credit, or let the contributor hold the byline, which leaves credit
+where it always was: acceptance credits the people on the byline, and
+readers credit the contribution through citation and use. The first is
+the Purpose contradiction, and the second needs no rule on AI.
+\emph{Uses} \hyperref[st-2.1]{Term 2.1}, \hyperref[st-5.6]{Premise 5.6},
+\hyperref[st-5.8]{Conclusion 5.8}, \hyperref[st-6.6]{Conclusion 6.6}.
+
+\section{Who pays}\label{sec-cost}
+
+Two authors use AI in the same way. One, affiliated, rewrites the output
+and says nothing; the other, unaffiliated, discloses. Since no reviewer
+can tell how either paper was produced, the first pays nothing, and the
+second pays the cost of standing, with the cost of disclosure on top.
+This section shows each cost at the grade the verdict needs: that it can
+occur, not how large it is.
+
+\protect\phantomsection\label{st-7.1}{\textbf{Premise 7.1 (Cost of
+disclosure).}} Disclosing AI use can lower how the discloser and the
+work are judged, whatever the discloser's reputation and even when the
+AI only proofread. \emph{Support:} Schilke and Reimann (2025); Reif et
+al.~(2025); S63 in the repository.
+
+In experiments, disclosing AI use lowered trust in the discloser even
+when the AI had only proofread (Schilke and Reimann 2025), and a
+disclosure statement attached to one fixed article lowered how both
+people and language models judged it (Cheong et al.~2025). The cost does
+not appear everywhere: where AI use is routine, seniority moved ratings
+and disclosure did not (Butler et al.~2026), and in another study only
+detailed statements lowered trust (Prajod et al.~2026). The verdict
+needs only that the cost can occur.
+
+\protect\phantomsection\label{st-7.2}{\textbf{Premise 7.2 (Undisclosed
+use).}} AI use in published research is large and mostly undisclosed.
+\emph{Support:} Kobak et al.~(2025); He and Bu (2026); Cokyasar (2026,
+preprint).
+
+Estimated AI writing has risen at journals with policies and without
+them (He and Bu 2026), while the share of papers that carry a statement
+stays small (He and Bu 2026; Cokyasar 2026).
+
+\protect\phantomsection\label{st-7.3}{\textbf{Premise 7.3 (Who writes
+the record).}} U.S. research articles of 2016 were written mostly by
+affiliated authors. \emph{Support:} U.S. articles by their authors'
+sector (National Science Board 2018).
+
+\protect\phantomsection\label{st-7.4}{\textbf{Premise 7.4 (Purposes of
+disclosure).}} Advocates of mandatory disclosure named credit among its
+purposes, and a disclosure statement can mark an author as a non-native
+English writer. \emph{Support:} Hosseini et al.~(2025).
+
+\protect\phantomsection\label{st-7.5}{\textbf{Premise 7.5 (Inclusion).}}
+Editors should seek to engage a broad and diverse array of authors.
+\emph{Source:} ICMJE.
+
+Two premises from earlier sections carry over: an author's standing can
+change the verdict on the same content (\hyperref[st-3.7]{Premise 3.7}),
+and how a paper was produced cannot, by present means, be shown after
+the fact (\hyperref[st-5.16]{Premise 5.16}). \hyperref[st-7.3]{Premise
+7.3} says who writes the record, not who bears the costs; its part is
+that the authors who can stay silent at no cost write most of what is
+published.
+
+\protect\phantomsection\label{st-7.6}{\textbf{Conclusion 7.6
+(Asymmetry).}} An insider who rewrites and stays silent pays neither
+cost, while an outsider pays the cost of standing always and the cost of
+disclosure as well if they disclose. \emph{From}
+\hyperref[st-7.1]{Premise 7.1}, \hyperref[st-3.7]{Premise 3.7},
+\hyperref[st-5.16]{Premise 5.16}, \hyperref[st-7.2]{Premise 7.2},
+\hyperref[st-7.3]{Premise 7.3}.
+
+Only the cost of disclosure is the rules' own; the cost of standing
+predates them. One falls by candour and the other by standing, so the
+outsider who discloses pays both and the silent insider neither.
+
+\protect\phantomsection\label{st-7.7}{\textbf{Conclusion 7.7 (Inclusion
+undercut).}} A statement that can mark an author as a non-native writer
+cuts against ICMJE's own line on inclusion. \emph{From}
+\hyperref[st-7.4]{Premise 7.4}, \hyperref[st-7.5]{Premise 7.5}.
+
+Elsevier already waives the declaration for AI built into assistive
+technology that disabled researchers use for accessibility (Elsevier),
+and the same reasoning extends to second-language support.
+
+\section{The verdict and what is owed}\label{sec-verdict}
+
+In \emph{Department of Commerce v. New York} (2019), the US Supreme
+Court held that a contrived reason does not meet the requirement that
+agencies give genuine justifications, reasons that courts and the public
+can scrutinise. Stated for venues, that is the first of the two norms
+this section brings in: a rule owes those it burdens its real reason.
+The case binds agencies, not journals, so the paper holds the norm as
+its own commitment (\hyperref[sec-method]{§2}); it fits venues because
+they allocate credit that careers turn on and keep a public record. The
+second asks that people alike in what a rule judges be treated alike.
+With them, the section shows why the ways the rules settle credit at the
+gate are unfair, draws the verdict and its scope, and says what venues
+owe.
+
+\protect\phantomsection\label{st-8.1}{\textbf{Premise 8.1 (Real
+reason).}} A rule owes those it burdens its real reason: the reason it
+states must be one it rests on. \emph{Support:} Department of Commerce
+v. New York (2019); SEC v. Chenery Corp.~(1943).
+
+\protect\phantomsection\label{st-8.2}{\textbf{Premise 8.2 (Like
+treatment).}} People alike in what a rule judges are owed like treatment
+by it, so treating them differently needs a difference that bears on the
+rule's aims. The venue's own grounds for decisions say which cases are
+alike. \emph{Support:} double-blind review (Tomkins et al.~2017);
+funders' partial randomisation (RoRI's handbook); Aristotle,
+\emph{Nicomachean Ethics} V.3.
+
+Neither norm is new to venues. Double-blind review already applies the
+second to authors' names (Tomkins et al.~2017), and funders that
+allocate grants by lot apply it to proposals they cannot separate on
+merit (Liu et al.~2020).
+
+\protect\phantomsection\label{st-8.3}{\textbf{Premise 8.3 (Trust as
+Elsevier's reason).}} Elsevier gives transparency and trust between
+authors, readers and reviewers as the reason for declaring AI use, and
+publishes the statement with the article. \emph{Source:} Elsevier.
+
+\protect\phantomsection\label{st-8.4}{\textbf{Premise 8.4 (Sanctions for
+silence).}} Neither Springer Nature's framework nor Elsevier's policy
+classes a failure to disclose as misconduct or lists sanctions for it,
+while ALLEA's code counts concealing AI use as an unacceptable practice
+and Science classed breaches of its 2023 rule as misconduct.
+\emph{Source:} Springer Nature's framework; Elsevier. \emph{Support:}
+ALLEA (2023); Thorp (2023).
+
+\protect\phantomsection\label{st-8.5}{\textbf{Premise 8.5 (Rationing by
+lot).}} Research funders already allocate some grants by lot.
+\emph{Support:} funders' partial randomisation (RoRI's handbook; Liu et
+al.~2020).
+
+\protect\phantomsection\label{st-8.6}{\textbf{Premise 8.6 (Models in
+review).}} Language models used in review can carry the penalties that
+human reviewers apply, on standing and on disclosure. \emph{Support:}
+Vasu et al.~(2026); Cheong et al.~(2025, workshop paper); S64 in the
+repository.
+
+\protect\phantomsection\label{st-8.7}{\textbf{Conclusion 8.7 (Routes).}}
+A rule settles credit at the gate when it refuses a work for its
+producer alone; it can do so by requiring a statement of immaterial use
+that reviewers see; and it does the same when it demands a demonstration
+of judgement that in practice only a credential supplies. \emph{From}
+\hyperref[st-5.8]{Conclusion 5.8}, \hyperref[st-5.13]{Conclusion 5.13},
+\hyperref[st-5.23]{Conclusion 5.23}, \hyperref[st-7.1]{Premise 7.1},
+\hyperref[st-5.18]{Conclusion 5.18}.
+
+\protect\phantomsection\label{st-8.8}{\textbf{Conclusion 8.8 (Irrelevant
+criterion).}} Each route gives different treatment to work that is alike
+on every ground the venue names, so each is unfair. \emph{From}
+\hyperref[st-8.2]{Premise 8.2}, \hyperref[st-8.7]{Conclusion 8.7},
+\hyperref[st-5.15]{Conclusion 5.15}, \hyperref[st-3.1]{Test 3.1}.
+
+\protect\phantomsection\label{st-8.9}{\textbf{Conclusion 8.9 (Uneven
+reach).}} A rule that can reach only declared or detected use sorts
+users alike in their use by candour and by standing. Neither bears on an
+aim the rule states, and candour is what disclosure rules say they want,
+so the rule is unfair on its own criterion, whether or not use matters.
+\emph{From} \hyperref[st-8.2]{Premise 8.2},
+\hyperref[st-5.18]{Conclusion 5.18}, \hyperref[st-7.6]{Conclusion 7.6}.
+
+Unfairness here is a property of how a rule treats alike work, and it
+needs no bad motive. The step from unfair to unethical turns on the
+rule's reason: a reason that bore on the venue's aims could answer for
+the difference. The reason the policies give cannot, since the integrity
+of the record does not depend on the producer, and a reason left
+unstated answers for nothing. So the unethical leg depends on the stated
+reason failing, and it reaches fewer rules than the unfair leg: ICMJE's
+warning that AI output can be wrong bears on knowledge where checks are
+incomplete, and a rule resting on it can be unfair without being
+unethical.
+
+\protect\phantomsection\label{st-8.10}{\textbf{Conclusion 8.10
+(Verdict).}} Where a rule does any of these without a reason that bears
+on the venue's aims, it is to that extent unethical: it treats alike
+work differently, the reason usually given, the integrity of the record,
+does not depend on the producer, and a reason left unstated cannot
+answer for it. \emph{From} \hyperref[st-8.7]{Conclusion 8.7},
+\hyperref[st-8.8]{Conclusion 8.8}, \hyperref[st-8.9]{Conclusion 8.9},
+\hyperref[st-8.1]{Premise 8.1}, \hyperref[st-5.15]{Conclusion 5.15},
+\hyperref[st-3.1]{Test 3.1}.
+
+\protect\phantomsection\label{st-8.11}{\textbf{Conclusion 8.11 (The
+ethical framing).}} The policies' ethical framing concerns the integrity
+of the record's claims, which immaterial use cannot reach, and their
+stated measures fail on their own terms: the statement lowers trust in
+the discloser even when the AI only proofread, a penalty no calibration
+of trust explains, and most use goes undisclosed. What immaterial use
+leaves is attributional integrity, whether the record says truly who
+produced what; screening on the producer can serve only that, publishing
+the statement serves it fully, and the credit it bears on is each
+reader's to judge. \emph{From} \hyperref[st-5.4]{Premise 5.4},
+\hyperref[st-8.3]{Premise 8.3}, \hyperref[st-8.4]{Premise 8.4},
+\hyperref[st-2.5]{Term 2.5}, \hyperref[st-2.7]{Premise 2.7},
+\hyperref[st-7.1]{Premise 7.1}, \hyperref[st-7.2]{Premise 7.2},
+\hyperref[st-6.6]{Conclusion 6.6}.
+
+The policies' own measures work against them: a statement meant to build
+trust lowers trust in the one who makes it, even when the AI only
+proofread (Schilke and Reimann 2025), and Springer Nature's and
+Elsevier's rules, which list no sanction for silence, are met mostly
+with silence (He and Bu 2026). Whether a sanction changes that is not
+shown here.
+
+\protect\phantomsection\label{st-8.12}{\textbf{Conclusion 8.12 (Three
+parties pay).}} Three parties pay: the author who disclosed, the author
+without standing, and readers, who do not get from that venue a checked
+result they would have judged for themselves. \emph{From}
+\hyperref[st-7.6]{Conclusion 7.6}, \hyperref[st-5.7]{Conclusion 5.7},
+\hyperref[st-6.6]{Conclusion 6.6}.
+
+\protect\phantomsection\label{st-8.13}{\textbf{Conclusion 8.13
+(Scope).}} The verdict judges rules rather than the sincerity of those
+who wrote them, so it holds whatever explains the rules. \emph{From}
+\hyperref[st-8.1]{Premise 8.1}, \hyperref[st-8.2]{Premise 8.2}.
+
+\protect\phantomsection\label{st-8.14}{\textbf{Conclusion 8.14 (The real
+reason, in advance).}} A venue owes those its rules burden its real
+reason before they do the work, since the work of submitting is part of
+the burden: if AI use is to count against a paper, as a ban or as a
+signal at triage, the policy says so and gives capacity as the reason,
+rather than permitting disclosed use it will count against. \emph{From}
+\hyperref[st-8.1]{Premise 8.1}.
+
+\protect\phantomsection\label{st-8.15}{\textbf{Conclusion 8.15 (The
+ranking).}} A venue that rations reading owes those it passes over its
+ranking method, so that an author can see on what ground another paper
+ranked above. \emph{From} \hyperref[st-8.1]{Premise 8.1},
+\hyperref[st-8.2]{Premise 8.2}.
+
+\protect\phantomsection\label{st-8.16}{\textbf{Conclusion 8.16 (Like
+treatment).}} A venue owes like treatment of work alike on its stated
+grounds, so whoever decides on a work sees neither its authors'
+identities nor a statement of immaterial use, since both move verdicts
+on fixed work and neither bears on the venue's aims; material use is
+part of the method, which they see. \emph{From}
+\hyperref[st-8.2]{Premise 8.2}, \hyperref[st-3.7]{Premise 3.7},
+\hyperref[st-7.1]{Premise 7.1}.
+
+\protect\phantomsection\label{st-8.17}{\textbf{Conclusion 8.17 (What is
+owed).}} A ranking read off the work, or a lot among work alike,
+declared in advance, pays all three. \emph{From}
+\hyperref[st-8.14]{Conclusion 8.14}, \hyperref[st-8.15]{Conclusion
+8.15}, \hyperref[st-8.16]{Conclusion 8.16}, \hyperref[st-8.5]{Premise
+8.5}.
+
+\protect\phantomsection\label{st-8.18}{\textbf{Conclusion 8.18 (A ban
+stated as capacity).}} A categorical ban stated as capacity pays the
+first duty and fails the third. It can reach only declared or detected
+use, so in effect it falls on outsiders, who already pay the cost of
+standing at the gate, while the same use inside a field goes unreached.
+Candour makes a ban honest; it cannot make it fair. \emph{From}
+\hyperref[st-8.14]{Conclusion 8.14}, \hyperref[st-8.16]{Conclusion
+8.16}, \hyperref[st-8.9]{Conclusion 8.9}, \hyperref[st-7.6]{Conclusion
+7.6}.
+
+Put plainly, a venue may ration reading, provided it says so before
+authors do the work, gives its real reason and declares how it ranks. A
+ban on AI-assisted work stated honestly as capacity is better than one
+stated as integrity, but it still falls on outsiders, the only users it
+can reach.
+
+One consequence is stated here as a conjecture and not argued.
+
+\protect\phantomsection\label{st-8.19}{\textbf{Consequence 8.19
+(Closure).}} A field that reads by credentials it issues closes over
+itself: it reads what its own training has shaped, and correction that
+starts outside goes unread. Its members still use models, and the models
+help it close readily: trained in part on what it has written, they
+bring its priors on standing and its penalty on disclosure into review.
+\emph{Draws on} \hyperref[st-7.2]{Premise 7.2},
+\hyperref[st-8.6]{Premise 8.6}.
+
+Six objections meet the verdict here.
+
+\textbf{Objection.} The test shows that a verdict depends on the
+producer, not that the rule is about credit. \textbf{Reply.} The verdict
+needs only what the test shows, that these criteria track neither the
+claims nor the record's integrity, and it holds whatever they track
+instead. The claim names the producer and says only that most of these
+criteria regulate credit: the person is assessed only where a venue's
+aim is the person, who answers does not move with the producer, checks
+assigned by producer are rationing, and what remains is who is listed
+for the work, the record's one slot for authorship credit. \emph{Uses}
+\hyperref[st-3.1]{Test 3.1}, \hyperref[st-2.6]{Term 2.6},
+\hyperref[st-3.13]{Conclusion 3.13}, \hyperref[st-5.3]{Conclusion 5.3},
+\hyperref[st-2.8]{Premise 2.8}, \hyperref[st-8.10]{Conclusion 8.10}.
+
+\textbf{Objection.} Every rule is enforced unevenly; that is a lapse of
+enforcement, not a fault in the rule. \textbf{Reply.} Unevenness is a
+lapse where the criterion bears on the aim and breaches can be detected;
+where use cannot be verified by present means, sorting by candour is all
+the rule can do. \emph{Uses} \hyperref[st-8.9]{Conclusion 8.9},
+\hyperref[st-5.16]{Premise 5.16}.
+
+\textbf{Objection.} The test condemns plagiarism rules too, which the
+standard definition of research misconduct names beside fabrication and
+falsification (Office of Science and Technology Policy 2000), and
+Science's editor held that text a model writes is plagiarised from it
+(Thorp 2023). \textbf{Reply.} Plagiarism takes credit from a person, a
+real reason that bears on the byline a venue keeps; AI holds no credit,
+so that reason cannot carry rules on AI. \emph{Uses}
+\hyperref[st-2.8]{Premise 2.8}, \hyperref[st-8.1]{Premise 8.1},
+\hyperref[st-2.1]{Term 2.1}.
+
+\textbf{Objection.} The rules answer a flood of low-quality submissions.
+\textbf{Reply.} Granted that load forces rationing, and a rule that
+rations and says so gives its real reason. Rationing still ranks one
+paper above another, so the venue owes its ranking method. Ranked by
+producer, it stays unfair once stated, and load does not force that,
+since a ranking read off the work or a lot among work alike also
+rations. The verdict reaches rules that ration under integrity's name.
+\emph{Uses} \hyperref[st-8.1]{Premise 8.1}, \hyperref[st-8.2]{Premise
+8.2}, \hyperref[st-8.5]{Premise 8.5}, \hyperref[st-8.15]{Conclusion
+8.15}, \hyperref[st-8.17]{Conclusion 8.17},
+\hyperref[st-8.10]{Conclusion 8.10}.
+
+\textbf{Objection.} Readers have a right to know how a paper was made.
+\textbf{Reply.} The right is asserted, not shown, and every paper gives
+the same answer: a person submitted it and answers for it. Where AI use
+is material, how the step was done is part of the method, and reporting
+it is not in dispute; where it is immaterial, the statement bears only
+on whether to confer credit, as a coarse signal with no bearing on
+whether the claims hold. Even granted, the right argues for publishing
+the statement, which the arrangement in \hyperref[sec-arrangement]{§11}
+keeps, not for screening on it. \emph{Uses} \hyperref[st-2.3]{Term 2.3},
+\hyperref[st-2.5]{Term 2.5}, \hyperref[st-8.11]{Conclusion 8.11},
+\hyperref[st-6.6]{Conclusion 6.6}.
+
+\textbf{Objection.} Undisclosed AI use is deception. \textbf{Reply.}
+Silence about immaterial use leaves open only the belief that no AI was
+used, which bears on no claim, only on credit, and credit is each
+reader's to judge. Silence deceives only where there is a duty to speak,
+and for immaterial use that duty comes from the rule itself, so the rule
+cannot cite the deception as its reason. \emph{Uses}
+\hyperref[st-8.11]{Conclusion 8.11}, \hyperref[st-2.7]{Premise 2.7},
+\hyperref[st-2.5]{Term 2.5}.
+
+\section{Concessions}\label{sec-concessions}
+
+A student's essay is evidence of what the student can do, and an essay a
+model wrote says little about that (Dawson et al.~2024). Where a person
+is what is assessed, the producer matters. This section marks where the
+verdict stops. It first fixes which uses of AI are material, then grants
+what the verdict leaves standing, and each concession says what it
+grants and why.
+
+\protect\phantomsection\label{st-9.1}{\textbf{Premise 9.1 (Method
+testimony).}} Every method report is the author's testimony, whoever
+drafted it, so a disclosure of AI use weighs no more than the rest of
+the methods section. \emph{Support:} the constructed closed-coding case.
+
+\protect\phantomsection\label{st-9.2}{\textbf{Premise 9.2
+(Accountability for parts not done).}} ICMJE binds every author to be
+accountable for all aspects of the work and to see questions about any
+part investigated, while expecting authors to know which co-authors did
+the other parts and to trust their integrity. \emph{Source:} ICMJE.
+
+\protect\phantomsection\label{st-9.3}{\textbf{Premise 9.3 (Correction by
+others).}} A published result can be corrected by people who did not
+develop it. \emph{Support:} the Reinhart--Rogoff spreadsheet (Herndon,
+Ash and Pollin 2014).
+
+\protect\phantomsection\label{st-9.4}{\textbf{Premise 9.4 (Language).}}
+AI writing grew fastest in non-English-speaking countries.
+\emph{Support:} He and Bu (2026).
+
+\protect\phantomsection\label{st-9.5}{\textbf{Conclusion 9.5 (Open
+steps).}} Which uses of AI are material in a paper is fixed by the steps
+its results rest on that the paper leaves closed, and opening a step, by
+releasing its data, code or logs, makes the use immaterial. \emph{From}
+\hyperref[st-2.5]{Term 2.5}, \hyperref[st-9.1]{Premise 9.1}.
+
+\protect\phantomsection\label{st-9.6}{\textbf{Conclusion 9.6 (Not by
+checking).}} Whether the author checked the AI's output cannot settle
+which uses are material, since by present means it cannot be shown for
+any author; a criterion resting on it would be met by presumption, and
+so by standing. \emph{From} \hyperref[st-5.16]{Premise 5.16},
+\hyperref[st-5.18]{Conclusion 5.18}.
+
+The line between material and immaterial use is drawn by what a reader
+can re-run, not by how much the AI did or how carefully the author
+checked. Release the data and the code, and a use that was material
+becomes immaterial.
+
+\protect\phantomsection\label{st-9.7}{\textbf{Concession 9.7
+(Education).}} Where a person is assessed, authorship matters: an essay
+is evidence of what its writer can do, and the question there is the
+assessment's validity (Dawson et al.~2024). The line runs by what is
+assessed, so an assignment that assesses a product takes the publishing
+answer. \emph{From} \hyperref[st-2.6]{Term 2.6}.
+
+\protect\phantomsection\label{st-9.8}{\textbf{Concession 9.8 (Thesis).}}
+The thesis is the hard case, both a contribution and evidence about the
+candidate; the oral defence tests the second, and AI use that stands in
+for the candidate's understanding defeats it.
+
+\protect\phantomsection\label{st-9.9}{\textbf{Concession 9.9
+(Guarantor).}} Someone must answer for errors and corrections; a named
+guarantor who answers at submission meets the need without being the
+writer (Rennie, Yank and Emanuel 1997; Schuklenk 2026).
+
+\protect\phantomsection\label{st-9.10}{\textbf{Concession 9.10 (Trust
+under load).}} Readers who cannot check rely on trust in authors
+(Hardwig 1985), granted as a description of belief under scarcity and no
+further: triage by credential can be rational for a reader under load
+and is not fair to authors, which is statistical discrimination in the
+economists' sense (Phelps 1972; Arrow 1973). Rationality is judged from
+what the reader knows and fairness from how the rule treats alike work,
+so a proxy can be both at once. Triage on AI use is the same: where the
+use sits in an open step no one has re-run, the producer stands in for
+that check, so triage on it can be rational and is still unfair.
+\emph{From} \hyperref[st-8.2]{Premise 8.2}, \hyperref[st-3.7]{Premise
+3.7}, \hyperref[st-8.19]{Consequence 8.19}, \hyperref[st-2.5]{Term 2.5}.
+
+\protect\phantomsection\label{st-9.11}{\textbf{Concession 9.11 (Material
+use).}} Where a result rests on a step the paper leaves closed, a
+disclosure of AI use in that step is a report on method, with the
+standing of any method report. \emph{From} \hyperref[st-9.5]{Conclusion
+9.5}.
+
+\protect\phantomsection\label{st-9.12}{\textbf{Concession 9.12
+(Remit).}} A venue that limits itself to ``human-produced'' work owes a
+definition and a reason. Where its aim is knowledge, only steps whose
+results cannot be checked another way bear on it; where its aim is the
+person, it can draw the line wider. \emph{From} \hyperref[st-2.6]{Term
+2.6}, \hyperref[st-9.11]{Concession 9.11}, \hyperref[st-8.10]{Conclusion
+8.10}.
+
+\protect\phantomsection\label{st-9.13}{\textbf{Concession 9.13 (Oral
+defence).}} A defence of every author treats authors alike, still tests
+the person rather than the claim, and would cost an examination for
+every author of every paper; none of the five policies proposes it, and
+one asked only of unaffiliated authors fails the test on standing.
+\emph{From} \hyperref[st-3.1]{Test 3.1}, \hyperref[st-2.6]{Term 2.6}.
+
+None of these concessions restores the rules read in
+\hyperref[sec-record]{§4}; each grants something the verdict never
+denied.
+
+Three of the positions named in \hyperref[sec-intro]{§1}, the fourth to
+the sixth, fall here.
+
+\protect\phantomsection\label{st-9.14}{\textbf{Conclusion 9.14
+(Reconstruct and defend).}} That an author must be able to reconstruct
+and defend each claim is right for certifying a candidate and wrong for
+crediting a contribution, since it caps a contribution at what one mind
+can re-derive. \emph{From} \hyperref[st-2.6]{Term 2.6},
+\hyperref[st-9.8]{Concession 9.8}.
+
+\protect\phantomsection\label{st-9.15}{\textbf{Conclusion 9.15
+(Accountability without the byline).}} Accountability does not need a
+byline: a verified identity and stated checks carry the answering
+without the credit. \emph{From} \hyperref[st-9.9]{Concession 9.9}.
+
+\protect\phantomsection\label{st-9.16}{\textbf{Conclusion 9.16
+(Education's frame).}} Education's frame does not transfer to
+publishing: cheating defeats an assessment of a person, and a paper is
+an assessment of a claim. \emph{From} \hyperref[st-2.6]{Term 2.6},
+\hyperref[st-9.7]{Concession 9.7}.
+
+\textbf{Objection.} Accountability needs someone who understood the
+work. \textbf{Reply.} The policies already hold accountability
+non-transferable, a named guarantor answers without having written the
+work, and understanding is a test of the person, which belongs to
+certification. \emph{Uses} \hyperref[st-5.3]{Conclusion 5.3},
+\hyperref[st-9.9]{Concession 9.9}, \hyperref[st-2.6]{Term 2.6}.
+
+\textbf{Objection.} The paper must show that a guarantor can investigate
+and correct a result they did not develop. \textbf{Reply.} Correction is
+work on the claim and on the steps the paper opens, which anyone able to
+check them can do; authors already answer for parts they did not
+develop, and others can correct a published result. Applied only when
+the developer is an AI, the objection is a rule about the producer.
+\emph{Uses} \hyperref[st-9.2]{Premise 9.2}, \hyperref[st-9.3]{Premise
+9.3}, \hyperref[st-9.5]{Conclusion 9.5}, \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-9.9]{Concession 9.9}.
+
+\textbf{Objection.} Credentials carry real information. \textbf{Reply.}
+Granted for deciding what to read first; reading by them still treats
+alike work differently, which is unfair to the author, and says nothing
+about how a paper was made. \emph{Uses} \hyperref[st-9.10]{Concession
+9.10}, \hyperref[st-8.2]{Premise 8.2}, \hyperref[st-5.16]{Premise 5.16}.
+
+\textbf{Objection.} A producer cannot change whether a claim is true,
+but can change the evidence an editor has for trusting work that cannot
+be fully checked. \textbf{Reply.} Where work cannot be checked in
+principle, the use is material and its disclosure is granted. Where it
+could be checked and is not, the evidence stands in for checking the
+venue chose not to do, and triage on it is rational for the venue and
+still unfair to the author, as triage by credential is. The statement
+also tracks who discloses and who writes in a second language.
+\emph{Uses} \hyperref[st-9.11]{Concession 9.11},
+\hyperref[st-9.10]{Concession 9.10}, \hyperref[st-2.5]{Term 2.5},
+\hyperref[st-7.2]{Premise 7.2}, \hyperref[st-9.4]{Premise 9.4},
+\hyperref[st-7.4]{Premise 7.4}.
+
+\section{Anticipated similars}\label{sec-similars}
+
+Table 2 names in advance the work a reviewer could raise: how close each
+comes to this paper, and the distinction the paper carries that each
+lacks. Schuklenk (2026) comes closest, reaching the same upshot.
+
+\input{../tables/table-2.tex}
+
+None of the work the search found runs the test on the rules themselves.
+
+\section*{Index of objections}\label{sec-index}
+\addcontentsline{toc}{section}{Index of objections}
+
+\input{../tables/table-3.tex}
+
+\section{An arrangement that passes}\label{sec-arrangement}
+
+Elsevier describes triple anonymized review, in which the editor who
+decides sees neither the authors' identities nor the reviewers', while a
+handling editor who invites reviewers sees both. Some venues, then,
+already keep identities from those who decide. The arrangement below
+adds the AI-use statement to what they keep, and it passes the test.
+
+\protect\phantomsection\label{st-11.1}{\textbf{Premise 11.1 (Blind).}} A
+verdict cannot turn on what those who reach it do not see.
+\emph{Support:} double-blind review (Tomkins et al.~2017); triple
+anonymized review (Elsevier); Leysen et al.~(2026, preprint).
+
+\protect\phantomsection\label{st-11.2}{\textbf{Conclusion 11.2
+(Arrangement).}} Collect the AI-use statement, publish it for readers,
+and keep it and the authors' identities from everyone who decides on the
+work, editors as well as reviewers; material use goes in the methods
+section, which they see, and someone who does not decide checks
+conflicts of interest. The verdict then sees neither the producer nor
+the author's standing, short of what style or self-citation gives away,
+and readers keep the statement and the credit call. \emph{From}
+\hyperref[st-11.1]{Premise 11.1}, \hyperref[st-8.2]{Premise 8.2},
+\hyperref[st-3.7]{Premise 3.7}, \hyperref[st-3.1]{Test 3.1},
+\hyperref[st-6.6]{Conclusion 6.6}, \hyperref[st-9.11]{Concession 9.11}.
+
+The arrangement asks little that venues do not already do. It moves one
+document, the AI-use statement, to the side of the process where
+identities already sit, and it leaves readers everything they had
+before. In the terms of STM's classification of AI use, it moves the
+statement from the declarations made to editors and reviewers at
+submission to those visible to readers (STM 2025).
+
+The editor who handles the paper and does not decide reads the statement
+against what the paper releases and moves any use in a closed step into
+the methods section, so authors do not classify their own use. Those who
+decide run no AI detectors, whose output is the statement by another
+route. Leakage remains, though anonymity held in most reviews at
+computer-science conferences (Le Goues et al.~2018), and AI use can show
+through style as authors do.
+
+Checks aimed at AI's typical errors pass the test when every paper
+receives them: resolving every reference catches an invented citation
+whoever invented it. Publishing the statement also meets the integrity
+codes' bar on concealing AI use.
+
+A venue that experiments on its own review can trial the arrangement:
+randomise whether those who decide see the statement, and compare
+decisions, scores, time to decision and disclosure rates.
+
+\textbf{Objection.} Disclosure is needed to study AI's effect on
+science. \textbf{Reply.} Statements collected and published serve that
+research without reaching anyone who decides. \emph{Uses}
+\hyperref[st-11.2]{Conclusion 11.2}.
+
+\section{Conclusion}\label{sec-conclusion}
+
+A proof of the Riemann Hypothesis has been checked, and who should be
+credited with it is still open. The paper set out to say what the rules
+on AI in research papers regulate, given that a check can settle the one
+question and leave the other. Its answer is that they track the
+producer, not the claim, and that what most of them regulate is credit.
+
+The answer rests on one test: hold a claim and its checks fixed, change
+only the producer, and see whether a rule's verdict moves. Every part of
+the five policies specific to AI fails it, and every criterion that
+passes, such as the bars on fabricated data and references, bound
+authors before AI and needs no rule about it. From premises the policies
+mostly state themselves, seven contradictions follow, each a place where
+a rule framed as protecting the record turns on who produced the work.
+
+What the failing parts settle is who is listed and recognised. By
+default credit falls to the people on the byline, by standing as much as
+by contribution, while readers confer it through citation and use
+whatever the gate decides. The costs fall unevenly. An insider who
+rewrites and stays silent pays nothing; an outsider pays the cost of
+standing always, and the cost of disclosure too if they disclose.
+
+Two norms turn these findings into a verdict: people alike in what a
+rule judges are owed like treatment, and a rule owes those it burdens
+its real reason. The ways the rules settle credit at the gate treat
+alike work differently, so they are unfair. The reason the policies
+give, the integrity of the record's claims, does not depend on the
+producer, so where a rule has no other reason that bears on the venue's
+aims, it is to that extent unethical. The verdict judges rules, not the
+sincerity of those who wrote them.
+
+What venues owe follows from the same norms: their real reason before
+authors do the work, a declared ranking where they ration reading, and
+like treatment of work alike on their stated grounds. One arrangement
+pays all three. Collect the AI-use statement, publish it for readers,
+and keep it, with the authors' identities, from everyone who decides.
+Readers keep the statement and the call on credit, those who decide see
+the work, and the record stays honest about who produced what.
+
+The verdict stops where a venue's aim is the person, as in education and
+the thesis, and where AI use is material because a result rests on a
+step the paper leaves closed; there a disclosure is a report on method,
+with the standing of any other. The paper grants, too, that triage by
+credential can be rational for a reader under load, and holds that it is
+still not fair to authors.
+
+One consequence stays a conjecture: a field that reads by credentials it
+issues closes over itself, and models trained on its writing help it
+close (\hyperref[st-8.19]{Consequence 8.19}). Its evidence so far is
+that models used in review carry the penalties on standing (Howell et
+al.~2025; Vasu et al.~2026).
+
+A venue that wants its rules to guard the record can run the test on
+them itself, criterion by criterion, by reading its own policy. A
+criterion whose verdict stays put tracks the claim. One whose verdict
+moves tracks the producer, most often as credit, and where a venue's aim
+is knowledge, credit is not the gate's to settle. The Riemann proof
+shows the order: the check comes first, and who is credited is left to
+those who read and use the work.
+
+\section*{Statements}\label{sec-statements}
+\addcontentsline{toc}{section}{Statements}
+
+\textbf{AI use.} The author wrote the first draft and developed and
+concluded the argument. Claude Opus 5.5 (Anthropic), through Claude
+Code, assisted with editing, searching and checking sources, and the
+repository's code, for clarity and thoroughness; the author checked all
+of it. The author checked the tool's terms of use and takes full
+responsibility for all content, references included. By this paper's own
+terms, that use is immaterial: a use is material only in a step that a
+result rests on and that the paper leaves closed (\hyperref[st-2.5]{Term
+2.5}), and the paper and its repository, the record of that use, leave
+every such step open. What the use bears on is credit, not whether the
+results hold. How much credit it leaves the author is for each reader to
+decide (\hyperref[st-6.6]{Conclusion 6.6}); whether the claims hold is
+settled by checking them.
+
+\textbf{Contribution.} CRediT: David T. Swanson in every role but
+funding acquisition. The AI tools he directed have none, as no
+instrument can.
+
+\textbf{Availability.} A minimal repository holds the quoted policy
+texts, the numbers taken from sources and the search record, so the
+search can be reproduced. Each web source in the references has an
+archived copy, and its access date is the day of that copy. It is
+deposited at https://doi.org/10.5281/zenodo.24825724; S1 to S59 are its
+cases, studies and sources, and S60 to S64 each gather one premise's
+whole support.
+
+\section*{References}\label{sec-references}
+\addcontentsline{toc}{section}{References}
+
+\input{../references/references.tex}
+
+\end{document}
