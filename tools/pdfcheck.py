@@ -1,14 +1,20 @@
-"""A PDF against Google Scholar's rules for the file, read with poppler's pdffonts and pdftotext only.
+"""A PDF against Google Scholar's rules for the file, read with poppler's pdffonts, pdftohtml and pdftotext only.
 
 Scholar asks for a PDF under 5 MB with searchable text, the title in a large font at the top of page 1, the authors
 on the line below it, and a References heading over the entries. What is measured:
 
-- the words' boxes from `pdftotext -bbox-layout`, grouped into poppler's lines and sorted top to bottom;
-- the title: the first lines of page 1, whose words read as the record's title;
-- the title's height: its tallest word box, which must be the tallest on page 1;
-- the body's height: the word-box height carried by the most characters in the whole document;
-- the title ratio: the title's height over the body's, rounded to two decimals when compared with the ratio
-  recorded in papers.yaml, so a changed PDF is caught.
+- the text runs of `pdftohtml -xml -i -zoom 3`, each with its box and its font's size, both in thirds of a point (3
+  is the largest zoom pdftohtml takes); a page's runs are grouped into lines, top to bottom, a run joining a line
+  when its middle lies within the height of the line's first run;
+- the title: page 1's first lines, read as the record's title, case-folded, where a colon of the title may fall at
+  a line break and be left out there, as when a subtitle begins its own line;
+- the title's size: the largest size among its runs, which must be the largest on page 1;
+- the body's size: the size carried by the most characters in the whole document;
+- the title ratio: the title's size over the body's, rounded to two decimals when compared with the ratio recorded
+  in papers.yaml, so a changed PDF is caught.
+
+The title's size is thus the size of the very text matched as the title. pdftotext gives page 1's plain text, in
+which the title and the authors must be found, and the text an abstract is read from.
 
 The PDF is read as data; nothing in it is run.
 """
@@ -24,40 +30,44 @@ from pathlib import Path
 
 MAX_BYTES = 5_000_000  # Scholar's 5 MB, read as decimal megabytes so the check is never looser than the rule
 DEPOSITED_FLOOR = 1.5  # the lowest recorded title ratio the deposited route takes (DECISIONS row 7)
+COPY_FLOOR = 1.8  # the lowest recorded title ratio a Scholar copy takes: its title about twice the body
+ZOOM = 3  # pdftohtml's largest zoom: sizes and boxes in thirds of a point
 
-_LINE = re.compile(r"<line [^>]*>(.*?)</line>", re.S)
-_WORD = re.compile(r'<word xMin="([-\d.]+)" yMin="([-\d.]+)" xMax="([-\d.]+)" yMax="([-\d.]+)">(.*?)</word>')
-_HEADING = re.compile(r"^(?:\d+\.?\s+)?References$")
+_FONTSPEC = re.compile(r'<fontspec id="(\d+)" size="(-?\d+)"')
+_PAGE = re.compile(r"<page number=\"\d+\"[^>]*>(.*?)</page>", re.S)
+_RUN = re.compile(r'<text top="(-?\d+)" left="(-?\d+)" width="(-?\d+)" height="(-?\d+)" font="(\d+)">(.*?)</text>',
+                  re.S)
+_TAG = re.compile(r"<[^>]*>")
+_HEADING = re.compile(r"^(?:\d+\.?\s+)?references$")
 
 
 @dataclass(frozen=True)
-class Word:
-    x0: float
-    y0: float
-    x1: float
-    y1: float
+class Run:
+    """One text run of pdftohtml's XML: its box and its font's size in thirds of a point, and its text."""
+
+    top: int
+    left: int
+    width: int
+    height: int
+    size: int
     text: str
 
     @property
-    def height(self) -> float:
-        return self.y1 - self.y0
+    def middle(self) -> float:
+        return self.top + self.height / 2
 
 
 @dataclass(frozen=True)
 class Line:
-    words: tuple[Word, ...]
+    runs: tuple[Run, ...]
 
     @property
     def text(self) -> str:
-        return " ".join(w.text for w in self.words)
+        return " ".join(r.text for r in self.runs)
 
     @property
-    def top(self) -> float:
-        return min(w.y0 for w in self.words)
-
-    @property
-    def left(self) -> float:
-        return min(w.x0 for w in self.words)
+    def size(self) -> int:
+        return max(r.size for r in self.runs)
 
 
 @dataclass
@@ -68,9 +78,9 @@ class Profile:
     fonts: list[tuple[str, str]] = field(default_factory=list)  # (name, type)
     title_lines: list[Line] = field(default_factory=list)
     line_below: Line | None = None
-    title_height: float = 0.0
-    largest_height: float = 0.0
-    body_height: float = 0.0
+    title_size: int = 0
+    largest_size: int = 0
+    body_size: int = 0
     body_chars: int = 0
     total_chars: int = 0
     headings: list[str] = field(default_factory=list)
@@ -78,7 +88,7 @@ class Profile:
 
     @property
     def ratio(self) -> float:
-        return self.title_height / self.body_height if self.body_height else 0.0
+        return self.title_size / self.body_size if self.body_size else 0.0
 
     @property
     def type3(self) -> list[str]:
@@ -105,18 +115,30 @@ def fonts(pdf: Path) -> list[tuple[str, str]]:
     return out
 
 
+def lines_of(runs: list[Run]) -> list[Line]:
+    """A page's runs as lines, top to bottom, each line's runs left to right."""
+    out: list[list[Run]] = []
+    for run in sorted(runs, key=lambda r: (r.top, r.left)):
+        first = out[-1][0] if out else None
+        if first is not None and first.top <= run.middle <= first.top + first.height:
+            out[-1].append(run)
+        else:
+            out.append([run])
+    return [Line(tuple(sorted(line, key=lambda r: r.left))) for line in out]
+
+
 def pages(pdf: Path) -> list[list[Line]]:
-    """Every page's lines, as poppler groups them, top to bottom."""
+    """Every page's lines, from pdftohtml's XML at zoom 3, images left out."""
+    xml = _run("pdftohtml", "-q", "-xml", "-i", "-zoom", str(ZOOM), "-stdout", str(pdf))
+    sizes = {int(i): int(s) for i, s in _FONTSPEC.findall(xml)}
     out = []
-    for page in _run("pdftotext", "-enc", "UTF-8", "-bbox-layout", str(pdf), "-").split("<page ")[1:]:
-        lines = []
-        for body in _LINE.findall(page):
-            words = tuple(Word(float(a), float(b), float(c), float(d), html.unescape(t))
-                          for a, b, c, d, t in _WORD.findall(body))
-            if words:
-                lines.append(Line(words))
-        lines.sort(key=lambda line: (round(line.top, 1), line.left))
-        out.append(lines)
+    for body in _PAGE.findall(xml):
+        runs = []
+        for top, left, width, height, font, inner in _RUN.findall(body):
+            text = html.unescape(_TAG.sub("", inner))
+            if text.strip():
+                runs.append(Run(int(top), int(left), int(width), int(height), sizes[int(font)], text.strip()))
+        out.append(lines_of(runs))
     return out
 
 
@@ -142,6 +164,34 @@ def squeeze(s: str) -> str:
     return re.sub(r"[\s\-‐‑]", "", normalize(s))
 
 
+def fold(s: str) -> str:
+    """Squeezed and case-folded, as a title or a name set in capitals is compared."""
+    return squeeze(s).casefold()
+
+
+def title_lines(lines: list[Line], title: str) -> int:
+    """How many of the page's first lines read as the title, or 0 if they do not: their text, folded, is the
+    title's, save that a colon of the title may fall at a line break and be left out there."""
+    want, at = fold(title), 0
+    for i, line in enumerate(lines):
+        got = fold(line.text)
+        if i and want[at:at + 1] == ":" and not want.startswith(got, at):
+            at += 1
+        if not got or not want.startswith(got, at):
+            return 0
+        at += len(got)
+        if at == len(want):
+            return i + 1
+    return 0
+
+
+def in_text(title: str, page_text: str) -> bool:
+    """The title is in the text, folded, under the same allowance: a colon may be left out only at a line break."""
+    lines = "\n".join(f for f in (fold(line) for line in page_text.splitlines()) if f)
+    pattern = "\n?".join("(?::|(?=\n))" if c == ":" else re.escape(c) for c in fold(title))
+    return re.search(pattern, lines) is not None
+
+
 def profile(pdf: Path, title: str) -> Profile:
     p = Profile(size=pdf.stat().st_size, fonts=fonts(pdf))
     every = pages(pdf)
@@ -149,28 +199,22 @@ def profile(pdf: Path, title: str) -> Profile:
         return p
     page1 = every[0]
     p.page1_text = text(pdf, 1, 1)
-    words1 = [w for line in page1 for w in line.words]
-    p.largest_height = max((w.height for w in words1), default=0.0)
-    # The title: page 1's first lines, as many as it takes for their words to read as the title.
-    wanted, got = squeeze(title), ""
-    for i, line in enumerate(page1):
-        got += squeeze(line.text)
-        if got == wanted:
-            p.title_lines = page1[:i + 1]
-            p.line_below = page1[i + 1] if i + 1 < len(page1) else None
-            break
-        if not wanted.startswith(got):
-            break
-    p.title_height = max((w.height for line in p.title_lines for w in line.words), default=0.0)
-    chars: Counter[float] = Counter()
+    p.largest_size = max((line.size for line in page1), default=0)
+    n = title_lines(page1, title)
+    if n:
+        p.title_lines = page1[:n]
+        p.line_below = page1[n] if n < len(page1) else None
+        p.title_size = max(line.size for line in p.title_lines)
+    chars: Counter[int] = Counter()
     for lines in every:
         for line in lines:
-            for w in line.words:
-                chars[round(w.height, 4)] += len(w.text)
+            for run in line.runs:
+                chars[run.size] += len(re.sub(r"\s", "", run.text))
     if chars:
-        p.body_height, p.body_chars = chars.most_common(1)[0]
+        p.body_size, p.body_chars = chars.most_common(1)[0]
         p.total_chars = sum(chars.values())
-    p.headings = [line.text for lines in every for line in lines if _HEADING.match(normalize(line.text))]
+    p.headings = [line.text for lines in every for line in lines
+                  if _HEADING.match(normalize(line.text).casefold())]
     return p
 
 
@@ -181,29 +225,34 @@ def problems(p: Profile, *, title: str, authors: list[str], route: str, recorded
         out.append(f"the PDF is {p.size} bytes, not under {MAX_BYTES}")
     if p.type3:
         out.append(f"Type 3 fonts: {', '.join(p.type3)}")
-    page1 = squeeze(p.page1_text)
-    if squeeze(title) not in page1:
+    page1 = fold(p.page1_text)
+    if not in_text(title, p.page1_text):
         out.append("the title is not in page 1's text")
     for name in authors:
-        if squeeze(name) not in page1:
+        if fold(name) not in page1:
             out.append(f"the author {name} is not in page 1's text")
     if not p.title_lines:
         out.append("the title is not the first text on page 1")
     else:
-        if p.title_height + 1e-6 < p.largest_height:
-            out.append(f"the title ({p.title_height:.4f}) is not the largest text on page 1 ({p.largest_height:.4f})")
+        if p.title_size < p.largest_size:
+            out.append(f"the title ({p.title_size}) is not the largest text on page 1 ({p.largest_size})")
         below = normalize(p.line_below.text) if p.line_below else ""
         for name in authors:
-            if squeeze(name) not in squeeze(below):
+            if fold(name) not in fold(below):
                 out.append(f"the author {name} is not on the line below the title (it reads {below!r})")
     if not p.headings:
         out.append("no References heading")
+    floor = DEPOSITED_FLOOR if route == "deposited" else COPY_FLOOR
     if recorded_ratio is None:
         out.append(f"no title ratio recorded; measured {p.ratio:.2f}")
     else:
         if round(p.ratio, 2) != recorded_ratio:
-            out.append(f"the title ratio measures {p.ratio:.4f} ({p.ratio:.2f}); papers.yaml records {recorded_ratio}")
-        if route == "deposited" and recorded_ratio < DEPOSITED_FLOOR:
-            out.append(f"the recorded title ratio {recorded_ratio} is below {DEPOSITED_FLOOR}: the paper takes the "
-                       f"scholar-copy route")
+            out.append(f"the title ratio measures {p.title_size}/{p.body_size} = {p.ratio:.4f} ({p.ratio:.2f}); "
+                       f"papers.yaml records {recorded_ratio}")
+        if recorded_ratio < floor:
+            if route == "deposited":
+                out.append(f"the recorded title ratio {recorded_ratio} is below {floor}: the paper takes the "
+                           f"scholar-copy route")
+            else:
+                out.append(f"the recorded title ratio {recorded_ratio} is below {floor}, a Scholar copy's floor")
     return out

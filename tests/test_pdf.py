@@ -12,33 +12,50 @@ import pdfmake
 import sitecheck
 from plant import IDS, PAPERS, has, planted
 
-TITLE = "A Synthetic Paper Title"
-AUTHOR = "Jane Q. Example"
+TITLE = pdfmake.TITLE
+AUTHOR = pdfmake.AUTHOR
 
 
 @pytest.mark.parametrize("entry", PAPERS, ids=IDS)
 def test_pdf(entry):
     problems, profile = sitecheck.pdf_problems(common.SITE, entry, common.Stored.of(entry))
-    assert problems == [], (f"title {profile.title_height:.4f}, body {profile.body_height:.4f} "
+    assert problems == [], (f"title {profile.title_size}, body {profile.body_size} in thirds of a point "
                             f"({profile.body_chars} of {profile.total_chars} characters), ratio {profile.ratio:.4f}")
 
 
-def synthetic(tmp_path, recorded: float | None = None, **kw) -> list[str]:
+def synthetic(tmp_path, recorded: float | None = None, record_title: str = TITLE, **kw) -> list[str]:
+    """The rules on a hand-made paper whose record has `record_title`; `kw` sets the paper (pdfmake.paper)."""
     pdf = tmp_path / "synthetic.pdf"
     pdf.write_bytes(pdfmake.paper(**kw))
-    profile = pdfcheck.profile(pdf, TITLE)
+    profile = pdfcheck.profile(pdf, record_title)
     ratio = recorded if recorded is not None else round(profile.ratio, 2)
-    return pdfcheck.problems(profile, title=TITLE, authors=[AUTHOR], route="deposited", recorded_ratio=ratio)
+    return pdfcheck.problems(profile, title=record_title, authors=[AUTHOR], route="deposited", recorded_ratio=ratio)
 
 
 def test_synthetic_paper_passes(tmp_path):
-    """The hand-made paper the plants start from passes every rule, its title 2.4 times its body."""
+    """The hand-made paper the plants start from passes every rule, its title 2.4 times its body (72 against 30
+    thirds of a point)."""
     assert synthetic(tmp_path, recorded=2.4) == []
+
+
+def test_title_matching_allowances(tmp_path):
+    """Title and author set in capitals pass, case-folded; so does a colon of the title left out where the title
+    breaks into a subtitle on its own line, and one kept at the end of a line."""
+    capitals = dict(title=("A SYNTHETIC PAPER:", "TITLE"), author="JANE Q. EXAMPLE")
+    assert synthetic(tmp_path, recorded=2.4, record_title="A Synthetic Paper: Title", **capitals) == []
+    subtitle = dict(title=("A Synthetic Paper", "Title"))
+    assert synthetic(tmp_path, recorded=2.4, record_title="A Synthetic Paper: Title", **subtitle) == []
 
 
 PLANTS = {
     "title not the largest (a Type 3-free PDF with a small title)":
         (dict(title_size=10, body_size=12), "is not the largest text on page 1"),
+    "a title that does not start page 1": (dict(before="Preprint"), "the title is not the first text on page 1"),
+    "a colon dropped within a line": (dict(title=("A Synthetic Paper Title",), record_title="A Synthetic: Paper Title"),
+                                      "the title is not the first text on page 1"),
+    "a colon dropped within a line, before a line break":
+        (dict(title=("A Synthetic Paper", "Title"), record_title="A Synthetic: Paper Title"),
+         "the title is not in page 1's text"),
     "a Type 3 font": (dict(type3=True), "Type 3 fonts"),
     "no searchable text on page 1": (dict(shapes_only=True), "the title is not in page 1's text"),
     "a date line between the title and the author": (dict(date_line=True), "is not on the line below the title"),
@@ -75,8 +92,12 @@ def test_plant_ratio(recorded, phrase):
     assert sitecheck.pdf_problems(common.SITE, PAPERS[0], stored)[0] == []
 
 
-def test_ratio_floor_only_binds_deposited():
-    """The 1.5 floor is the deposited route's; a Scholar copy's ratio is held only to its recorded value."""
-    p = pdfcheck.Profile(size=1, title_height=14.0, body_height=10.0)
-    assert not has(pdfcheck.problems(p, title="", authors=[], route="scholar-copy", recorded_ratio=1.4), "below")
-    assert has(pdfcheck.problems(p, title="", authors=[], route="deposited", recorded_ratio=1.4), "below")
+def test_ratio_floors():
+    """The deposited route's floor is 1.5 and a Scholar copy's 1.8: a ratio of 1.6 passes the first and fails the
+    second."""
+    p = pdfcheck.Profile(size=1, title_size=48, body_size=30)
+    assert not has(pdfcheck.problems(p, title="", authors=[], route="deposited", recorded_ratio=1.6), "below")
+    assert has(pdfcheck.problems(p, title="", authors=[], route="scholar-copy", recorded_ratio=1.6),
+               "below 1.8, a Scholar copy's floor")
+    p = pdfcheck.Profile(size=1, title_size=42, body_size=30)
+    assert has(pdfcheck.problems(p, title="", authors=[], route="deposited", recorded_ratio=1.4), "below 1.5")

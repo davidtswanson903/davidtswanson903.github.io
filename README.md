@@ -17,7 +17,7 @@ make check    # offline: every rule below, with a planted fault for each check
 make serve    # site/ on http://127.0.0.1:8000/
 ```
 
-`make build` and `make check` need nothing but this repository and poppler's `pdffonts` and `pdftotext`.
+`make build` and `make check` need nothing but this repository and poppler's `pdffonts`, `pdftohtml` and `pdftotext`.
 `make fetch` also reads each paper's public repository at its release tag, from a local clone named in `local.yaml`
 (ignored by git):
 
@@ -52,10 +52,12 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
 - **The PDF:**
   - its md5 is the record's;
   - it is under 5 MB, with no Type 3 font;
-  - its title and authors are found in page 1's text;
-  - the title is the largest text on page 1, with the authors on the line below;
+  - its title and authors are found in page 1's text, compared case-folded;
+  - the title is page 1's first lines and its largest text, with the authors on the line below; a colon of the
+    title may be left out only where it falls at a line break, as when a subtitle begins its own line;
   - a References heading is present;
-  - its title ratio equals the one `papers.yaml` records, which on the deposited route is at least 1.5.
+  - its title ratio, the title's font size over the body's in `pdftohtml`'s thirds of a point, equals the one
+    `papers.yaml` records, which on the deposited route is at least 1.5.
 - **The page:**
   - every tag is present, once where Scholar wants once, and each equals its source;
   - the date is in Scholar's form, and the PDF's address is absolute and in the page's directory;

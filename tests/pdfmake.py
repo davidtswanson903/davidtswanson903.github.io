@@ -19,29 +19,45 @@ class Doc:
         return self.pages[-1]
 
 
+TITLE = "A Synthetic Paper Title"
+AUTHOR = "Jane Q. Example"
+
+
 def paper(title_size: float = 24, body_size: float = 10, date_line: bool = False, references: bool = True,
-          type3: bool = False, pad: int = 0, shapes_only: bool = False) -> bytes:
-    """A two-page paper: title, author, body lines, and a References heading over entries on page 2."""
+          type3: bool = False, pad: int = 0, shapes_only: bool = False, title: tuple[str, ...] = (TITLE,),
+          author: str = AUTHOR, before: str | None = None, words: dict[str, str] | None = None) -> bytes:
+    """A two-page paper: title (one line per entry of `title`), author, body lines, and a References heading over
+    entries on page 2; a running head and a page number at the head and foot of each page. `before` sets a line
+    above the title; `words` replaces words of the body."""
     doc = Doc(pad=pad, shapes_only=shapes_only)
+    body = LOREM
+    for old, new in (words or {}).items():
+        body = body.replace(old, new)
     p1 = doc.page()
     y = 720.0
-    p1.append(("F1", title_size, y, "A Synthetic Paper Title"))
-    y -= title_size * 1.4
+    if before:
+        p1.append(("F1", 12, y + 30, before))
+    for line in title:
+        p1.append(("F1", title_size, y, line))
+        y -= title_size * 1.4
     if date_line:
         p1.append(("F1", 12, y, "4 December 2026"))
         y -= 18
-    p1.append(("F1", 12, y, "Jane Q. Example"))
+    p1.append(("F1", 12, y, author))
     y -= 30
     for _ in range(30):
-        p1.append(("F1", body_size, y, LOREM))
+        p1.append(("F1", body_size, y, body))
         y -= body_size * 1.5
+    p1.append(("F1", body_size, 40, "1"))
     p2 = doc.page()
+    p2.append(("F1", 8, 760, "A SYNTHETIC RUNNING HEAD"))
+    p2.append(("F1", body_size, 40, "2"))
     y = 720.0
     if type3:  # on page 2, so that it plants only the font and leaves page 1's sizes alone
         p2.append(("F3", body_size, y, "aaaa"))
         y -= body_size * 3
     for _ in range(20):
-        p2.append(("F1", body_size, y, LOREM))
+        p2.append(("F1", body_size, y, body))
         y -= body_size * 1.5
     if references:
         p2.append(("F1", 14, y - 10, "References"))

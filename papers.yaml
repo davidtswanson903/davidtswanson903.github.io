@@ -14,9 +14,10 @@ papers:
   # file: the deposited PDF, by its name in the paper record.
   # route: deposited (the site carries the deposited bytes) or scholar-copy (a copy built in the paper's repository
   #   under its Scholar flag, for a PDF that fails one of Scholar's rules).
-  # title_ratio: the PDF's title height over its body text's (the word-box height carried by the most characters),
-  #   to two decimals, as make check measures it; the check fails when the PDF measures otherwise. The deposited
-  #   route takes a ratio of at least 1.5 (DECISIONS row 7).
+  # title_ratio: the PDF's title size over its body text's (the font size carried by the most characters), both
+  #   read from pdftohtml in thirds of a point, to two decimals, as make check measures it; the check fails when the
+  #   PDF measures otherwise. The deposited route takes a ratio of at least 1.5, a Scholar copy at least 1.8
+  #   (DECISIONS rows 7 and 16).
   # source: the paper's public repository, the release tag, the file the paper was built from, and how the abstract
   #   is marked in it (latex-abstract: the abstract environment). The page's abstract is the paper record's own
   #   (its description of type abstract), which make check holds equal to this one.
@@ -25,7 +26,7 @@ papers:
     repository_record: 10.5281/zenodo.24825724
     file: credit-not-integrity-v0.1.0.pdf
     route: deposited
-    title_ratio: 1.57
+    title_ratio: 1.58
     source:
       repository: https://github.com/davidtswanson903/credit-not-integrity
       tag: v0.1.0
