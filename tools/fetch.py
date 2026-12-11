@@ -2,22 +2,26 @@
 
 The only step with network. It reads Zenodo's public API (https://zenodo.org/api/records/<id>) with no token and a
 generic user agent, and sends nothing else. Each record is stored as served, in Zenodo's default JSON and in its
-InvenioRDM JSON: the paper record, and the repository record where papers.yaml names one. The deposited PDF is
-stored only after its md5 and size equal the record's.
+InvenioRDM JSON: the paper record, and the repository record where papers.yaml names one. The deposited file is
+stored only after its md5 and size equal the record's. Where the paper is a member of a zip file of the record, the
+zip is kept in the ignored cache/<name>/ and the one member whose path ends as papers.yaml says is stored as the
+paper's PDF, with member.json: the zip's key and md5, and the member's full path, size, CRC-32 and md5.
 
 Then, where papers.yaml gives the paper's public repository and local.yaml names a local clone of it, the clone's
 origin must equal the GitHub address, and release.json stores the tag's commit, with the abstract's source file and
-its blob id where papers.yaml names one (git show; nothing is written, checked out or fetched there). No date of
-its own is written anywhere.
+its blob id where papers.yaml names one (git show; nothing is written, checked out or fetched there). A zip member
+must be the tag's blob at the same path in the tree. No date of its own is written anywhere.
 
     python -I tools/fetch.py [NAME ...]     (every paper in papers.yaml when no name is given)
 """
 from __future__ import annotations
 
+import io
 import json
 import subprocess
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -59,15 +63,42 @@ def fetch_records(paper: dict, stored: common.Stored) -> None:
     if entry is None:
         raise SystemExit(f"{paper['record']}: no file {paper['file']}")
     url = entry["links"]["self"]
-    pdf = get(url, "*/*")  # the file's content link answers 406 to an Accept of application/pdf
+    data = get(url, "*/*")  # the file's content link answers 406 to an Accept of application/pdf
     expected = common.record_md5(record, paper["file"])
-    if common.md5(pdf) != expected or len(pdf) != entry["size"]:
-        raise SystemExit(f"{url}: md5 {common.md5(pdf)}, {len(pdf)} bytes; the record has {expected}, "
+    if common.md5(data) != expected or len(data) != entry["size"]:
+        raise SystemExit(f"{url}: md5 {common.md5(data)}, {len(data)} bytes; the record has {expected}, "
                          f"{entry['size']} bytes. Nothing written.")
+    member = None
+    if stored.member:
+        pdf, member = read_member(data, paper["file"], stored.member)
+    else:
+        pdf = data
     for path, body in served.items():
         path.write_bytes(body)
+    if member:
+        cached = common.cached_file(paper)
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        cached.write_bytes(data)
+        stored.member_ids.write_text(json.dumps(member, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(f"{paper['name']}: {paper['file']} ({len(data)} bytes, md5 {expected}) kept in "
+              f"{cached.relative_to(common.ROOT).as_posix()}; its member {member['member']} "
+              f"({member['size']} bytes, md5 {member['md5']})")
     stored.pdf.write_bytes(pdf)
-    print(f"{paper['name']}: {len(served)} records and {paper['file']} ({len(pdf)} bytes, md5 {expected})")
+    print(f"{paper['name']}: {len(served)} records and {stored.pdf.name} ({len(pdf)} bytes, md5 {common.md5(pdf)})")
+
+
+def read_member(data: bytes, key: str, ending: str) -> tuple[bytes, dict]:
+    """The one member of the zip whose path ends with `ending`, read as data (zipfile checks its CRC-32)."""
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        found = [i for i in z.infolist() if common.member_matches(i.filename, ending)]
+        if len(found) != 1:
+            raise SystemExit(f"{key}: {len(found)} members end with {ending}, not one. Nothing written.")
+        info = found[0]
+        body = z.read(info)
+    if common.crc32(body) != f"{info.CRC:08x}":
+        raise SystemExit(f"{key}: {info.filename} does not match its CRC-32. Nothing written.")
+    return body, {"zip": key, "zip_md5": common.md5(data), "member": info.filename, "size": len(body),
+                  "crc32": common.crc32(body), "md5": common.md5(body)}
 
 
 def git(clone: str, *args: str) -> bytes:
@@ -87,6 +118,12 @@ def fetch_release(paper: dict, stored: common.Stored, clone: str | None) -> None
     tag = paper["tag"]
     commit = git(clone, "rev-parse", "--verify", f"{tag}^{{commit}}").decode().strip()
     ids = {"repository": paper["github"], "tag": tag, "commit": commit}
+    if stored.member:
+        member = common.load_json(stored.member_ids)["member"]
+        path = member.split("/", 1)[1]  # the zip's one top folder is GitHub's name for the tree
+        blob = git(clone, "rev-parse", "--verify", f"{tag}:{path}").decode().strip()
+        if common.git_blob_id(stored.pdf.read_bytes()) != blob:
+            raise SystemExit(f"{paper['name']}: {member} is not {path} at {tag} (blob {blob})")
     source = paper.get("source")
     if source:
         blob = git(clone, "rev-parse", "--verify", f"{tag}:{source['file']}").decode().strip()

@@ -21,8 +21,8 @@ def test_records_and_source(entry):
 
 @pytest.mark.parametrize("entry", PAPERS, ids=IDS)
 def test_release_is_the_tag(entry):
-    """Where local.yaml names a clone, release.json's commit is the tag's and the stored source file the tag's,
-    read again now (git rev-parse and git show, read only)."""
+    """Where local.yaml names a clone, release.json's commit is the tag's, and the stored source file and the
+    stored zip member are the tag's at their paths, read again now (git rev-parse and git show, read only)."""
     if not entry.get("github"):
         pytest.skip("no public repository")
     clone = common.local_settings().get("clones", {}).get(entry["name"])
@@ -39,6 +39,10 @@ def test_release_is_the_tag(entry):
     if entry.get("source"):
         shown = subprocess.run(git + ["show", f"{tag}:{entry['source']['file']}"], capture_output=True, check=True)
         assert shown.stdout == stored.source.read_bytes()
+    if entry.get("member"):
+        path = common.load_json(stored.member_ids)["member"].split("/", 1)[1]  # past the zip's top folder
+        shown = subprocess.run(git + ["show", f"{tag}:{path}"], capture_output=True, check=True)
+        assert shown.stdout == stored.pdf.read_bytes()
 
 
 @pytest.mark.parametrize("entry", PAPERS, ids=IDS)
@@ -103,6 +107,38 @@ def test_plant_printed_abstract_words(records_copy):
         wrong = copy.deepcopy(entry)
         wrong["abstract"][key] = value
         assert has(sitecheck.abstract_problems(wrong, stored, stored.pdf), phrase)
+
+
+def test_plant_member(records_copy):
+    """A paper deposited in a zip: a changed byte of the stored PDF fails against member.json, and member.json
+    naming another zip or another member fails against the record and papers.yaml; each passes restored."""
+    entry = next(e for e in PAPERS if e.get("member"))
+    stored = _stored(entry, records_copy)
+    check = lambda: sitecheck.source_problems(entry, stored)  # noqa: E731
+    assert check() == []
+    for path, old, new, phrase in (
+            (stored.pdf, b"%%EOF", b"%%EOG", "is not member.json's"),
+            (stored.member_ids, '"zip_md5": "', '"zip_md5": "0', "is not the record's"),
+            (stored.member_ids, "/paper/companion.pdf", "/paper/other.pdf", "does not end with")):
+        with planted(path, old, new):
+            assert has(check(), phrase), check()
+    assert check() == []
+
+
+def test_plant_paper_licence(records_copy):
+    """A paper licence other than its deposit's: the record's notes not naming it fails, and a licence no stored
+    record carries stops the page's check; both pass restored."""
+    entry = next(e for e in PAPERS if e.get("paper_licence"))
+    stored = _stored(entry, records_copy)
+    assert sitecheck.source_problems(entry, stored) == []
+    with planted(stored.paper_rdm, "The paper and the figures are under CC BY 4.0",
+                 "The paper and the figures are under CC BY-SA 4.0"):
+        assert has(sitecheck.source_problems(entry, stored), "no sentence of the record's notes names the paper")
+    other = copy.deepcopy(entry)
+    other["paper_licence"] = "cc-by-sa-4.0"
+    with pytest.raises(ValueError, match="no stored record carries the licence"):
+        sitecheck.paper_licence(other, stored)
+    assert sitecheck.source_problems(entry, stored) == []
 
 
 def test_plant_printed_abstract_hyphen():

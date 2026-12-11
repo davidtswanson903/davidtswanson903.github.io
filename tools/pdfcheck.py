@@ -3,9 +3,9 @@
 Scholar asks for a PDF under 5 MB with searchable text, the title in a large font at the top of page 1, the authors
 on the line below it, and a References heading over the entries. What is measured:
 
-- the text runs of `pdftohtml -xml -i -zoom 3`, each with its box and its font's size, both in thirds of a point (3
-  is the largest zoom pdftohtml takes); a page's runs are grouped into lines, top to bottom, a run joining a line
-  when its middle lies within the height of the line's first run;
+- the text runs of `pdftohtml -xml -i -zoom 3 -noroundcoord`, each with its box (unrounded) and its font's size,
+  both in thirds of a point (3 is the largest zoom pdftohtml takes); a page's runs are grouped into lines, top to
+  bottom, a run joining a line when its middle lies within the height of the line's first run;
 - the title: page 1's first lines, read as the record's title, case-folded, where a colon of the title may fall at
   a line break and be left out there, as when a subtitle begins its own line;
 - the title's size: the largest size among its runs, which must be the largest on page 1;
@@ -15,6 +15,9 @@ on the line below it, and a References heading over the entries. What is measure
 
 The title's size is thus the size of the very text matched as the title. pdftotext gives page 1's plain text, in
 which the title and the authors must be found, and the text an abstract is read from.
+
+A Scholar copy is held to the deposited PDF by their words (`words`): every page's lines in order, the furniture
+set aside, which is the lines repeated at the heads and feet of pages (`furniture`).
 
 The PDF is read as data; nothing in it is run.
 """
@@ -37,8 +40,9 @@ LIGATURES = {0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "f
 
 _FONTSPEC = re.compile(r'<fontspec id="(\d+)" size="(-?\d+)"')
 _PAGE = re.compile(r"<page number=\"\d+\"[^>]*>(.*?)</page>", re.S)
-_RUN = re.compile(r'<text top="(-?\d+)" left="(-?\d+)" width="(-?\d+)" height="(-?\d+)" font="(\d+)">(.*?)</text>',
-                  re.S)
+_NUMBER = r"(-?[\d.]+)"
+_RUN = re.compile(rf'<text top="{_NUMBER}" left="{_NUMBER}" width="{_NUMBER}" height="{_NUMBER}" font="(\d+)">'
+                  r"(.*?)</text>", re.S)
 _TAG = re.compile(r"<[^>]*>")
 _HEADING = re.compile(r"^(?:\d+\.?\s+)?references$")
 
@@ -47,10 +51,10 @@ _HEADING = re.compile(r"^(?:\d+\.?\s+)?references$")
 class Run:
     """One text run of pdftohtml's XML: its box and its font's size in thirds of a point, and its text."""
 
-    top: int
-    left: int
-    width: int
-    height: int
+    top: float
+    left: float
+    width: float
+    height: float
     size: int
     text: str
 
@@ -131,7 +135,7 @@ def lines_of(runs: list[Run]) -> list[Line]:
 
 def pages(pdf: Path) -> list[list[Line]]:
     """Every page's lines, from pdftohtml's XML at zoom 3, images left out."""
-    xml = _run("pdftohtml", "-q", "-xml", "-i", "-zoom", str(ZOOM), "-stdout", str(pdf))
+    xml = _run("pdftohtml", "-q", "-xml", "-i", "-zoom", str(ZOOM), "-noroundcoord", "-stdout", str(pdf))
     sizes = {int(i): int(s) for i, s in _FONTSPEC.findall(xml)}
     out = []
     for body in _PAGE.findall(xml):
@@ -139,7 +143,8 @@ def pages(pdf: Path) -> list[list[Line]]:
         for top, left, width, height, font, inner in _RUN.findall(body):
             text = html.unescape(_TAG.sub("", inner))
             if text.strip():
-                runs.append(Run(int(top), int(left), int(width), int(height), sizes[int(font)], text.strip()))
+                runs.append(Run(float(top), float(left), float(width), float(height), sizes[int(font)],
+                                text.strip()))
         out.append(lines_of(runs))
     return out
 
@@ -192,6 +197,44 @@ def in_text(title: str, page_text: str) -> bool:
     lines = "\n".join(f for f in (fold(line) for line in page_text.splitlines()) if f)
     pattern = "\n?".join("(?::|(?=\n))" if c == ":" else re.escape(c) for c in fold(title))
     return re.search(pattern, lines) is not None
+
+
+def _masked(line: Line) -> str:
+    """A line's text with each run of digits as one #, so that running heads and page numbers read alike."""
+    return re.sub(r"\d+", "#", normalize(line.text))
+
+
+def furniture(every: list[list[Line]]) -> list[set[int]]:
+    """The lines repeated at the heads and feet of pages (running heads, page numbers, a long table's repeated
+    head), page by page, by their place on the page. Each page's first line is furniture when it is a bare number
+    or when, its numbers masked, it is also the first line of another page; on the pages where it was, the next line
+    is held to the same test among those pages' next lines, and so on down. The feet are taken likewise, from each
+    page's last line up."""
+    out: list[set[int]] = [set() for _ in every]
+    for step in (1, -1):
+        depth = {n: 0 for n, lines in enumerate(every) if lines}
+        while depth:
+            at = {n: (d if step == 1 else len(every[n]) - 1 - d) for n, d in depth.items()}
+            at = {n: i for n, i in at.items() if 0 <= i < len(every[n]) and i not in out[n]}
+            seen = Counter(_masked(every[n][i]) for n, i in at.items())
+            depth = {}
+            for n, i in at.items():
+                text = _masked(every[n][i])
+                if text == "#" or seen[text] > 1:
+                    out[n].add(i)
+                    depth[n] = (i + 1) if step == 1 else (len(every[n]) - i)
+    return out
+
+
+def words(pdf: Path) -> list[str]:
+    """The PDF's words in reading order, page by page and line by line, furniture set aside."""
+    every = pages(pdf)
+    out = []
+    for lines, aside in zip(every, furniture(every)):
+        for i, line in enumerate(lines):
+            if i not in aside:
+                out += normalize(line.text).split()
+    return out
 
 
 def profile(pdf: Path, title: str) -> Profile:

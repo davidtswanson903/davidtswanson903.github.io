@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 scratch/
 local.yaml
+# Fetched zip files, kept for make scholar-copy (make fetch checks their md5 against the record).
+cache/

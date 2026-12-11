@@ -40,6 +40,7 @@ class Page(HTMLParser):
         self.h1 = ""
         self.abstract = ""
         self.paragraphs: list[str] = []  # the abstract's paragraphs
+        self.type_line = ""  # the article's <p class="meta">
         self._in: str | None = None
         self._script: tuple[str | None, str | None] | None = None
         self._script_text: list[str] = []
@@ -63,6 +64,8 @@ class Page(HTMLParser):
             self._script, self._script_text = (a.get("type"), a.get("src")), []
         if tag in ("title", "h1"):
             self._in = tag
+        if tag == "p" and a.get("class") == "meta" and not self.type_line:
+            self._in = "type_line"
         if self._abstract_depth:
             if tag not in VOID:
                 self._abstract_depth += 1
@@ -75,7 +78,7 @@ class Page(HTMLParser):
         if tag == "script" and self._script is not None:
             self.scripts.append((*self._script, "".join(self._script_text)))
             self._script = None
-        if tag == self._in:
+        if tag == self._in or (tag == "p" and self._in == "type_line"):
             self._in = None
         if self._abstract_depth and tag not in VOID:
             self._abstract_depth -= 1
@@ -87,6 +90,8 @@ class Page(HTMLParser):
             self.title += data
         elif self._in == "h1":
             self.h1 += data
+        elif self._in == "type_line":
+            self.type_line += data
         if self._abstract_depth:
             self.abstract += data
             if self.paragraphs:
@@ -125,6 +130,25 @@ def printed_abstract(entry: dict, stored: common.Stored) -> list[str]:
             raise ValueError(f"the abstract's paragraph {first!r} is not in it once, in order")
         cuts.append(span.index(first))
     return [span[a:b].strip() for a, b in zip(cuts, cuts[1:] + [len(span)])]
+
+
+def paper_licence(entry: dict, stored: common.Stored) -> dict:
+    """The paper's licence as a record states it (InvenioRDM rights): its record's, or, where papers.yaml gives a
+    paper_licence, that of the stored records carrying that id, which must agree."""
+    if not entry.get("paper_licence"):
+        return common.load_json(stored.paper_rdm)["metadata"]["rights"][0]
+    carriers = [r for path in sorted(stored.folder.parent.glob("*/*.rdm.json"))
+                for r in common.load_json(path)["metadata"]["rights"] if r["id"] == entry["paper_licence"]]
+    if not carriers:
+        raise ValueError(f"no stored record carries the licence {entry['paper_licence']}")
+    if any((r["title"], r["props"]["url"]) != (carriers[0]["title"], carriers[0]["props"]["url"]) for r in carriers):
+        raise ValueError(f"the stored records disagree on the licence {entry['paper_licence']}")
+    return carriers[0]
+
+
+def is_deposit(stored: common.Stored) -> bool:
+    """The paper record is a deposit the paper is published inside, not a publication."""
+    return common.load_json(stored.paper_rdm)["metadata"]["resource_type"]["id"] in sources.DEPOSIT_KINDS
 
 
 def abstract_text(entry: dict, stored: common.Stored) -> str:
@@ -174,7 +198,7 @@ def expected_tags(entry: dict, stored: common.Stored, base: str, owner: str) -> 
         "DC.creator": names,
         "DC.date": [date],
         "DC.identifier": [record["doi_url"]],
-        "DC.rights": [rdm["metadata"]["rights"][0]["props"]["url"]],
+        "DC.rights": [paper_licence(entry, stored)["props"]["url"]],
         "og:type": ["article"],
         "og:title": [title],
         "og:description": [description],
@@ -207,7 +231,7 @@ def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -
         "headline": md["title"],
         "datePublished": md["publication_date"],
         "sameAs": record["links"]["self_html"],
-        "license": rdm["metadata"]["rights"][0]["props"]["url"],
+        "license": paper_licence(entry, stored)["props"]["url"],
         "keywords": md["keywords"],
         "inLanguage": sources.LANGUAGES[md["language"]],
     }
@@ -230,14 +254,18 @@ def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -
     encoding = ld.get("encoding") or {}
     if encoding.get("contentUrl") != f"{url}{entry['name']}.pdf":
         out.append(f"JSON-LD encoding {encoding!r} is not the PDF")
-    if not entry.get("repository_record"):
+    if is_deposit(stored):
+        repo, repo_rdm = record, rdm
+    elif entry.get("repository_record"):
+        repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
+    else:
         if "isBasedOn" in ld:
             out.append("JSON-LD has isBasedOn, but the paper has no repository record")
         return out
-    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
     based = ld.get("isBasedOn") or {}
     want_repo = {"@type": "SoftwareSourceCode", "name": repo["metadata"]["title"], "identifier": repo["doi_url"],
-                 "license": repo_rdm["metadata"]["rights"][0]["props"]["url"]}
+                 "license": repo_rdm["metadata"]["rights"][0]["props"]["url"],
+                 "version": repo["metadata"].get("version")}
     if entry.get("github"):
         want_repo["codeRepository"] = common.load_json(stored.release)["repository"]
     out += [f"JSON-LD isBasedOn {k} is {based.get(k)!r}, not {v!r}" for k, v in want_repo.items()
@@ -283,9 +311,13 @@ def page_problems(site: Path, entry: dict, stored: common.Stored, base: str, own
     canonical = [href for rel, href in page.links if rel == "canonical"]
     if canonical != [url]:
         out.append(f"canonical {canonical!r}, not [{url!r}]")
-    record = common.load_json(stored.paper)
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
     if page.title.strip() != record["metadata"]["title"] or page.h1.strip() != record["metadata"]["title"]:
         out.append("the page's title or heading is not the record's title")
+    kind = rdm["metadata"]["resource_type"]
+    kind = sources.DEPOSIT_KINDS.get(kind["id"], kind["title"]["en"])
+    if page.type_line.strip() != f"{kind}, published {record['metadata']['publication_date']}":
+        out.append(f"the page's type line {page.type_line.strip()!r} is not '{kind}, published ...'")
     if entry["abstract"]["from"] == "pdf":
         if page.paragraphs != printed_abstract(entry, stored):
             out.append("the page's abstract is not the PDF's abstract, paragraph for paragraph")
@@ -322,13 +354,43 @@ def source_problems(entry: dict, stored: common.Stored) -> list[str]:
     if entry.get("repository_record"):
         out += _repository_problems(entry, stored, rdm)
     pdf = stored.pdf.read_bytes()
-    if common.md5(pdf) != common.record_md5(record, entry["file"]):
+    if entry.get("member"):
+        out += _member_problems(entry, stored, record)
+    elif common.md5(pdf) != common.record_md5(record, entry["file"]):
         out.append(f"the stored PDF's md5 {common.md5(pdf)} is not the record's")
     if entry.get("github"):
         out += _release_problems(entry, stored)
     elif stored.release.exists():
         out.append("release.json is stored, but papers.yaml gives no public repository")
+    if entry.get("paper_licence"):
+        out += _paper_licence_problems(entry, stored, rdm)
     return out
+
+
+def _member_problems(entry: dict, stored: common.Stored, record: dict) -> list[str]:
+    """The stored PDF is the zip member member.json describes, and member.json names the record's zip, its md5 and
+    a member whose path ends as papers.yaml says."""
+    out = []
+    ids, pdf = common.load_json(stored.member_ids), stored.pdf.read_bytes()
+    if ids["zip"] != entry["file"] or ids["zip_md5"] != common.record_md5(record, entry["file"]):
+        out.append(f"member.json's zip {ids['zip']} ({ids['zip_md5']}) is not the record's {entry['file']}")
+    if not common.member_matches(ids["member"], entry["member"]):
+        out.append(f"member.json's member {ids['member']} does not end with {entry['member']}")
+    got = {"size": len(pdf), "crc32": common.crc32(pdf), "md5": common.md5(pdf)}
+    out += [f"the stored PDF's {k} {v} is not member.json's {ids[k]}" for k, v in got.items() if ids[k] != v]
+    return out
+
+
+def _paper_licence_problems(entry: dict, stored: common.Stored, rdm: dict) -> list[str]:
+    """A paper whose licence is not its deposit's: a sentence of the record's notes names the paper and the licence,
+    the licence written as its id in capitals with spaces for hyphens (cc-by-4.0, CC BY 4.0)."""
+    notes = " ".join(plain(d["description"]) for d in rdm["metadata"].get("additional_descriptions", [])
+                     if d["type"]["id"] == "notes")
+    named = entry["paper_licence"].upper().replace("-", " ")
+    sentences = re.split(r"(?<=\.)\s+", notes)
+    if not any(re.search(r"\bpaper\b", t, re.I) and re.search(rf"\b{re.escape(named)}\b", t) for t in sentences):
+        return [f"no sentence of the record's notes names the paper and {named}"]
+    return []
 
 
 def _repository_problems(entry: dict, stored: common.Stored, rdm: dict) -> list[str]:
@@ -388,12 +450,15 @@ def abstract_problems(entry: dict, stored: common.Stored, pdf: Path) -> list[str
 
 
 def pdf_problems(site: Path, entry: dict, stored: common.Stored) -> tuple[list[str], pdfcheck.Profile]:
-    """The site's PDF: the deposited bytes (md5 equal to the record's) and Scholar's rules for the file."""
+    """The site's PDF: the deposited bytes (md5 equal to the record's), or on the copy route the copy make
+    scholar-copy stored (held to the deposited PDF by copy_problems); and Scholar's rules for the file."""
     pdf = site / "papers" / entry["name"] / f"{entry['name']}.pdf"
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
     out = []
     if entry["route"] == "deposited" and common.md5(pdf.read_bytes()) != common.record_md5(record, entry["file"]):
         out.append(f"the PDF's md5 {common.md5(pdf.read_bytes())} is not the record's")
+    if entry["route"] == "scholar-copy" and pdf.read_bytes() != stored.copy.read_bytes():
+        out.append("the PDF is not the Scholar copy make scholar-copy stored")
     authors = [f"{c['person_or_org']['given_name']} {c['person_or_org']['family_name']}"
                for c in rdm["metadata"]["creators"]]
     profile = pdfcheck.profile(pdf, record["metadata"]["title"])
@@ -546,3 +611,47 @@ def tree_differences(a: Path, b: Path) -> list[str]:
     out += [f"only in {b.name}: {f}" for f in sorted(files_b - files_a)]
     out += [f"differs: {f}" for f in sorted(files_a & files_b) if (a / f).read_bytes() != (b / f).read_bytes()]
     return out
+
+
+# ------------------------------------------------------------------------------------------------ Scholar copies
+def copy_words_problems(deposited: Path, copy: Path) -> list[str]:
+    """The copy's words are the deposited PDF's, in order, the title's included, furniture set aside."""
+    out = []
+    a, b = pdfcheck.words(deposited), pdfcheck.words(copy)
+    if a != b:
+        at = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        out.append(f"the copy's words are not the deposited PDF's: at word {at}, {a[at:at + 6]} against "
+                   f"{b[at:at + 6]} ({len(a)} and {len(b)} words)")
+    return out
+
+
+def copy_problems(entry: dict, stored: common.Stored, scholar: Path = common.SCHOLAR) -> list[str]:
+    """A Scholar copy, offline: copy.json names the record's zip and the member make fetch stored, the flag file
+    and its sha256 are the committed flag file's, and the stored copy is the one it describes; the copy's words, and
+    its page-1 title's, are the deposited PDF's. The site's PDF is held to the stored copy by pdf_problems."""
+    out = []
+    record = common.load_json(stored.paper)
+    ids = common.load_json(stored.copy_ids)
+    flag = common.flag_file(entry, scholar)
+    if ids["zip"] != entry["file"] or ids["zip_md5"] != common.record_md5(record, entry["file"]):
+        out.append(f"copy.json's zip {ids['zip']} ({ids['zip_md5']}) is not the record's {entry['file']}")
+    if ids["member"] != common.load_json(stored.member_ids)["member"]:
+        out.append(f"copy.json's member {ids['member']} is not member.json's")
+    if ids["flag"] != common.flag_file(entry).relative_to(common.ROOT).as_posix():
+        out.append(f"copy.json's flag file {ids['flag']} is not the paper's")
+    if not flag.is_file() or common.sha256(flag.read_bytes()) != ids["flag_sha256"]:
+        out.append(f"the flag file {flag.name} is not the one copy.json records (sha256 {ids['flag_sha256']})")
+    if common.md5(stored.copy.read_bytes()) != ids["copy_md5"]:
+        out.append(f"the stored copy is not the one copy.json records (md5 {ids['copy_md5']})")
+    out += copy_words_problems(stored.pdf, stored.copy)
+    return out + copy_title_problems(stored.pdf, stored.copy, record["metadata"]["title"])
+
+
+def copy_title_problems(deposited: Path, copy: Path, title: str) -> list[str]:
+    """The lines read as the title at the top of page 1 carry the same words in the copy as in the deposited PDF,
+    however the larger size breaks them."""
+    got = [[w for line in pdfcheck.profile(pdf, title).title_lines for w in pdfcheck.normalize(line.text).split()]
+           for pdf in (deposited, copy)]
+    if not got[0] or got[0] != got[1]:
+        return [f"the copy's page-1 title words {got[1]} are not the deposited PDF's {got[0]}"]
+    return []

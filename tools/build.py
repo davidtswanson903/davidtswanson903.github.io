@@ -1,9 +1,10 @@
 """make build: the site, offline, from papers.yaml and records/ only, into site/.
 
 Every field a page carries comes from tools/sources.py's reading of the stored records; the only words of the
-site's own are its labels (Abstract, Keywords, PDF, DOI, Repository, Licence, Publications, Not found). The output
-is the same bytes on every run: no date but the records' publication dates, files written in one order with LF
-line ends.
+site's own are its labels (Abstract, Keywords, PDF, DOI, Repository, Licence, Publications, Not found, the type line
+of a paper inside a deposit) and the sentence a Scholar copy's page adds. A page's PDF is the deposited bytes, or on
+the scholar-copy route the copy make scholar-copy stored. The output is the same bytes on every run: no date but the
+records' publication dates, files written in one order with LF line ends.
 
     python -I tools/build.py [OUT]     (OUT defaults to site/)
 """
@@ -38,7 +39,7 @@ h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.75rem; }
 h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 p { margin: 0 0 0.75rem; }
 a { color: #1a4f8b; }
-.byline, .meta, .links { margin: 0.25rem 0; }
+.byline, .meta, .links, .note { margin: 0.25rem 0; }
 .keywords { font-size: 0.95rem; }
 ul.papers { list-style: none; margin: 0; padding: 0; }
 ul.papers li { margin: 0 0 1.25rem; }
@@ -48,6 +49,9 @@ ul.papers li { margin: 0 0 1.25rem; }
 """
 
 ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n"
+# The one sentence a page on the scholar-copy route adds, linking the record that holds the deposited file.
+COPY_NOTE = ('<p class="note">The PDF here is the paper as deposited, with only its title set larger; the deposited '
+             "file is in the {record}.</p>")
 
 
 def a(href: str, text: str) -> str:
@@ -169,6 +173,7 @@ def paper_page(p: Paper, base: str, owner: Person) -> str:
         f'<p class="byline">{person_line(p.creators)}</p>',
         f'<p class="meta">{escape(p.resource_type, quote=False)}, published {escape(p.date, quote=False)}</p>',
         f'<p class="links">{a(pdf, "PDF")} · DOI {a(p.doi_url, p.doi)} · {a(p.record_url, "Zenodo")}</p>',
+        *([COPY_NOTE.format(record=a(p.record_url, "Zenodo record"))] if p.route == "scholar-copy" else []),
         "<h2>Abstract</h2>",
         '<div id="abstract">',
         *[f"<p>{paragraph}</p>" for paragraph in p.abstract_html],
@@ -242,13 +247,16 @@ def files(settings: dict, records: Path = common.RECORDS) -> dict[str, bytes]:
         raise ValueError(f"the site's base {base} must be https and end with /")
     out: dict[str, bytes] = {}
     papers = []
+    known = sources.licences(settings, records)
     for entry in settings["papers"]:
         stored = common.Stored.of(entry, records)
-        papers.append(sources.load(entry, stored))
+        papers.append(sources.load(entry, stored, known))
         if entry["route"] == "deposited":
             pdf = stored.pdf.read_bytes()
+        elif entry["route"] == "scholar-copy":
+            pdf = stored.copy.read_bytes()
         else:
-            raise ValueError(f"{entry['name']}: the route {entry['route']} has no copy to carry")
+            raise ValueError(f"{entry['name']}: no route {entry['route']}")
         out[f"papers/{entry['name']}/{entry['name']}.pdf"] = pdf
     owner = site_owner(papers)
     for p in papers:

@@ -7,7 +7,10 @@
   the record.
 - The deposited PDF's page 1 (pdftotext), where papers.yaml takes the abstract from the PDF: the text between the
   first and last words papers.yaml names.
-- The repository record (both JSONs), where the paper has one: its title, DOI, version and licence.
+- The repository record (both JSONs), where the paper has one: its title, DOI, version and licence. A paper
+  published inside a software deposit has the deposit, its own record, for its repository.
+- The paper's licence: its record's, or, where papers.yaml gives a paper_licence (a deposit whose licence is not the
+  paper's), the title and address of a stored record carrying that licence id.
 - release.json, written by make fetch: the GitHub address, checked there against the local clone's origin.
 
 Where two serializations carry the same field, they must agree, or the build stops.
@@ -18,12 +21,16 @@ import re
 from dataclasses import dataclass
 from html import escape
 from html.parser import HTMLParser
+from pathlib import Path
 
 import common
 import pdfcheck
 
 # ISO 639-3, as the records give a language, to the ISO 639-1 code pages and Scholar's citation_language use.
 LANGUAGES = {"eng": "en"}
+# The type line of a paper whose record is not a publication but a deposit the paper is published inside, by the
+# record's resource type; any other record gives its own resource type's title.
+DEPOSIT_KINDS = {"software": "Paper in a software deposit"}
 DESCRIPTION_MAX = 160
 
 
@@ -169,6 +176,20 @@ def _licence(rdm: dict) -> Licence:
     return Licence(r["id"], r["title"]["en"], r["props"]["url"])
 
 
+def licences(settings: dict, records: Path = common.RECORDS) -> dict[str, Licence]:
+    """Each licence id the stored records carry (paper and repository records, InvenioRDM JSON), with its title and
+    address; records that carry the same id must agree on them."""
+    out: dict[str, Licence] = {}
+    for entry in settings["papers"]:
+        stored = common.Stored.of(entry, records)
+        for path in (stored.paper_rdm, stored.repository_rdm):
+            if path.exists():
+                licence = _licence(common.load_json(path))
+                if out.setdefault(licence.id, licence) != licence:
+                    raise ValueError(f"the stored records disagree on the licence {licence.id}")
+    return out
+
+
 def _creators(record: dict, rdm: dict) -> tuple[Person, ...]:
     people = []
     for plain, full in zip(record["metadata"]["creators"], rdm["metadata"]["creators"], strict=True):
@@ -221,12 +242,21 @@ def pdf_abstract(page_text: str, firsts: list[str], last: str) -> list[str]:
     return paragraphs
 
 
-def load(paper: dict, stored: common.Stored) -> Paper:
+def load(paper: dict, stored: common.Stored, known: dict[str, Licence]) -> Paper:
+    """The paper as its page shows it; `known` is every licence the stored records carry (`licences`)."""
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
     _agree("paper's DOI", paper["record"], record["doi"], rdm["pids"]["doi"]["identifier"])
     _agree("title", record["metadata"]["title"], rdm["metadata"]["title"])
     _agree("date", record["metadata"]["publication_date"], rdm["metadata"]["publication_date"])
-    _agree("licence", record["metadata"]["license"]["id"], _licence(rdm).id)
+    kind = rdm["metadata"]["resource_type"]
+    deposit = kind["id"] in DEPOSIT_KINDS
+    if paper.get("paper_licence"):
+        if paper["paper_licence"] not in known:
+            raise ValueError(f"{paper['name']}: no stored record carries the licence {paper['paper_licence']}")
+        licence = known[paper["paper_licence"]]
+    else:
+        _agree("licence", record["metadata"]["license"]["id"], _licence(rdm).id)
+        licence = _licence(rdm)
     github = None
     if paper.get("github"):
         ids = common.load_json(stored.release)
@@ -242,7 +272,19 @@ def load(paper: dict, stored: common.Stored) -> Paper:
     else:
         raise ValueError(f"{paper['name']}: no abstract from {source['from']}")
     repository = None
-    if paper.get("repository_record"):
+    if deposit:
+        if paper.get("repository_record"):
+            raise ValueError(f"{paper['name']}: a paper inside a deposit has the deposit for its repository")
+        repository = Repository(
+            title=record["metadata"]["title"],
+            doi=record["doi"],
+            doi_url=record["doi_url"],
+            record_url=record["links"]["self_html"],
+            version=record["metadata"].get("version"),
+            licence=_licence(rdm),
+            github=github,
+        )
+    elif paper.get("repository_record"):
         repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
         _agree("repository's DOI", paper["repository_record"], repo["doi"], repo_rdm["pids"]["doi"]["identifier"])
         repository = Repository(
@@ -263,10 +305,10 @@ def load(paper: dict, stored: common.Stored) -> Paper:
         doi=record["doi"],
         doi_url=record["doi_url"],
         record_url=record["links"]["self_html"],
-        resource_type=rdm["metadata"]["resource_type"]["title"]["en"],
+        resource_type=DEPOSIT_KINDS.get(kind["id"], kind["title"]["en"]),
         language=LANGUAGES[record["metadata"]["language"]],
         keywords=tuple(record["metadata"]["keywords"]),
-        licence=_licence(rdm),
+        licence=licence,
         abstract_html=tuple(h for h, _ in paragraphs),
         abstract_text=tuple(t for _, t in paragraphs),
         repository=repository,

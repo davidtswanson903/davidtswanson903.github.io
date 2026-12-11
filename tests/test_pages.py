@@ -76,3 +76,21 @@ def test_plant_page_printed_abstract(site_copy, base, owner):
     with planted(page, '"@type": "ScholarlyArticle",', '"@type": "ScholarlyArticle",\n  "isBasedOn": {},'):
         assert has(check(), "JSON-LD has isBasedOn"), check()
     assert check() == []
+
+
+def test_plant_page_deposit(site_copy, base, owner):
+    """A paper published inside a software deposit: a type line not the deposit's, a licence tag that is the
+    deposit's rather than the paper's, and an isBasedOn not the deposit's version each fail, and pass restored."""
+    entry = next(e for e in PAPERS if e.get("paper_licence"))
+    stored = common.Stored.of(entry)
+    page = site_copy / "papers" / entry["name"] / "index.html"
+    check = lambda: sitecheck.page_problems(site_copy, entry, stored, base, owner)  # noqa: E731
+    assert check() == []
+    for old, new, phrase in (
+            ('<p class="meta">Paper in a software deposit,', '<p class="meta">Software,', "the page's type line"),
+            ('<meta name="DC.rights" content="https://creativecommons.org/licenses/by/4.0/legalcode">',
+             '<meta name="DC.rights" content="http://www.apache.org/licenses/LICENSE-2.0">', "DC.rights is"),
+            ('"version": "1.1.0"', '"version": "1.0.0"', "JSON-LD isBasedOn version")):
+        with planted(page, old, new):
+            assert has(check(), phrase), check()
+    assert check() == []

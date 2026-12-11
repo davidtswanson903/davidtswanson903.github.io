@@ -1,6 +1,6 @@
 # The site and its papers. Everything a page shows comes from the records make fetch stores under records/<name>/
-# (the Zenodo records, the deposited PDF, the release tag's commit and the abstract's source there); this file only
-# names them.
+# (the Zenodo records, the deposited PDF, the release tag's commit and the abstract's source there) and, for a
+# Scholar copy, from the copy make scholar-copy stores there; this file only names them.
 site:
   # Where Pages serves the site: every absolute address the pages carry starts here.
   base: https://davidtswanson903.github.io/
@@ -12,15 +12,22 @@ papers:
   # name: the paper's public name; its page is papers/<name>/ and its PDF papers/<name>/<name>.pdf, one stable
   #   address across versions.
   # record, repository_record: the paper's Zenodo record and, where the paper has one, its repository's, by DOI.
-  # file: the deposited PDF, by its name in the paper record.
-  # route: deposited (the site carries the deposited bytes) or scholar-copy (a copy built in the paper's repository
-  #   under its Scholar flag, for a PDF that fails one of Scholar's rules).
+  # file: the deposited PDF, by its name in the paper record; or, with member, the zip file the record deposits.
+  # member: where the paper is a PDF inside that zip, the end of its path there (the zip's top folder aside). make
+  #   fetch keeps the zip in the ignored cache/<name>/ and stores the one member whose path ends so, with
+  #   member.json.
+  # route: deposited (the site carries the deposited bytes) or scholar-copy (for a PDF that fails one of Scholar's
+  #   rules, a copy built here from the public release the record deposits, with only its title set larger by the
+  #   flag file scholar/<name>/scholar.tex: make scholar-copy NAME=<name>).
   # title_ratio: the PDF's title size over its body text's (the font size carried by the most characters), both
   #   read from pdftohtml in thirds of a point, to two decimals, as make check measures it; the check fails when the
   #   PDF measures otherwise. The deposited route takes a ratio of at least 1.5, a Scholar copy at least 1.8
   #   (DECISIONS rows 7 and 16).
   # github, tag: the paper's public repository and its release tag, where it has one. make fetch checks the address
   #   against the local clone's origin and stores the tag's commit in records/<name>/release.json.
+  # paper_licence: where the record is a deposit whose licence is not the paper's, the paper's licence, by its
+  #   InvenioRDM id; its title and address come from a stored record that carries it, and make check finds a
+  #   sentence of the record's notes naming the paper and the licence.
   # abstract: where the page's abstract comes from. record: the paper record's own (its description of type
   #   abstract). pdf: the text page 1 of the deposited PDF prints, from the first paragraph's first words to the
   #   last words, each later paragraph starting at its first words; its lines are joined with a space, and a line
@@ -61,3 +68,18 @@ papers:
       paragraphs:
         - Inspections are cut once they work
       last: anyone in it cares.
+  - name: failure-that-did-not-happen-companion
+    record: 10.5281/zenodo.24449605
+    file: davidtswanson903/failure-that-did-not-happen-companion-v1.1.0.zip
+    member: paper/companion.pdf
+    route: scholar-copy
+    title_ratio: 1.88
+    github: https://github.com/davidtswanson903/failure-that-did-not-happen-companion
+    tag: v1.1.0
+    paper_licence: cc-by-4.0
+    abstract:
+      from: pdf
+      paragraphs:
+        - This paper takes a reader
+        - The theorems are in Lean 4
+      last: for that purpose.
