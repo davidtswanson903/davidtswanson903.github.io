@@ -7,9 +7,9 @@ row 2); "Swanson" is David T. Swanson.
    `davidtswanson903.github.io`. Add it as the remote `origin` and push `main`.
 2. **Managing session.** Enable Pages with the source "GitHub Actions". The workflow `.github/workflows/pages.yml`
    runs `make check` on the pushed tree and, if it passes, deploys the committed `site/` (DECISIONS row 13).
-   - At the first run, confirm that the major tags it names exist and run: `actions/configure-pages@v5`,
-     `actions/upload-pages-artifact@v4`, `actions/deploy-pages@v4`, `astral-sh/setup-uv@v6`. Their commits could
-     not be read offline, so pin each by commit then. `actions/checkout` is already pinned (v7.0.1).
+   - Every action is pinned by the commit of its latest release, read from GitHub before the first push:
+     checkout v7.0.1, setup-uv v10.4.2, configure-pages v6.0.0, upload-pages-artifact v5.0.0, deploy-pages
+     v5.0.1.
    - The check job skips one test, `test_source_is_the_tag`, which needs a local clone of the paper's repository;
      every other test runs.
 3. **Managing session.** Open https://davidtswanson903.github.io/ and
@@ -22,11 +22,11 @@ row 2); "Swanson" is David T. Swanson.
      writes the file into `site/`; nothing is typed into a page. Then run `make build` and `make check`, and commit;
      the managing session pushes.
    - Verify, then submit `sitemap.xml`. Bing Webmaster Tools is optional.
-5. **Swanson, unless he hands it over.** On Zenodo, edit credit-not-integrity's paper record (10.5281/zenodo.24825751)
+5. **Swanson, unless they hand it over.** On Zenodo, edit credit-not-integrity's paper record (10.5281/zenodo.24825751)
    and its repository record (10.5281/zenodo.24825724). In related works, add
    https://davidtswanson903.github.io/papers/credit-not-integrity/ with the relation "Is documented by". This is a
    metadata edit, with no new version.
-6. **Swanson, unless he hands it over.** Set credit-not-integrity's GitHub About website to
+6. **Swanson, unless they hand it over.** Set credit-not-integrity's GitHub About website to
    https://davidtswanson903.github.io/papers/credit-not-integrity/. That is another repository, which the word on
    this one does not cover.
 7. **Swanson.** About six weeks after the site is live, search Google Scholar for the exact title, "Credit, not

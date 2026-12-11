@@ -5,13 +5,13 @@ copy differs from the working plan only where the working plan named machine pat
 
 ## David T. Swanson's word (paraphrased)
 
-- The papers go into Google Scholar through a site of his own.
+- The papers go into Google Scholar through a site of Swanson's own.
 - It is a new repository. Older papers are left out.
 - A paper that gets a site of its own is linked from this site's publications page once that site exists.
 
 ## Settled already (David T. Swanson's word, 11 December 2026)
 
-- Zenodo is not indexed by Scholar, so a copy of each paper on his own site is the route in.
+- Zenodo is not indexed by Scholar, so a copy of each paper on Swanson's own site is the route in.
 - **Scholar's inclusion page asks for:**
   - one page per paper, at a stable address, with the abstract visible;
   - `citation_title`, one `citation_author` per author written "Swanson, David T.", `citation_publication_date` as
@@ -150,10 +150,10 @@ copy differs from the working plan only where the working plan named machine pat
      4. David T. Swanson: Google Search Console. Add the property, verify it, and submit the sitemap. The
         verification file or tag Google gives goes into `site/` by a listed setting, never typed into a page by
         hand, and the main session pushes it. Bing Webmaster Tools is optional.
-     5. David T. Swanson, unless he hands it over: on Zenodo, edit credit's paper record and its repository record,
+     5. David T. Swanson, unless they hand it over: on Zenodo, edit credit's paper record and its repository record,
         adding the paper page's address in related works ("Is documented by"). This is a metadata edit, with no
         new version.
-     6. David T. Swanson, unless he hands it over: set credit-not-integrity's GitHub About website to the paper page.
+     6. David T. Swanson, unless they hand it over: set credit-not-integrity's GitHub About website to the paper page.
         That is another repository, which the word on this one does not cover.
      7. David T. Swanson: about three to six weeks later, search Scholar for the exact title. If it is missing, check
         the inclusion page's troubleshooting and write to scholar-support@google.com with the page's address. The fallback
