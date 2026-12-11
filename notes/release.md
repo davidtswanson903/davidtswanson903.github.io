@@ -3,6 +3,8 @@
 In order, each with whose it is. "Managing session" is the Claude session that manages this repository (DECISIONS
 row 2); "Swanson" is David T. Swanson.
 
+## Operation 1
+
 1. **Managing session, after verifying operation 1.** Create the public GitHub repository
    `davidtswanson903.github.io`. Add it as the remote `origin` and push `main`.
 2. **Managing session.** Enable Pages with the source "GitHub Actions". The workflow `.github/workflows/pages.yml`
@@ -10,8 +12,9 @@ row 2); "Swanson" is David T. Swanson.
    - Every action is pinned by the commit of its latest release, read from GitHub before the first push:
      checkout v7.0.1, setup-uv v10.4.2, configure-pages v6.0.0, upload-pages-artifact v5.0.0, deploy-pages
      v5.0.1.
-   - The check job skips one test, `test_source_is_the_tag`, which needs a local clone of the paper's repository;
-     every other test runs.
+   - The check job skips the tests that need what only a local machine holds: `test_release_is_the_tag`, which
+     reads a local clone of each paper's repository, and `test_cached_zip`, which reads the zip `make fetch`
+     keeps in `cache/`. Every other test runs.
 3. **Managing session.** Open https://davidtswanson903.github.io/ and
    https://davidtswanson903.github.io/papers/credit-not-integrity/. Check:
    - the PDF opens, and the served bytes' md5 is the record's, 88b208911bbdf62796c91b3e895e5ea1;
@@ -35,3 +38,43 @@ row 2); "Swanson" is David T. Swanson.
      page's address.
    - Then ROADMAP operation 2's fallback: a Scholar copy with a larger title, swapped in at the same address.
    - The last resort is adding the paper to the Scholar profile by hand.
+
+## Operation 2
+
+1. **Managing session, after verifying operation 2.** Push `main`. The workflow runs `make check` on the pushed
+   tree and, if it passes, deploys the committed `site/`.
+2. **Managing session.** Open the publications page and the three new pages:
+   - https://davidtswanson903.github.io/papers/a-shortage-called-a-standard/
+   - https://davidtswanson903.github.io/papers/failure-that-did-not-happen/
+   - https://davidtswanson903.github.io/papers/failure-that-did-not-happen-companion/
+
+   Check:
+   - the publications page lists the four papers, newest first, then by title;
+   - each PDF opens, and the served bytes' md5 is the committed one: a-shortage-called-a-standard
+     6c80d99c151dd4472fe26aff23034c2c and the book 8836c8eb0bcd83b9ee56bd656f7957a1, the records'; the
+     companion's Scholar copy 3a67a93a5c8a697f1bf8aaa71539ea1e; credit-not-integrity's is still
+     88b208911bbdf62796c91b3e895e5ea1;
+   - the book's and the companion's pages link each other under Related works;
+   - `sitemap.xml` lists the four pages.
+3. **Swanson, unless they hand it over.** On Zenodo, in related works, add each paper's page with the relation "Is
+   documented by", a metadata edit with no new version:
+   - a-shortage-called-a-standard's paper record (10.5281/zenodo.24828356) and its repository record
+     (10.5281/zenodo.24825537): https://davidtswanson903.github.io/papers/a-shortage-called-a-standard/;
+   - the book's record (10.5281/zenodo.24449243):
+     https://davidtswanson903.github.io/papers/failure-that-did-not-happen/;
+   - the companion's record (10.5281/zenodo.24449605):
+     https://davidtswanson903.github.io/papers/failure-that-did-not-happen-companion/.
+4. **Swanson, unless they hand it over.** Set the GitHub About website of `a-shortage-called-a-standard` and of
+   `failure-that-did-not-happen-companion` to its page. Those are other repositories, which the word on this one
+   does not cover.
+5. **Swanson.** Search Console is as in operation 1, step 4: the sitemap carries every page, so there is nothing
+   more to submit.
+6. **Swanson.** About six weeks after each new page goes live, search Google Scholar for its exact title:
+   - "A shortage called a standard: scholarly publishing's answer to AI-assisted submissions";
+   - "The Failure That Did Not Happen: Prevention, Reform and the Limits of Institutional Response";
+   - "The Failure That Did Not Happen: Mathematical Companion".
+
+   If a-shortage-called-a-standard or the book is missing, ROADMAP operation 2's fallback: a larger-title copy at
+   the same address. If any is missing, read the inclusion page's troubleshooting and write to
+   scholar-support@google.com with the page's address; the last resort is adding the paper to the Scholar profile
+   by hand.

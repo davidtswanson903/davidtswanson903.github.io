@@ -5,7 +5,8 @@ publications page and one page per paper, with the paper's abstract, its full ci
 it, so that Google Scholar can index the paper.
 
 Every field a page shows or carries comes from a published source: the paper's Zenodo records, the paper's public
-repository at its release tag, and the deposited PDF. The site's own words are its headings and labels.
+repository at its release tag, and the deposited PDF. The site's own words are its headings and labels, and the
+one sentence a Scholar copy's page adds.
 
 ## Build and check
 
@@ -19,7 +20,6 @@ make serve    # site/ on http://127.0.0.1:8000/
 ```
 
 `make build` and `make check` need nothing but this repository and poppler's `pdffonts`, `pdftohtml` and `pdftotext`.
-`make scholar-copy` also needs TeX (`pdflatex` and `latexmk`); it is never part of `make check` or the workflow.
 `make fetch` also reads each paper's public repository at its release tag, from a local clone named in `local.yaml`
 (ignored by git):
 
@@ -27,6 +27,8 @@ make serve    # site/ on http://127.0.0.1:8000/
 clones:
   credit-not-integrity: /path/to/a/clone/of/credit-not-integrity
 ```
+
+`make scholar-copy` needs TeX (`pdflatex` and `latexmk`) as well; it is never part of `make check` or the workflow.
 
 On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then deploys the committed `site/`.
 
