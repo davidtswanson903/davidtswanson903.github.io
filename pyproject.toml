@@ -1,0 +1,21 @@
+# The environment the fetch, the build and the checks run in, pinned exactly; this file and uv.lock are committed.
+# The Python minor version is pinned, not floored, so the lock is exact.
+
+[project]
+name = "davidtswanson903-github-io"
+version = "0"
+description = "A static site with one page per paper and its PDF, for Google Scholar, generated from the papers' records"
+requires-python = ">=3.14,<3.15"
+dependencies = ["PyYAML==6.0.3"]
+
+[dependency-groups]
+dev = ["pytest==9.1.1"]
+
+[tool.uv]
+# Nothing is installed: the tools run as scripts from tools/, and the tests put tools/ on the path below.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]
+addopts = "-q -p no:cacheprovider"

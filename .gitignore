@@ -1,0 +1,7 @@
+# Local only: the environment, caches, scratch work and the machine's own settings (local.yaml names the paper
+# repositories' local clones, which make fetch reads; see README.md).
+.venv/
+__pycache__/
+.pytest_cache/
+scratch/
+local.yaml
