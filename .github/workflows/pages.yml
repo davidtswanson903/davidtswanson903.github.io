@@ -1,0 +1,55 @@
+# Deploys the committed site/ to GitHub Pages once make check has passed on it. The check job installs its tools
+# (poppler-utils by apt, uv, the environment from uv.lock) and then runs make check, which needs no network; the
+# deploy job uploads site/ as committed, which make check has just held equal to a fresh build.
+#
+# actions/checkout is pinned by commit (v7.0.1). The other actions are named by major tag: their commits could not
+# be read offline when this file was written. Pin them by commit at the first run.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.13"
+      - name: Install the environment from the lock
+        run: uv sync --frozen
+      - name: make check
+        run: make check
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

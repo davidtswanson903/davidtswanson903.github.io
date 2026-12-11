@@ -5,8 +5,7 @@ publications page and one page per paper, with the paper's abstract, its full ci
 it, so that Google Scholar can index the paper.
 
 Every field a page shows or carries comes from a published source: the paper's Zenodo records, the paper's public
-repository at its release tag (the abstract), and the deposited PDF. The site's own words are its headings and
-labels.
+repository at its release tag, and the deposited PDF. The site's own words are its headings and labels.
 
 ## Build and check
 
@@ -18,7 +17,7 @@ make check    # offline: every rule below, with a planted fault for each check
 make serve    # site/ on http://127.0.0.1:8000/
 ```
 
-`make build` and `make check` need nothing but this repository and poppler's `pdfinfo`, `pdffonts` and `pdftotext`.
+`make build` and `make check` need nothing but this repository and poppler's `pdffonts` and `pdftotext`.
 `make fetch` also reads each paper's public repository at its release tag, from a local clone named in `local.yaml`
 (ignored by git):
 
@@ -27,13 +26,65 @@ clones:
   credit-not-integrity: /path/to/a/clone/of/credit-not-integrity
 ```
 
+On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then deploys the committed `site/`.
+
+## What a page carries
+
+- **The paper's page**, `papers/<name>/`:
+  - the title, the authors with their ORCID iDs, the type and publication date, and links to the PDF, the DOI and
+    the Zenodo record;
+  - the abstract (the record's own) and the keywords;
+  - the repository, with its DOI, its GitHub address and its licence;
+  - the paper's licence.
+- **Its head:**
+  - Google Scholar's `citation_*` tags, one `citation_author` per author as "Family, Given", the date as
+    YYYY/MM/DD, and `citation_pdf_url` absolute and beside the page;
+  - Dublin Core and Open Graph tags, and a canonical link;
+  - a schema.org `ScholarlyArticle` in JSON-LD, based on the repository as `SoftwareSourceCode`;
+  - a description, which is the abstract's first sentence.
+- **The PDF**, `papers/<name>/<name>.pdf`: the deposited bytes. The `scholar-copy` route, a copy built in the
+  paper's own repository with a larger title, enters with ROADMAP operation 2.
+- **Around them:** the publications page, `sitemap.xml`, `robots.txt`, `style.css`, `.nojekyll` and a 404 page.
+  There is no script, no outside font or stylesheet, and no tracking.
+
+## What `make check` holds
+
+- **The PDF:**
+  - its md5 is the record's;
+  - it is under 5 MB, with no Type 3 font;
+  - its title and authors are found in page 1's text;
+  - the title is the largest text on page 1, with the authors on the line below;
+  - a References heading is present;
+  - its title ratio equals the one `papers.yaml` records, which on the deposited route is at least 1.5.
+- **The page:**
+  - every tag is present, once where Scholar wants once, and each equals its source;
+  - the date is in Scholar's form, and the PDF's address is absolute and in the page's directory;
+  - the abstract equals the record's, the release tag's source and the PDF's text;
+  - the JSON-LD parses and each property equals its source;
+  - there is no `noindex`.
+- **The site:**
+  - every internal link resolves;
+  - the sitemap lists every page, with no date but a record's;
+  - `robots.txt` lets Googlebot in and names the sitemap;
+  - there is no script;
+  - `site/` is what the build writes now, and two builds give the same bytes.
+- **The sources:** each stored record is the one `papers.yaml` names, the two records name each other, and the
+  stored source file is the release tag's blob.
+
+Each check is shown to fail on a planted fault and to pass restored.
+
 ## Layout
 
-- `papers.yaml`: each paper's public name, its Zenodo records by DOI, its deposited file, its PDF's route, and the
-  abstract's source (repository, tag, file).
-- `records/<name>/`: what `make fetch` stored. The records as Zenodo served them, the deposited PDF, the abstract's
-  source file at the release tag, and `source.json` with the tag's commit and the file's blob.
-- `tools/`: the fetch, the build, and the library the checks use.
+- `papers.yaml`: each paper's public name, its Zenodo records by DOI, its deposited file, its PDF's route and title
+  ratio, and its abstract's source (repository, tag, file).
+- `records/<name>/`: what `make fetch` stored:
+  - each record as Zenodo served it, in its default and InvenioRDM JSON;
+  - the deposited PDF;
+  - the source file at the release tag, and `source.json` with the tag's commit and the file's blob.
+- `tools/`:
+  - `fetch.py` and `build.py`;
+  - `sources.py`, the build's reading of the records;
+  - `pdfcheck.py` and `sitecheck.py`, the checks.
 - `tests/`: `make check`.
 - `site/`: the built site, committed; Pages serves it.
 - `plans/`, `DECISIONS.md`, `ROADMAP.md`, `notes/`: how the site is run.
