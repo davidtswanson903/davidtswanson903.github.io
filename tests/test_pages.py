@@ -1,0 +1,62 @@
+"""Each paper's page against its sources, then each page check's planted fault in a copy of the site."""
+from __future__ import annotations
+
+from html import escape
+
+import pytest
+
+import common
+import sitecheck
+from plant import IDS, PAPERS, has, planted
+
+
+@pytest.mark.parametrize("entry", PAPERS, ids=IDS)
+def test_page(entry, base, owner):
+    assert sitecheck.page_problems(common.SITE, entry, common.Stored.of(entry), base, owner) == []
+
+
+def _plants(entry, base):
+    record = common.load_json(common.Stored.of(entry).paper)
+    md = record["metadata"]
+    name = entry["name"]
+    pdf_url = f"{base}papers/{name}/{name}.pdf"
+    author = f'<meta name="citation_author" content="{escape(md["creators"][0]["name"])}">\n'
+    title = f'<meta name="citation_title" content="{escape(md["title"])}">\n'
+    date = md["publication_date"]
+    first = sitecheck.record_abstract_text(common.Stored.of(entry)).split(" ")[:4]
+    return {
+        "a missing citation_author": (author, "", "missing citation_author"),
+        "citation_title twice": (title, title + title, "citation_title appears 2 times"),
+        "a date in the wrong form": (f'content="{date.replace("-", "/")}"', f'content="{date}"',
+                                     "is not in Scholar's form"),
+        "the PDF in another directory": (f'content="{pdf_url}"', f'content="{base}pdfs/{name}.pdf"',
+                                         "is not in the page's own directory"),
+        "the PDF's address relative": (f'content="{pdf_url}"', f'content="{name}.pdf"', "is not absolute"),
+        "an altered abstract": ("<p>" + " ".join(first), "<p>" + " ".join(first[:3] + ["altered"]),
+                                "the page's abstract is not the record's"),
+        "a tag not equal to its source": (f'content="{record["doi"]}"', f'content="{record["doi"]}0"',
+                                          "citation_doi is"),
+        "the JSON-LD not parsing": ('"@type": "ScholarlyArticle",', '"@type": "ScholarlyArticle"',
+                                    "does not parse"),
+        "the JSON-LD's author not a Person": ('"@type": "Person"', '"@type": "Organization"', "is not the Person"),
+        "a noindex": ('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">',
+                      "noindex"),
+        "a canonical link elsewhere": (f'<link rel="canonical" href="{base}papers/{name}/">',
+                                       f'<link rel="canonical" href="{base}">', "canonical"),
+    }
+
+
+PLANT_NAMES = list(_plants(PAPERS[0], common.config()["site"]["base"]))
+
+
+@pytest.mark.parametrize("plant", PLANT_NAMES, ids=PLANT_NAMES)
+def test_plant_page(site_copy, base, owner, plant):
+    entry = PAPERS[0]
+    stored = common.Stored.of(entry)
+    old, new, phrase = _plants(entry, base)[plant]
+    page = site_copy / "papers" / entry["name"] / "index.html"
+    check = lambda: sitecheck.page_problems(site_copy, entry, stored, base, owner)  # noqa: E731
+    assert check() == []
+    with planted(page, old, new):
+        assert has(check(), phrase), check()
+    assert check() == []

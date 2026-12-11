@@ -1,0 +1,458 @@
+"""The checks make check runs. Each function returns the problems it finds; an empty list passes.
+
+The expected values are read from the stored records here, directly, not through the build's own reading
+(tools/sources.py), so a page is held to its sources and not to the code that wrote it. The description's rule
+(the abstract's first sentence, cut past 160 characters) is the one shared function.
+"""
+from __future__ import annotations
+
+import json
+import posixpath
+import re
+import xml.etree.ElementTree as ET
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import common
+import pdfcheck
+import sources
+
+SCHOLAR_ONCE = ("citation_title", "citation_publication_date", "citation_pdf_url")
+SCHOLAR_DATE = re.compile(r"^\d{4}/\d{2}/\d{2}$")
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+
+# ---------------------------------------------------------------------------------------------------------- pages
+class Page(HTMLParser):
+    """What the checks read from a page: its meta tags, links, scripts, title, h1 and abstract."""
+
+    def __init__(self, text: str) -> None:
+        super().__init__(convert_charrefs=True)
+        self.metas: list[tuple[str, str]] = []
+        self.links: list[tuple[str, str]] = []  # (rel, href)
+        self.refs: list[tuple[str, str]] = []  # (tag, url) from href and src
+        self.scripts: list[tuple[str | None, str | None, str]] = []  # (type, src, text)
+        self.handlers: list[str] = []
+        self.title = ""
+        self.h1 = ""
+        self.abstract = ""
+        self._in: str | None = None
+        self._script: tuple[str | None, str | None] | None = None
+        self._script_text: list[str] = []
+        self._abstract_depth = 0
+        self.feed(text)
+        self.close()
+        self.abstract = re.sub(r"\s+", " ", self.abstract).strip()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {k: (v or "") for k, v in attrs}
+        self.handlers += [k for k in a if k.startswith("on")]
+        if tag == "meta" and ("name" in a or "property" in a):
+            self.metas.append((a.get("name") or a.get("property"), a.get("content", "")))
+        if tag == "link":
+            self.links.append((a.get("rel", ""), a.get("href", "")))
+        for attr in ("href", "src"):
+            if attr in a:
+                self.refs.append((tag, a[attr]))
+        if tag == "script":
+            self._script, self._script_text = (a.get("type"), a.get("src")), []
+        if tag in ("title", "h1"):
+            self._in = tag
+        if self._abstract_depth:
+            if tag not in VOID:
+                self._abstract_depth += 1
+        elif a.get("id") == "abstract" and tag not in VOID:
+            self._abstract_depth = 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self._script is not None:
+            self.scripts.append((*self._script, "".join(self._script_text)))
+            self._script = None
+        if tag == self._in:
+            self._in = None
+        if self._abstract_depth and tag not in VOID:
+            self._abstract_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._script is not None:
+            self._script_text.append(data)
+        if self._in == "title":
+            self.title += data
+        elif self._in == "h1":
+            self.h1 += data
+        if self._abstract_depth:
+            self.abstract += data
+
+    def values(self, key: str) -> list[str]:
+        return [v for k, v in self.metas if k == key]
+
+
+def plain(html_text: str) -> str:
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", html_text))).strip()
+
+
+def record_abstract_text(stored: common.Stored) -> str:
+    return plain(sources.record_abstract(common.load_json(stored.paper_rdm)))
+
+
+def owner_display(settings: dict, records: Path) -> str:
+    """The display name of the one creator every paper's record shares, by ORCID iD."""
+    shared: dict[str, str] | None = None
+    for entry in settings["papers"]:
+        rdm = common.load_json(common.Stored.of(entry, records).paper_rdm)
+        people = {}
+        for c in rdm["metadata"]["creators"]:
+            p = c["person_or_org"]
+            for i in p.get("identifiers", []):
+                if i["scheme"] == "orcid":
+                    people[i["identifier"]] = f"{p['given_name']} {p['family_name']}"
+        shared = people if shared is None else {k: v for k, v in people.items() if k in shared}
+    if not shared or len(shared) != 1:
+        raise ValueError("the papers do not share exactly one creator with an ORCID iD")
+    return next(iter(shared.values()))
+
+
+def expected_tags(entry: dict, stored: common.Stored, base: str, owner: str) -> dict[str, list[str]]:
+    """Every meta tag a paper's page carries, with the value its source gives, in order."""
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+    md = record["metadata"]
+    url = f"{base}papers/{entry['name']}/"
+    title, date = md["title"], md["publication_date"]
+    names = [c["name"] for c in md["creators"]]
+    orcids = [f"https://orcid.org/{c['orcid']}" for c in md["creators"] if c.get("orcid")]
+    description = sources.description(record_abstract_text(stored))
+    return {
+        "description": [description],
+        "citation_title": [title],
+        "citation_author": names,
+        "citation_publication_date": [date.replace("-", "/")],
+        "citation_pdf_url": [f"{url}{entry['name']}.pdf"],
+        "citation_doi": [record["doi"]],
+        "citation_abstract_html_url": [url],
+        "citation_language": [sources.LANGUAGES[md["language"]]],
+        "citation_keywords": ["; ".join(md["keywords"])],
+        "DC.title": [title],
+        "DC.creator": names,
+        "DC.date": [date],
+        "DC.identifier": [record["doi_url"]],
+        "DC.rights": [rdm["metadata"]["rights"][0]["props"]["url"]],
+        "og:type": ["article"],
+        "og:title": [title],
+        "og:description": [description],
+        "og:url": [url],
+        "og:site_name": [owner],
+        "article:published_time": [date],
+        "article:author": orcids,
+    }
+
+
+def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -> list[str]:
+    """The JSON-LD parses, is a schema.org ScholarlyArticle with the properties named in the plan, and each
+    equals its source."""
+    blocks = [t for kind, src, t in page.scripts if kind == "application/ld+json"]
+    if len(blocks) != 1:
+        return [f"{len(blocks)} JSON-LD blocks, not one"]
+    try:
+        ld = json.loads(blocks[0])
+    except json.JSONDecodeError as e:
+        return [f"the JSON-LD does not parse: {e}"]
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
+    ids = common.load_json(stored.source_ids)
+    md = record["metadata"]
+    url = f"{base}papers/{entry['name']}/"
+    people = [c["person_or_org"] for c in rdm["metadata"]["creators"]]
+    want = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "url": url,
+        "name": md["title"],
+        "headline": md["title"],
+        "abstract": record_abstract_text(stored),
+        "datePublished": md["publication_date"],
+        "sameAs": record["links"]["self_html"],
+        "license": rdm["metadata"]["rights"][0]["props"]["url"],
+        "keywords": md["keywords"],
+        "inLanguage": sources.LANGUAGES[md["language"]],
+    }
+    out = [f"JSON-LD {k} is {ld.get(k)!r}, not {v!r}" for k, v in want.items() if ld.get(k) != v]
+    identifier = ld.get("identifier") or {}
+    if identifier.get("value") != record["doi"] or identifier.get("propertyID") != "DOI":
+        out.append(f"JSON-LD identifier {identifier!r} is not the DOI {record['doi']}")
+    authors = ld.get("author") or []
+    if len(authors) != len(people):
+        out.append(f"JSON-LD has {len(authors)} authors, not {len(people)}")
+    for got, p in zip(authors, people):
+        orcid = next((f"https://orcid.org/{i['identifier']}" for i in p.get("identifiers", [])
+                      if i["scheme"] == "orcid"), None)
+        if got.get("@type") != "Person" or got.get("name") != f"{p['given_name']} {p['family_name']}":
+            out.append(f"JSON-LD author {got!r} is not the Person {p['name']}")
+        if got.get("identifier") != orcid:
+            out.append(f"JSON-LD author's identifier {got.get('identifier')!r} is not the ORCID iD {orcid}")
+    encoding = ld.get("encoding") or {}
+    if encoding.get("contentUrl") != f"{url}{entry['name']}.pdf":
+        out.append(f"JSON-LD encoding {encoding!r} is not the PDF")
+    based = ld.get("isBasedOn") or {}
+    want_repo = {"@type": "SoftwareSourceCode", "name": repo["metadata"]["title"], "identifier": repo["doi_url"],
+                 "codeRepository": ids["repository"], "license": repo_rdm["metadata"]["rights"][0]["props"]["url"]}
+    out += [f"JSON-LD isBasedOn {k} is {based.get(k)!r}, not {v!r}" for k, v in want_repo.items()
+            if based.get(k) != v]
+    return out
+
+
+def noindex(page: Page) -> list[str]:
+    return [f"meta {k} says {v}" for k, v in page.metas
+            if k.lower() in ("robots", "googlebot") and re.search(r"\b(noindex|none)\b", v.lower())]
+
+
+def page_problems(site: Path, entry: dict, stored: common.Stored, base: str, owner: str) -> list[str]:
+    """A paper's page: every tag present, once where Scholar wants once, and equal to its source; the date in
+    Scholar's form; the PDF's address absolute and beside the page; the abstract equal to the record's; the JSON-LD;
+    no noindex."""
+    path = site / "papers" / entry["name"] / "index.html"
+    if not path.is_file():
+        return [f"no page {path.relative_to(site)}"]
+    page = Page(path.read_text(encoding="utf-8"))
+    out = []
+    for key, want in expected_tags(entry, stored, base, owner).items():
+        got = page.values(key)
+        if not got:
+            out.append(f"missing {key}")
+        elif got != want:
+            out.append(f"{key} is {got!r}, not {want!r}")
+    for key in SCHOLAR_ONCE:
+        if len(page.values(key)) > 1:
+            out.append(f"{key} appears {len(page.values(key))} times, not once")
+    for date in page.values("citation_publication_date"):
+        if not SCHOLAR_DATE.match(date):
+            out.append(f"citation_publication_date {date!r} is not in Scholar's form YYYY/MM/DD")
+    url = f"{base}papers/{entry['name']}/"
+    for pdf_url in page.values("citation_pdf_url"):
+        parts, home = urlsplit(pdf_url), urlsplit(url)
+        if parts.scheme != "https" or parts.netloc != home.netloc:
+            out.append(f"citation_pdf_url {pdf_url} is not absolute on the site")
+        elif posixpath.dirname(parts.path) + "/" != home.path:
+            out.append(f"citation_pdf_url {pdf_url} is not in the page's own directory {home.path}")
+        elif not (site / parts.path.lstrip("/")).is_file():
+            out.append(f"citation_pdf_url {pdf_url} names no file")
+    canonical = [href for rel, href in page.links if rel == "canonical"]
+    if canonical != [url]:
+        out.append(f"canonical {canonical!r}, not [{url!r}]")
+    record = common.load_json(stored.paper)
+    if page.title.strip() != record["metadata"]["title"] or page.h1.strip() != record["metadata"]["title"]:
+        out.append("the page's title or heading is not the record's title")
+    if page.abstract != record_abstract_text(stored):
+        out.append("the page's abstract is not the record's abstract")
+    out += jsonld_problems(page, entry, stored, base)
+    out += noindex(page)
+    return out
+
+
+# -------------------------------------------------------------------------------------------- sources and PDF
+def tex_abstract(tex: str) -> str:
+    """The abstract environment's text, its TeX markup turned into the characters it sets; markup not understood
+    stops the check rather than pass unread."""
+    m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S)
+    if not m:
+        raise ValueError("no abstract environment")
+    s = m.group(1)
+    s = re.sub(r"\\(?:emph|textit|textbf)\{([^{}]*)\}", r"\1", s)
+    for old, new in (("---", "\u2014"), ("--", "\u2013"), ("``", "\u201c"), ("''", "\u201d"), ("~", " "),
+                     ("\\&", "&"), ("\\%", "%"), ("\\$", "$"), ("\\#", "#"), ("\\_", "_")):
+        s = s.replace(old, new)
+    if re.search(r"\\[A-Za-z@]|[{}]", s):
+        raise ValueError(f"TeX markup not understood in the abstract: {re.findall(r'.{0,20}[{}].{0,20}', s)[:3]}")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def source_problems(entry: dict, stored: common.Stored) -> list[str]:
+    """The stored records and source are the ones papers.yaml names, tied to each other and to their sources."""
+    out = []
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
+    if record["doi"] != entry["record"] or rdm["pids"]["doi"]["identifier"] != entry["record"]:
+        out.append(f"the stored paper record is not {entry['record']}")
+    if repo["doi"] != entry["repository_record"] or repo_rdm["pids"]["doi"]["identifier"] != entry["repository_record"]:
+        out.append(f"the stored repository record is not {entry['repository_record']}")
+    pairs = {(r["identifier"], r["relation_type"]["id"]) for r in rdm["metadata"]["related_identifiers"]}
+    if (entry["repository_record"], "issupplementedby") not in pairs:
+        out.append("the paper record does not name the repository record as its supplement")
+    pairs = {(r["identifier"], r["relation_type"]["id"]) for r in repo_rdm["metadata"]["related_identifiers"]}
+    if (entry["record"], "issupplementto") not in pairs:
+        out.append("the repository record does not name the paper record as what it supplements")
+    pdf = stored.pdf.read_bytes()
+    if common.md5(pdf) != common.record_md5(record, entry["file"]):
+        out.append(f"the stored PDF's md5 {common.md5(pdf)} is not the record's")
+    ids = common.load_json(stored.source_ids)
+    for key in ("repository", "tag", "file"):
+        if ids[key] != entry["source"][key]:
+            out.append(f"source.json's {key} {ids[key]} is not papers.yaml's {entry['source'][key]}")
+    if common.git_blob_id(stored.source.read_bytes()) != ids["blob"]:
+        out.append(f"the stored {entry['source']['file']} is not blob {ids['blob']} of {ids['tag']}")
+    return out
+
+
+def abstract_problems(entry: dict, stored: common.Stored, pdf: Path) -> list[str]:
+    """The record's abstract equals the abstract the paper was built from, and is in the PDF's text word for word,
+    allowing hyphenation and spacing."""
+    out = []
+    record = record_abstract_text(stored)
+    if entry["source"]["abstract"] != "latex-abstract":
+        return [f"the abstract's marking {entry['source']['abstract']} is not one the check reads"]
+    tex = tex_abstract(stored.source.read_text(encoding="utf-8"))
+    if pdfcheck.normalize(record) != pdfcheck.normalize(tex):
+        out.append(f"the record's abstract is not {entry['source']['file']}'s at {entry['source']['tag']}")
+    if pdfcheck.squeeze(record) not in pdfcheck.squeeze(pdfcheck.text(pdf, 1, 2)):
+        out.append("the abstract is not in the PDF's first pages, word for word")
+    return out
+
+
+def pdf_problems(site: Path, entry: dict, stored: common.Stored) -> tuple[list[str], pdfcheck.Profile]:
+    """The site's PDF: the deposited bytes (md5 equal to the record's) and Scholar's rules for the file."""
+    pdf = site / "papers" / entry["name"] / f"{entry['name']}.pdf"
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+    out = []
+    if entry["route"] == "deposited" and common.md5(pdf.read_bytes()) != common.record_md5(record, entry["file"]):
+        out.append(f"the PDF's md5 {common.md5(pdf.read_bytes())} is not the record's")
+    authors = [f"{c['person_or_org']['given_name']} {c['person_or_org']['family_name']}"
+               for c in rdm["metadata"]["creators"]]
+    profile = pdfcheck.profile(pdf, record["metadata"]["title"])
+    out += pdfcheck.problems(profile, title=record["metadata"]["title"], authors=authors, route=entry["route"],
+                             recorded_ratio=entry.get("title_ratio"))
+    return out, profile
+
+
+# ----------------------------------------------------------------------------------------------------- the site
+def pages(site: Path) -> list[Path]:
+    """The site's HTML pages, the 404 page and a verification file excepted."""
+    return sorted(p for p in site.rglob("*.html")
+                  if p.name != "404.html" and not (p.parent == site and p.name.startswith("google")))
+
+
+def page_url(site: Path, path: Path, base: str) -> str:
+    rel = path.relative_to(site).as_posix()
+    return base + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+
+
+def _target(site: Path, page: Path, url: str, base: str) -> Path | None:
+    """The file a link names, or None for a link off the site."""
+    url = url.split("#")[0].split("?")[0]
+    if url.startswith(base):
+        path = "/" + url[len(base):]
+    elif url.startswith("//") or re.match(r"^[a-z][a-z0-9+.-]*:", url, re.I):
+        return None
+    elif url.startswith("/"):
+        path = url
+    else:
+        path = posixpath.join("/" + page.parent.relative_to(site).as_posix(), url)
+    path = posixpath.normpath(path) + ("/" if path.endswith("/") else "")
+    target = site / path.lstrip("/")
+    if path.endswith("/") or target.is_dir():
+        target = target / "index.html"
+    return target
+
+
+def link_problems(site: Path, base: str) -> list[str]:
+    """Every link within the site names a file that exists: href and src, and the meta tags' addresses on it."""
+    out = []
+    for path in sorted(site.rglob("*.html")):
+        page = Page(path.read_text(encoding="utf-8"))
+        urls = [u for _, u in page.refs] + [v for _, v in page.metas if v.startswith(base)]
+        for url in urls:
+            target = _target(site, path, url, base)
+            if target is not None and not target.is_file():
+                out.append(f"{path.relative_to(site).as_posix()}: {url} names no file")
+    return out
+
+
+def sitemap_problems(site: Path, base: str, dates: dict[str, str]) -> list[str]:
+    """The sitemap lists every page and nothing else; a lastmod is only ever a paper's publication date."""
+    path = site / "sitemap.xml"
+    if not path.is_file():
+        return ["no sitemap.xml"]
+    root = ET.fromstring(path.read_bytes())
+    listed = {}
+    for url in root.findall(f"{SITEMAP_NS}url"):
+        loc = url.findtext(f"{SITEMAP_NS}loc")
+        listed[loc] = url.findtext(f"{SITEMAP_NS}lastmod")
+    want = {page_url(site, p, base) for p in pages(site)}
+    out = [f"{u} is not in the sitemap" for u in sorted(want - listed.keys())]
+    out += [f"the sitemap lists {u}, which is not a page" for u in sorted(listed.keys() - want)]
+    for loc, lastmod in sorted(listed.items()):
+        if lastmod is not None and dates.get(loc) != lastmod:
+            out.append(f"the sitemap's lastmod {lastmod} for {loc} is not a record's publication date")
+    return out
+
+
+def robots_problems(site: Path, base: str) -> list[str]:
+    """robots.txt lets Googlebot reach every page and names the sitemap."""
+    path = site / "robots.txt"
+    if not path.is_file():
+        return ["no robots.txt"]
+    out, agents, in_rules, applies = [], [], False, False
+    sitemaps = []
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.split("#")[0].strip()
+        if ":" not in line:
+            continue
+        key, value = (s.strip() for s in line.split(":", 1))
+        key = key.lower()
+        if key == "user-agent":
+            if in_rules:
+                agents, in_rules = [], False
+            agents.append(value.lower())
+            applies = any(a in ("*", "googlebot") for a in agents)
+        elif key in ("allow", "disallow"):
+            in_rules = True
+            if key == "disallow" and value and applies:
+                for url in [base] + [page_url(site, p, base) for p in pages(site)]:
+                    if ("/" + url[len(base):]).startswith(value):
+                        out.append(f"robots.txt disallows {value} for {', '.join(agents)}, which blocks {url}")
+                        break
+        elif key == "sitemap":
+            sitemaps.append(value)
+    if f"{base}sitemap.xml" not in sitemaps:
+        out.append(f"robots.txt does not name {base}sitemap.xml")
+    return out
+
+
+def script_problems(site: Path) -> list[str]:
+    """No script runs: the one script element a page may hold is its JSON-LD, with no src; no event handler; the
+    stylesheet and every image or frame from the site itself; the stylesheet loads nothing."""
+    out = []
+    for path in sorted(site.rglob("*.html")):
+        name = path.relative_to(site).as_posix()
+        page = Page(path.read_text(encoding="utf-8"))
+        for kind, src, _ in page.scripts:
+            if kind != "application/ld+json" or src:
+                out.append(f"{name}: a script element of type {kind!r}{' with src ' + src if src else ''}")
+        out += [f"{name}: an event handler {h}" for h in page.handlers]
+        for tag, url in page.refs:
+            if tag in ("link", "img", "iframe", "source", "embed", "script") and \
+                    re.match(r"^([a-z][a-z0-9+.-]*:|//)", url, re.I):
+                rel = next((r for r, h in page.links if h == url), "")
+                if tag != "link" or rel in ("stylesheet", "icon", "preload", "prefetch", "modulepreload"):
+                    out.append(f"{name}: {tag} loads {url} from off the site")
+    for css in sorted(site.rglob("*.css")):
+        text = css.read_text(encoding="utf-8")
+        if re.search(r"@import|url\(", text):
+            out.append(f"{css.relative_to(site).as_posix()}: loads another file")
+    return out
+
+
+def noindex_problems(site: Path) -> list[str]:
+    return [f"{p.relative_to(site).as_posix()}: {m}" for p in sorted(site.rglob("*.html"))
+            for m in noindex(Page(p.read_text(encoding="utf-8")))]
+
+
+def tree_differences(a: Path, b: Path) -> list[str]:
+    """Every file one tree has and the other lacks, and every file whose bytes differ."""
+    files_a = {p.relative_to(a).as_posix() for p in a.rglob("*") if p.is_file()}
+    files_b = {p.relative_to(b).as_posix() for p in b.rglob("*") if p.is_file()}
+    out = [f"only in {a.name}: {f}" for f in sorted(files_a - files_b)]
+    out += [f"only in {b.name}: {f}" for f in sorted(files_b - files_a)]
+    out += [f"differs: {f}" for f in sorted(files_a & files_b) if (a / f).read_bytes() != (b / f).read_bytes()]
+    return out
