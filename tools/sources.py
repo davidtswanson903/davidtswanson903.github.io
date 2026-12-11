@@ -3,8 +3,11 @@
 - The paper record (Zenodo's default JSON): the title, the creators' names as "Family, Given", the publication
   date, the DOI and its address, the record's address, the keywords and the language.
 - The paper record (InvenioRDM JSON): the creators' given and family names and ORCID iDs, the resource type, the
-  licence's title and address, and the abstract (its description of type abstract).
-- The repository record (both JSONs): its title, DOI, version and licence.
+  licence's title and address, and the abstract (its description of type abstract), where papers.yaml takes it from
+  the record.
+- The deposited PDF's page 1 (pdftotext), where papers.yaml takes the abstract from the PDF: the text between the
+  first and last words papers.yaml names.
+- The repository record (both JSONs), where the paper has one: its title, DOI, version and licence.
 - release.json, written by make fetch: the GitHub address, checked there against the local clone's origin.
 
 Where two serializations carry the same field, they must agree, or the build stops.
@@ -17,6 +20,7 @@ from html import escape
 from html.parser import HTMLParser
 
 import common
+import pdfcheck
 
 # ISO 639-3, as the records give a language, to the ISO 639-1 code pages and Scholar's citation_language use.
 LANGUAGES = {"eng": "en"}
@@ -54,7 +58,7 @@ class Repository:
     record_url: str
     version: str | None
     licence: Licence
-    github: str
+    github: str | None
 
 
 @dataclass(frozen=True)
@@ -73,7 +77,7 @@ class Paper:
     licence: Licence
     abstract_html: tuple[str, ...]  # one string per paragraph, inline markup kept
     abstract_text: tuple[str, ...]  # the same paragraphs as plain text
-    repository: Repository
+    repository: Repository | None
 
     @property
     def scholar_date(self) -> str:
@@ -184,29 +188,72 @@ def _agree(field: str, *values: object) -> None:
         raise ValueError(f"the records disagree on the {field}: {values}")
 
 
+def _words(words: str) -> re.Pattern:
+    """The words, any white space between them."""
+    return re.compile(r"\s+".join(map(re.escape, words.split())))
+
+
+def pdf_abstract(page_text: str, firsts: list[str], last: str) -> list[str]:
+    """The abstract as page 1 prints it: from the first paragraph's first words to the last words, its paragraphs
+    starting at their first words, each found once. Lines are joined with a space, and a line ending in a hyphen or a
+    dash stops the build, since the text cannot say whether the break took a space. Ligatures are unfolded."""
+    text = "\n".join(line.strip() for line in page_text.splitlines())
+    found = [m.start() for m in _words(firsts[0]).finditer(text)]
+    if len(found) != 1:
+        raise ValueError(f"the abstract's first words '{firsts[0]}' are on page 1 {len(found)} times, not once")
+    starts = found
+    end = _words(last).search(text, starts[0])
+    if end is None:
+        raise ValueError(f"the abstract's last words '{last}' are not on page 1 after its first")
+    for first in firsts[1:]:
+        found = [m.start() for m in _words(first).finditer(text, starts[-1] + 1, end.start())]
+        if len(found) != 1:
+            raise ValueError(f"the abstract's paragraph '{first}' is in it {len(found)} times, not once")
+        starts.append(found[0])
+    paragraphs = []
+    for start, stop in zip(starts, starts[1:] + [end.end()]):
+        lines = [line for line in text[start:stop].split("\n") if line.strip()]
+        for line in lines[:-1]:
+            if re.search(r"[-­‐‑‒–—]$", line.rstrip()):
+                raise ValueError(f"an abstract line ends in a hyphen or a dash: {line!r}")
+        paragraph = re.sub(r"\s+", " ", " ".join(lines)).strip()
+        paragraphs.append(paragraph.translate(pdfcheck.LIGATURES))
+    return paragraphs
+
+
 def load(paper: dict, stored: common.Stored) -> Paper:
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
-    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
-    ids = common.load_json(stored.release)
     _agree("paper's DOI", paper["record"], record["doi"], rdm["pids"]["doi"]["identifier"])
-    _agree("repository's DOI", paper["repository_record"], repo["doi"], repo_rdm["pids"]["doi"]["identifier"])
     _agree("title", record["metadata"]["title"], rdm["metadata"]["title"])
     _agree("date", record["metadata"]["publication_date"], rdm["metadata"]["publication_date"])
     _agree("licence", record["metadata"]["license"]["id"], _licence(rdm).id)
-    _agree("GitHub address", paper["github"], ids["repository"])
-    _agree("release tag", paper["tag"], ids["tag"])
-    if paper["abstract"]["from"] != "record":
-        raise ValueError(f"{paper['name']}: no abstract from {paper['abstract']['from']}")
-    paragraphs = abstract_paragraphs(record_abstract(rdm))
-    repository = Repository(
-        title=repo["metadata"]["title"],
-        doi=repo["doi"],
-        doi_url=repo["doi_url"],
-        record_url=repo["links"]["self_html"],
-        version=repo["metadata"].get("version"),
-        licence=_licence(repo_rdm),
-        github=ids["repository"],
-    )
+    github = None
+    if paper.get("github"):
+        ids = common.load_json(stored.release)
+        _agree("GitHub address", paper["github"], ids["repository"])
+        _agree("release tag", paper["tag"], ids["tag"])
+        github = ids["repository"]
+    source = paper["abstract"]
+    if source["from"] == "record":
+        paragraphs = abstract_paragraphs(record_abstract(rdm))
+    elif source["from"] == "pdf":
+        printed = pdf_abstract(pdfcheck.text(stored.pdf, 1, 1), source["paragraphs"], source["last"])
+        paragraphs = [(escape(t, quote=False), t) for t in printed]
+    else:
+        raise ValueError(f"{paper['name']}: no abstract from {source['from']}")
+    repository = None
+    if paper.get("repository_record"):
+        repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
+        _agree("repository's DOI", paper["repository_record"], repo["doi"], repo_rdm["pids"]["doi"]["identifier"])
+        repository = Repository(
+            title=repo["metadata"]["title"],
+            doi=repo["doi"],
+            doi_url=repo["doi_url"],
+            record_url=repo["links"]["self_html"],
+            version=repo["metadata"].get("version"),
+            licence=_licence(repo_rdm),
+            github=github,
+        )
     return Paper(
         name=paper["name"],
         route=paper["route"],

@@ -33,14 +33,16 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
 - **The paper's page**, `papers/<name>/`:
   - the title, the authors with their ORCID iDs, the type and publication date, and links to the PDF, the DOI and
     the Zenodo record;
-  - the abstract (the record's own) and the keywords;
-  - the repository, with its DOI, its GitHub address and its licence;
+  - the abstract and the keywords: the record's own abstract, or, where the record carries none, the one page 1 of
+    the PDF prints;
+  - the repository, where the paper has one, with its DOI, its GitHub address and its licence;
   - the paper's licence.
 - **Its head:**
   - Google Scholar's `citation_*` tags, one `citation_author` per author as "Family, Given", the date as
     YYYY/MM/DD, and `citation_pdf_url` absolute and beside the page;
   - Dublin Core and Open Graph tags, and a canonical link;
-  - a schema.org `ScholarlyArticle` in JSON-LD, based on the repository as `SoftwareSourceCode`;
+  - a schema.org `ScholarlyArticle` in JSON-LD, based on the repository, where there is one, as
+    `SoftwareSourceCode`;
   - a description, which is the abstract's first sentence.
 - **The PDF**, `papers/<name>/<name>.pdf`: the deposited bytes. The `scholar-copy` route, a copy built in the
   paper's own repository with a larger title, enters with ROADMAP operation 2.
@@ -61,7 +63,9 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
 - **The page:**
   - every tag is present, once where Scholar wants once, and each equals its source;
   - the date is in Scholar's form, and the PDF's address is absolute and in the page's directory;
-  - the abstract equals the record's, the release tag's source and the PDF's text;
+  - the abstract equals its source: the record's, which also equals the release tag's source where that is stored,
+    or the text page 1 of the PDF prints between the first and last words `papers.yaml` names, paragraph for
+    paragraph; either is found in the PDF's text;
   - the JSON-LD parses and each property equals its source;
   - there is no `noindex`.
 - **The site:**
@@ -70,8 +74,8 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
   - `robots.txt` lets Googlebot in and names the sitemap;
   - there is no script;
   - `site/` is what the build writes now, and two builds give the same bytes.
-- **The sources:** each stored record is the one `papers.yaml` names, the two records name each other, and the
-  stored source file is the release tag's blob.
+- **The sources:** each stored record is the one `papers.yaml` names, a paper record and its repository record
+  name each other, and the stored source file is the release tag's blob.
 
 Each check is shown to fail on a planted fault and to pass restored.
 

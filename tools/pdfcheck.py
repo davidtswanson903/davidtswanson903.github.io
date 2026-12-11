@@ -32,6 +32,8 @@ MAX_BYTES = 5_000_000  # Scholar's 5 MB, read as decimal megabytes so the check 
 DEPOSITED_FLOOR = 1.5  # the lowest recorded title ratio the deposited route takes (DECISIONS row 7)
 COPY_FLOOR = 1.8  # the lowest recorded title ratio a Scholar copy takes: its title about twice the body
 ZOOM = 3  # pdftohtml's largest zoom: sizes and boxes in thirds of a point
+# The Latin ligatures a PDF's text may carry, unfolded into their letters where a page shows the text.
+LIGATURES = {0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "ffl", 0xFB05: "st", 0xFB06: "st"}
 
 _FONTSPEC = re.compile(r'<fontspec id="(\d+)" size="(-?\d+)"')
 _PAGE = re.compile(r"<page number=\"\d+\"[^>]*>(.*?)</page>", re.S)

@@ -39,6 +39,7 @@ class Page(HTMLParser):
         self.title = ""
         self.h1 = ""
         self.abstract = ""
+        self.paragraphs: list[str] = []  # the abstract's paragraphs
         self._in: str | None = None
         self._script: tuple[str | None, str | None] | None = None
         self._script_text: list[str] = []
@@ -46,6 +47,7 @@ class Page(HTMLParser):
         self.feed(text)
         self.close()
         self.abstract = re.sub(r"\s+", " ", self.abstract).strip()
+        self.paragraphs = [re.sub(r"\s+", " ", t).strip() for t in self.paragraphs]
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: (v or "") for k, v in attrs}
@@ -64,6 +66,8 @@ class Page(HTMLParser):
         if self._abstract_depth:
             if tag not in VOID:
                 self._abstract_depth += 1
+            if tag == "p":
+                self.paragraphs.append("")
         elif a.get("id") == "abstract" and tag not in VOID:
             self._abstract_depth = 1
 
@@ -85,6 +89,8 @@ class Page(HTMLParser):
             self.h1 += data
         if self._abstract_depth:
             self.abstract += data
+            if self.paragraphs:
+                self.paragraphs[-1] += data
 
     def values(self, key: str) -> list[str]:
         return [v for k, v in self.metas if k == key]
@@ -96,6 +102,36 @@ def plain(html_text: str) -> str:
 
 def record_abstract_text(stored: common.Stored) -> str:
     return plain(sources.record_abstract(common.load_json(stored.paper_rdm)))
+
+
+def printed_abstract(entry: dict, stored: common.Stored) -> list[str]:
+    """The abstract's paragraphs as page 1 of the deposited PDF prints them, read here apart from the build: page 1's
+    lines joined with a space, from the first paragraph's first words to the last words papers.yaml names, cut where
+    each later paragraph's first words begin, ligatures unfolded."""
+    spec = entry["abstract"]
+    firsts, last = spec["paragraphs"], spec["last"]
+    flat = " ".join(pdfcheck.text(stored.pdf, 1, 1).splitlines())
+    flat = re.sub(r"\s+", " ", flat).strip().translate(pdfcheck.LIGATURES)
+    if flat.count(firsts[0]) != 1:
+        raise ValueError(f"the abstract's first words {firsts[0]!r} are on page 1 {flat.count(firsts[0])} times")
+    start = flat.index(firsts[0])
+    end = flat.find(last, start)
+    if end < 0:
+        raise ValueError(f"the abstract's last words {last!r} are not on page 1 after its first")
+    span = flat[start:end + len(last)]
+    cuts = [0]
+    for first in firsts[1:]:
+        if span.count(first) != 1 or span.index(first) <= cuts[-1]:
+            raise ValueError(f"the abstract's paragraph {first!r} is not in it once, in order")
+        cuts.append(span.index(first))
+    return [span[a:b].strip() for a, b in zip(cuts, cuts[1:] + [len(span)])]
+
+
+def abstract_text(entry: dict, stored: common.Stored) -> str:
+    """The abstract a page must carry, as one text: the record's, or page 1's of the deposited PDF."""
+    if entry["abstract"]["from"] == "pdf":
+        return " ".join(printed_abstract(entry, stored))
+    return record_abstract_text(stored)
 
 
 def owner_display(settings: dict, records: Path) -> str:
@@ -123,7 +159,7 @@ def expected_tags(entry: dict, stored: common.Stored, base: str, owner: str) -> 
     title, date = md["title"], md["publication_date"]
     names = [c["name"] for c in md["creators"]]
     orcids = [f"https://orcid.org/{c['orcid']}" for c in md["creators"] if c.get("orcid")]
-    description = sources.description(record_abstract_text(stored))
+    description = sources.description(abstract_text(entry, stored))
     return {
         "description": [description],
         "citation_title": [title],
@@ -160,8 +196,6 @@ def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -
     except json.JSONDecodeError as e:
         return [f"the JSON-LD does not parse: {e}"]
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
-    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
-    ids = common.load_json(stored.release)
     md = record["metadata"]
     url = f"{base}papers/{entry['name']}/"
     people = [c["person_or_org"] for c in rdm["metadata"]["creators"]]
@@ -171,7 +205,6 @@ def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -
         "url": url,
         "name": md["title"],
         "headline": md["title"],
-        "abstract": record_abstract_text(stored),
         "datePublished": md["publication_date"],
         "sameAs": record["links"]["self_html"],
         "license": rdm["metadata"]["rights"][0]["props"]["url"],
@@ -179,6 +212,8 @@ def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -
         "inLanguage": sources.LANGUAGES[md["language"]],
     }
     out = [f"JSON-LD {k} is {ld.get(k)!r}, not {v!r}" for k, v in want.items() if ld.get(k) != v]
+    if re.sub(r"\s+", " ", str(ld.get("abstract"))) != abstract_text(entry, stored):
+        out.append("JSON-LD abstract is not the abstract")
     identifier = ld.get("identifier") or {}
     if identifier.get("value") != record["doi"] or identifier.get("propertyID") != "DOI":
         out.append(f"JSON-LD identifier {identifier!r} is not the DOI {record['doi']}")
@@ -195,9 +230,16 @@ def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -
     encoding = ld.get("encoding") or {}
     if encoding.get("contentUrl") != f"{url}{entry['name']}.pdf":
         out.append(f"JSON-LD encoding {encoding!r} is not the PDF")
+    if not entry.get("repository_record"):
+        if "isBasedOn" in ld:
+            out.append("JSON-LD has isBasedOn, but the paper has no repository record")
+        return out
+    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
     based = ld.get("isBasedOn") or {}
     want_repo = {"@type": "SoftwareSourceCode", "name": repo["metadata"]["title"], "identifier": repo["doi_url"],
-                 "codeRepository": ids["repository"], "license": repo_rdm["metadata"]["rights"][0]["props"]["url"]}
+                 "license": repo_rdm["metadata"]["rights"][0]["props"]["url"]}
+    if entry.get("github"):
+        want_repo["codeRepository"] = common.load_json(stored.release)["repository"]
     out += [f"JSON-LD isBasedOn {k} is {based.get(k)!r}, not {v!r}" for k, v in want_repo.items()
             if based.get(k) != v]
     return out
@@ -244,7 +286,10 @@ def page_problems(site: Path, entry: dict, stored: common.Stored, base: str, own
     record = common.load_json(stored.paper)
     if page.title.strip() != record["metadata"]["title"] or page.h1.strip() != record["metadata"]["title"]:
         out.append("the page's title or heading is not the record's title")
-    if page.abstract != record_abstract_text(stored):
+    if entry["abstract"]["from"] == "pdf":
+        if page.paragraphs != printed_abstract(entry, stored):
+            out.append("the page's abstract is not the PDF's abstract, paragraph for paragraph")
+    elif page.abstract != record_abstract_text(stored):
         out.append("the page's abstract is not the record's abstract")
     out += jsonld_problems(page, entry, stored, base)
     out += noindex(page)
@@ -272,9 +317,24 @@ def source_problems(entry: dict, stored: common.Stored) -> list[str]:
     """The stored records and source are the ones papers.yaml names, tied to each other and to their sources."""
     out = []
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
-    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
     if record["doi"] != entry["record"] or rdm["pids"]["doi"]["identifier"] != entry["record"]:
         out.append(f"the stored paper record is not {entry['record']}")
+    if entry.get("repository_record"):
+        out += _repository_problems(entry, stored, rdm)
+    pdf = stored.pdf.read_bytes()
+    if common.md5(pdf) != common.record_md5(record, entry["file"]):
+        out.append(f"the stored PDF's md5 {common.md5(pdf)} is not the record's")
+    if entry.get("github"):
+        out += _release_problems(entry, stored)
+    elif stored.release.exists():
+        out.append("release.json is stored, but papers.yaml gives no public repository")
+    return out
+
+
+def _repository_problems(entry: dict, stored: common.Stored, rdm: dict) -> list[str]:
+    """The stored repository record is the one papers.yaml names, and it and the paper record name each other."""
+    out = []
+    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
     if repo["doi"] != entry["repository_record"] or repo_rdm["pids"]["doi"]["identifier"] != entry["repository_record"]:
         out.append(f"the stored repository record is not {entry['repository_record']}")
     pairs = {(r["identifier"], r["relation_type"]["id"]) for r in rdm["metadata"]["related_identifiers"]}
@@ -283,9 +343,12 @@ def source_problems(entry: dict, stored: common.Stored) -> list[str]:
     pairs = {(r["identifier"], r["relation_type"]["id"]) for r in repo_rdm["metadata"]["related_identifiers"]}
     if (entry["record"], "issupplementto") not in pairs:
         out.append("the repository record does not name the paper record as what it supplements")
-    pdf = stored.pdf.read_bytes()
-    if common.md5(pdf) != common.record_md5(record, entry["file"]):
-        out.append(f"the stored PDF's md5 {common.md5(pdf)} is not the record's")
+    return out
+
+
+def _release_problems(entry: dict, stored: common.Stored) -> list[str]:
+    """release.json names the public repository and tag papers.yaml gives, and ties the stored source to the tag."""
+    out = []
     ids = common.load_json(stored.release)
     for key, want in (("repository", entry["github"]), ("tag", entry["tag"]),
                       ("file", entry["source"]["file"] if entry.get("source") else None)):
@@ -297,9 +360,18 @@ def source_problems(entry: dict, stored: common.Stored) -> list[str]:
 
 
 def abstract_problems(entry: dict, stored: common.Stored, pdf: Path) -> list[str]:
-    """The record's abstract equals the abstract the paper was built from, where its source is stored, and is in the
-    PDF's text word for word, allowing hyphenation and spacing."""
+    """The abstract is in the PDF's text word for word, allowing hyphenation and spacing. From the record, it equals
+    the abstract the paper was built from, where its source is stored; from the PDF, its first and last words are on
+    page 1 of the deposited PDF, its paragraphs in order."""
     out = []
+    if entry["abstract"]["from"] == "pdf":
+        try:
+            printed = " ".join(printed_abstract(entry, stored))
+        except ValueError as e:
+            return [str(e)]
+        if pdfcheck.squeeze(printed) not in pdfcheck.squeeze(pdfcheck.text(pdf, 1, 2)):
+            out.append("the abstract is not in the PDF's first pages, word for word")
+        return out
     if entry["abstract"]["from"] != "record":
         return [f"the abstract from {entry['abstract']['from']} is not one the check reads"]
     record = record_abstract_text(stored)

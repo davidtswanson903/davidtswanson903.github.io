@@ -60,3 +60,19 @@ def test_plant_page(site_copy, base, owner, plant):
     with planted(page, old, new):
         assert has(check(), phrase), check()
     assert check() == []
+
+
+def test_plant_page_printed_abstract(site_copy, base, owner):
+    """A page whose abstract is read from the PDF: a word of it altered fails, and so does an isBasedOn where the
+    paper has no repository record; both pass restored."""
+    entry = next(e for e in PAPERS if e["abstract"]["from"] == "pdf" and not e.get("repository_record"))
+    stored = common.Stored.of(entry)
+    page = site_copy / "papers" / entry["name"] / "index.html"
+    check = lambda: sitecheck.page_problems(site_copy, entry, stored, base, owner)  # noqa: E731
+    first = entry["abstract"]["paragraphs"][0]
+    assert check() == []
+    with planted(page, "<p>" + first, "<p>" + first.replace(" ", " altered ", 1)):
+        assert has(check(), "the page's abstract is not the PDF's abstract"), check()
+    with planted(page, '"@type": "ScholarlyArticle",', '"@type": "ScholarlyArticle",\n  "isBasedOn": {},'):
+        assert has(check(), "JSON-LD has isBasedOn"), check()
+    assert check() == []

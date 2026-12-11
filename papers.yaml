@@ -22,7 +22,9 @@ papers:
   # github, tag: the paper's public repository and its release tag, where it has one. make fetch checks the address
   #   against the local clone's origin and stores the tag's commit in records/<name>/release.json.
   # abstract: where the page's abstract comes from. record: the paper record's own (its description of type
-  #   abstract), which make check finds in the PDF word for word.
+  #   abstract). pdf: the text page 1 of the deposited PDF prints, from the first paragraph's first words to the
+  #   last words, each later paragraph starting at its first words; its lines are joined with a space, and a line
+  #   ending in a hyphen or a dash stops the build. make check finds either in the PDF word for word.
   # source: where the build can read the paper's source as is, the file at the tag it was built from and how the
   #   abstract is marked in it (latex-abstract: the abstract environment); make check holds the record's abstract
   #   equal to it.
@@ -49,3 +51,13 @@ papers:
     tag: v0.1.0
     abstract:
       from: record
+  - name: failure-that-did-not-happen
+    record: 10.5281/zenodo.24449243
+    file: The-Failure-That-Did-Not-Happen.pdf
+    route: deposited
+    title_ratio: 1.58
+    abstract:
+      from: pdf
+      paragraphs:
+        - Inspections are cut once they work
+      last: anyone in it cares.

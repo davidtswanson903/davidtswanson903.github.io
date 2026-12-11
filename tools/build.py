@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import sources  # noqa: E402
-from sources import Paper, Person  # noqa: E402
+from sources import Paper, Person, Repository  # noqa: E402
 
 STYLE = """\
 :root { color-scheme: light dark; }
@@ -105,18 +105,31 @@ def json_ld(p: Paper, url: str, pdf_url: str) -> str:
         "keywords": list(p.keywords),
         "inLanguage": p.language,
         "encoding": {"@type": "MediaObject", "contentUrl": pdf_url, "encodingFormat": "application/pdf"},
-        "isBasedOn": {
-            "@type": "SoftwareSourceCode",
-            "name": p.repository.title,
-            "identifier": p.repository.doi_url,
-            "sameAs": p.repository.record_url,
-            "codeRepository": p.repository.github,
-            "license": p.repository.licence.url,
-            **({"version": p.repository.version} if p.repository.version else {}),
-        },
     }
+    r = p.repository
+    if r:
+        article["isBasedOn"] = {
+            "@type": "SoftwareSourceCode",
+            "name": r.title,
+            "identifier": r.doi_url,
+            "sameAs": r.record_url,
+            **({"codeRepository": r.github} if r.github else {}),
+            "license": r.licence.url,
+            **({"version": r.version} if r.version else {}),
+        }
     body = json.dumps(article, ensure_ascii=False, indent=2).replace("</", "<\\/")
     return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
+def repository_section(r: Repository | None) -> list[str]:
+    """The paper's repository: its title and version, its GitHub address, its DOI and its licence; nothing where
+    the paper has none."""
+    if r is None:
+        return []
+    line = escape(r.title, quote=False) + (f", version {escape(r.version, quote=False)}" if r.version else "")
+    links = ([a(r.github, r.github)] if r.github else []) + [f"DOI {a(r.doi_url, r.doi)}",
+                                                             f"Licence {a(r.licence.url, r.licence.title)}"]
+    return ["<h2>Repository</h2>", f"<p>{line}</p>", f'<p class="links">{" · ".join(links)}</p>']
 
 
 def paper_page(p: Paper, base: str, owner: Person) -> str:
@@ -147,10 +160,6 @@ def paper_page(p: Paper, base: str, owner: Person) -> str:
     ]
     tags += [meta("article:author", c.orcid_url, "property") for c in p.creators if c.orcid_url]
     tags.append(json_ld(p, url, url + pdf))
-    r = p.repository
-    repo_line = f"{escape(r.title, quote=False)}"
-    if r.version:
-        repo_line += f", version {escape(r.version, quote=False)}"
     body = [
         "<body>",
         f"<header>{a('/', owner.display)}</header>",
@@ -166,10 +175,7 @@ def paper_page(p: Paper, base: str, owner: Person) -> str:
         "</div>",
         "<h2>Keywords</h2>",
         f'<p class="keywords">{escape("; ".join(p.keywords), quote=False)}</p>',
-        "<h2>Repository</h2>",
-        f"<p>{repo_line}</p>",
-        f'<p class="links">{a(r.github, r.github)} · DOI {a(r.doi_url, r.doi)} · '
-        f"Licence {a(r.licence.url, r.licence.title)}</p>",
+        *repository_section(p.repository),
         "<h2>Licence</h2>",
         f"<p>{a(p.licence.url, p.licence.title)}</p>",
         "</article>",

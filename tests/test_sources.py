@@ -2,6 +2,7 @@
 record's abstract equal to the paper's source and found in its PDF."""
 from __future__ import annotations
 
+import copy
 import subprocess
 
 import pytest
@@ -9,6 +10,7 @@ import pytest
 import common
 import pdfmake
 import sitecheck
+import sources
 from plant import IDS, PAPERS, has, planted
 
 
@@ -88,3 +90,27 @@ def test_plant_tex_markup_unread():
         sitecheck.tex_abstract("\\begin{abstract}A \\cite{x} claim.\\end{abstract}")
     assert sitecheck.tex_abstract("\\begin{abstract}A ``quoted'' claim -- \\emph{so}.\\end{abstract}") == \
         "A \u201cquoted\u201d claim \u2013 so."
+
+
+def test_plant_printed_abstract_words(records_copy):
+    """An abstract read from the PDF whose first or last words papers.yaml names wrongly fails, and passes
+    restored."""
+    entry = next(e for e in PAPERS if e["abstract"]["from"] == "pdf")
+    stored = _stored(entry, records_copy)
+    assert sitecheck.abstract_problems(entry, stored, stored.pdf) == []
+    for key, value, phrase in (("paragraphs", ["Words not on page one"], "first words"),
+                               ("last", "words not on page one.", "last words")):
+        wrong = copy.deepcopy(entry)
+        wrong["abstract"][key] = value
+        assert has(sitecheck.abstract_problems(wrong, stored, stored.pdf), phrase)
+
+
+def test_plant_printed_abstract_hyphen():
+    """A line of the printed abstract ending in a hyphen or a dash stops the build; lines are otherwise joined with
+    a space, and paragraphs start at their first words."""
+    text = "Title\r\nAbstract. One two three\r\nfour five six.\r\nSeven eight\r\nnine ten.\r\nKeywords: none\r\n"
+    assert sources.pdf_abstract(text, ["One two", "Seven"], "nine ten.") == ["One two three four five six.",
+                                                                           "Seven eight nine ten."]
+    for broken in ("thr-\r\nee", "three—\r\nfour"):
+        with pytest.raises(ValueError, match="ends in a hyphen or a dash"):
+            sources.pdf_abstract(text.replace("three\r\nfour", broken), ["One two"], "nine ten.")
