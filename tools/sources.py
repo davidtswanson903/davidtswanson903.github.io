@@ -1,0 +1,224 @@
+"""A paper as the build reads it from its stored records: every field a page carries, each from one source.
+
+- The paper record (Zenodo's default JSON): the title, the creators' names as "Family, Given", the publication
+  date, the DOI and its address, the record's address, the keywords and the language.
+- The paper record (InvenioRDM JSON): the creators' given and family names and ORCID iDs, the resource type, the
+  licence's title and address, and the abstract (its description of type abstract).
+- The repository record (both JSONs): its title, DOI, version and licence.
+- source.json, written by make fetch: the GitHub address, checked there against the local clone's origin.
+
+Where two serializations carry the same field, they must agree, or the build stops.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from html import escape
+from html.parser import HTMLParser
+
+import common
+
+# ISO 639-3, as the records give a language, to the ISO 639-1 code pages and Scholar's citation_language use.
+LANGUAGES = {"eng": "en"}
+DESCRIPTION_MAX = 160
+
+
+@dataclass(frozen=True)
+class Person:
+    name: str  # "Family, Given", as the record writes it and Scholar asks for it
+    given: str
+    family: str
+    orcid: str | None
+
+    @property
+    def display(self) -> str:
+        return f"{self.given} {self.family}"
+
+    @property
+    def orcid_url(self) -> str | None:
+        return f"https://orcid.org/{self.orcid}" if self.orcid else None
+
+
+@dataclass(frozen=True)
+class Licence:
+    id: str
+    title: str
+    url: str
+
+
+@dataclass(frozen=True)
+class Repository:
+    title: str
+    doi: str
+    doi_url: str
+    record_url: str
+    version: str | None
+    licence: Licence
+    github: str
+
+
+@dataclass(frozen=True)
+class Paper:
+    name: str
+    route: str
+    title: str
+    creators: tuple[Person, ...]
+    date: str  # YYYY-MM-DD
+    doi: str
+    doi_url: str
+    record_url: str
+    resource_type: str
+    language: str  # ISO 639-1
+    keywords: tuple[str, ...]
+    licence: Licence
+    abstract_html: tuple[str, ...]  # one string per paragraph, inline markup kept
+    abstract_text: tuple[str, ...]  # the same paragraphs as plain text
+    repository: Repository
+
+    @property
+    def scholar_date(self) -> str:
+        return self.date.replace("-", "/")
+
+    @property
+    def description(self) -> str:
+        return description(" ".join(self.abstract_text))
+
+
+class _Abstract(HTMLParser):
+    """A record's HTML description reduced to paragraphs and inline emphasis; any other markup stops the build."""
+
+    INLINE = {"em", "strong", "i", "b", "sub", "sup", "code"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.paragraphs: list[tuple[str, str]] = []
+        self._html: list[str] | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag == "p" and self._html is None:
+            self._html, self._text = [], []
+        elif tag in self.INLINE and self._html is not None:
+            self._html.append(f"<{tag}>")
+        else:
+            raise ValueError(f"the abstract's markup <{tag}> is not carried")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "p" and self._html is not None:
+            html_text = re.sub(r"\s+", " ", "".join(self._html)).strip()
+            plain = re.sub(r"\s+", " ", "".join(self._text)).strip()
+            if plain:
+                self.paragraphs.append((html_text, plain))
+            self._html = None
+        elif tag in self.INLINE and self._html is not None:
+            self._html.append(f"</{tag}>")
+        else:
+            raise ValueError(f"the abstract's markup </{tag}> is not carried")
+
+    def handle_data(self, data: str) -> None:
+        if self._html is None:
+            if data.strip():
+                raise ValueError("the abstract has text outside a paragraph")
+            return
+        self._html.append(escape(data, quote=False))
+        self._text.append(data)
+
+
+def abstract_paragraphs(description_html: str) -> list[tuple[str, str]]:
+    parser = _Abstract()
+    parser.feed(description_html)
+    parser.close()
+    return parser.paragraphs
+
+
+def record_abstract(rdm: dict) -> str:
+    """The paper record's description of type abstract (InvenioRDM JSON)."""
+    found = [d["description"] for d in rdm["metadata"].get("additional_descriptions", [])
+             if d["type"]["id"] == "abstract"]
+    if len(found) != 1:
+        raise ValueError(f"the record has {len(found)} abstracts, not one")
+    return found[0]
+
+
+def first_sentence(text: str) -> str:
+    """Up to the first full stop, question or exclamation mark followed by a capital or the end."""
+    m = re.match(r"(.+?[.?!])(?=\s+[A-Z]|\s*$)", text, re.S)
+    return m.group(1) if m else text
+
+
+def description(text: str) -> str:
+    """The meta description: the abstract's first sentence verbatim, cut at a word boundary with an ellipsis past
+    DESCRIPTION_MAX characters."""
+    sentence = first_sentence(text)
+    if len(sentence) <= DESCRIPTION_MAX:
+        return sentence
+    cut = sentence[:DESCRIPTION_MAX - 1]
+    cut = cut[:cut.rfind(" ")] if " " in cut else cut
+    return cut.rstrip(" ,;:") + "…"
+
+
+def _licence(rdm: dict) -> Licence:
+    rights = rdm["metadata"]["rights"]
+    if len(rights) != 1:
+        raise ValueError(f"the record has {len(rights)} licences, not one")
+    r = rights[0]
+    return Licence(r["id"], r["title"]["en"], r["props"]["url"])
+
+
+def _creators(record: dict, rdm: dict) -> tuple[Person, ...]:
+    people = []
+    for plain, full in zip(record["metadata"]["creators"], rdm["metadata"]["creators"], strict=True):
+        p = full["person_or_org"]
+        orcids = [i["identifier"] for i in p.get("identifiers", []) if i["scheme"] == "orcid"]
+        person = Person(p["name"], p["given_name"], p["family_name"], orcids[0] if orcids else None)
+        if plain["name"] != person.name or plain.get("orcid") != person.orcid:
+            raise ValueError(f"the two serializations disagree on a creator: {plain} and {p}")
+        if person.name != f"{person.family}, {person.given}":
+            raise ValueError(f"{person.name} is not '{person.family}, {person.given}'")
+        people.append(person)
+    return tuple(people)
+
+
+def _agree(field: str, *values: object) -> None:
+    if len(set(map(str, values))) != 1:
+        raise ValueError(f"the records disagree on the {field}: {values}")
+
+
+def load(paper: dict, stored: common.Stored) -> Paper:
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+    repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
+    ids = common.load_json(stored.source_ids)
+    _agree("paper's DOI", paper["record"], record["doi"], rdm["pids"]["doi"]["identifier"])
+    _agree("repository's DOI", paper["repository_record"], repo["doi"], repo_rdm["pids"]["doi"]["identifier"])
+    _agree("title", record["metadata"]["title"], rdm["metadata"]["title"])
+    _agree("date", record["metadata"]["publication_date"], rdm["metadata"]["publication_date"])
+    _agree("licence", record["metadata"]["license"]["id"], _licence(rdm).id)
+    _agree("GitHub address", paper["source"]["repository"], ids["repository"])
+    _agree("release tag", paper["source"]["tag"], ids["tag"])
+    paragraphs = abstract_paragraphs(record_abstract(rdm))
+    repository = Repository(
+        title=repo["metadata"]["title"],
+        doi=repo["doi"],
+        doi_url=repo["doi_url"],
+        record_url=repo["links"]["self_html"],
+        version=repo["metadata"].get("version"),
+        licence=_licence(repo_rdm),
+        github=ids["repository"],
+    )
+    return Paper(
+        name=paper["name"],
+        route=paper["route"],
+        title=record["metadata"]["title"],
+        creators=_creators(record, rdm),
+        date=record["metadata"]["publication_date"],
+        doi=record["doi"],
+        doi_url=record["doi_url"],
+        record_url=record["links"]["self_html"],
+        resource_type=rdm["metadata"]["resource_type"]["title"]["en"],
+        language=LANGUAGES[record["metadata"]["language"]],
+        keywords=tuple(record["metadata"]["keywords"]),
+        licence=_licence(rdm),
+        abstract_html=tuple(h for h, _ in paragraphs),
+        abstract_text=tuple(t for _, t in paragraphs),
+        repository=repository,
+    )
