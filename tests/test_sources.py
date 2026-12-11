@@ -18,19 +18,25 @@ def test_records_and_source(entry):
 
 
 @pytest.mark.parametrize("entry", PAPERS, ids=IDS)
-def test_source_is_the_tag(entry):
-    """Where local.yaml names a clone, the stored file is the tag's, read again now (git show, read only)."""
+def test_release_is_the_tag(entry):
+    """Where local.yaml names a clone, release.json's commit is the tag's and the stored source file the tag's,
+    read again now (git rev-parse and git show, read only)."""
+    if not entry.get("github"):
+        pytest.skip("no public repository")
     clone = common.local_settings().get("clones", {}).get(entry["name"])
     if not clone:
         pytest.skip("no local clone named in local.yaml")
     stored = common.Stored.of(entry)
-    ids = common.load_json(stored.source_ids)
+    ids = common.load_json(stored.release)
     git = ["git", "--no-optional-locks", "-C", clone]
-    tag = entry["source"]["tag"]
+    tag = entry["tag"]
+    origin = subprocess.run(git + ["config", "--get", "remote.origin.url"], capture_output=True, check=True)
     commit = subprocess.run(git + ["rev-parse", "--verify", f"{tag}^{{commit}}"], capture_output=True, check=True)
-    shown = subprocess.run(git + ["show", f"{tag}:{entry['source']['file']}"], capture_output=True, check=True)
+    assert origin.stdout.decode().strip().removesuffix(".git") == entry["github"]
     assert commit.stdout.decode().strip() == ids["commit"]
-    assert shown.stdout == stored.source.read_bytes()
+    if entry.get("source"):
+        shown = subprocess.run(git + ["show", f"{tag}:{entry['source']['file']}"], capture_output=True, check=True)
+        assert shown.stdout == stored.source.read_bytes()
 
 
 @pytest.mark.parametrize("entry", PAPERS, ids=IDS)

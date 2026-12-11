@@ -28,12 +28,9 @@ def test_no_noindex():
     assert sitecheck.noindex_problems(common.SITE) == []
 
 
-def test_reachable_from_home(base):
-    """Every page is one plain link from the publications page."""
-    home = sitecheck.Page((common.SITE / "index.html").read_text(encoding="utf-8"))
-    linked = {u for tag, u in home.refs if tag == "a"}
-    for entry in PAPERS:
-        assert f"/papers/{entry['name']}/" in linked
+def test_reachable_from_home(settings):
+    """Every page is one plain link from the publications page, newest first, then by title."""
+    assert sitecheck.home_problems(common.SITE, settings) == []
 
 
 def test_site_is_current(tmp_path):
@@ -55,6 +52,16 @@ def test_plant_dead_link(site_copy, base):
     with planted(site_copy / "papers" / name / "index.html", f'href="{name}.pdf"', 'href="missing.pdf"'):
         assert has(sitecheck.link_problems(site_copy, base), "missing.pdf names no file")
     assert sitecheck.link_problems(site_copy, base) == []
+
+
+def test_plant_home_order(site_copy, settings):
+    """Two entries of the publications page swapped fail, and pass restored."""
+    home = site_copy / "index.html"
+    items = [line for line in home.read_text(encoding="utf-8").splitlines() if line.startswith("<li>")]
+    assert len(items) > 1
+    with planted(home, items[0] + "\n" + items[1], items[1] + "\n" + items[0]):
+        assert has(sitecheck.home_problems(site_copy, settings), "the publications page links")
+    assert sitecheck.home_problems(site_copy, settings) == []
 
 
 def test_plant_page_not_in_sitemap(site_copy, base, dates):

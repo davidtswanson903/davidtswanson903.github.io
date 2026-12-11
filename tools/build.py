@@ -181,8 +181,9 @@ def paper_page(p: Paper, base: str, owner: Person) -> str:
 
 
 def publications(papers: list[Paper], base: str, owner: Person) -> str:
+    """The publications page: one entry per paper, newest first, then by title."""
     items = []
-    for p in sorted(papers, key=lambda p: (p.date, p.title), reverse=True):
+    for p in sorted(sorted(papers, key=lambda p: p.title), key=lambda p: p.date, reverse=True):
         items.append(f"<li>{a(f'/papers/{p.name}/', p.title)}<br>"
                      f'<span class="meta">{escape(p.resource_type, quote=False)}, {escape(p.date, quote=False)}'
                      "</span></li>")

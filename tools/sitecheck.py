@@ -161,7 +161,7 @@ def jsonld_problems(page: Page, entry: dict, stored: common.Stored, base: str) -
         return [f"the JSON-LD does not parse: {e}"]
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
     repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
-    ids = common.load_json(stored.source_ids)
+    ids = common.load_json(stored.release)
     md = record["metadata"]
     url = f"{base}papers/{entry['name']}/"
     people = [c["person_or_org"] for c in rdm["metadata"]["creators"]]
@@ -286,25 +286,30 @@ def source_problems(entry: dict, stored: common.Stored) -> list[str]:
     pdf = stored.pdf.read_bytes()
     if common.md5(pdf) != common.record_md5(record, entry["file"]):
         out.append(f"the stored PDF's md5 {common.md5(pdf)} is not the record's")
-    ids = common.load_json(stored.source_ids)
-    for key in ("repository", "tag", "file"):
-        if ids[key] != entry["source"][key]:
-            out.append(f"source.json's {key} {ids[key]} is not papers.yaml's {entry['source'][key]}")
-    if common.git_blob_id(stored.source.read_bytes()) != ids["blob"]:
+    ids = common.load_json(stored.release)
+    for key, want in (("repository", entry["github"]), ("tag", entry["tag"]),
+                      ("file", entry["source"]["file"] if entry.get("source") else None)):
+        if ids.get(key) != want:
+            out.append(f"release.json's {key} {ids.get(key)} is not papers.yaml's {want}")
+    if entry.get("source") and common.git_blob_id(stored.source.read_bytes()) != ids["blob"]:
         out.append(f"the stored {entry['source']['file']} is not blob {ids['blob']} of {ids['tag']}")
     return out
 
 
 def abstract_problems(entry: dict, stored: common.Stored, pdf: Path) -> list[str]:
-    """The record's abstract equals the abstract the paper was built from, and is in the PDF's text word for word,
-    allowing hyphenation and spacing."""
+    """The record's abstract equals the abstract the paper was built from, where its source is stored, and is in the
+    PDF's text word for word, allowing hyphenation and spacing."""
     out = []
+    if entry["abstract"]["from"] != "record":
+        return [f"the abstract from {entry['abstract']['from']} is not one the check reads"]
     record = record_abstract_text(stored)
-    if entry["source"]["abstract"] != "latex-abstract":
-        return [f"the abstract's marking {entry['source']['abstract']} is not one the check reads"]
-    tex = tex_abstract(stored.source.read_text(encoding="utf-8"))
-    if pdfcheck.normalize(record) != pdfcheck.normalize(tex):
-        out.append(f"the record's abstract is not {entry['source']['file']}'s at {entry['source']['tag']}")
+    source = entry.get("source")
+    if source:
+        if source["abstract"] != "latex-abstract":
+            return [f"the abstract's marking {source['abstract']} is not one the check reads"]
+        tex = tex_abstract(stored.source.read_text(encoding="utf-8"))
+        if pdfcheck.normalize(record) != pdfcheck.normalize(tex):
+            out.append(f"the record's abstract is not {source['file']}'s at {entry['tag']}")
     if pdfcheck.squeeze(record) not in pdfcheck.squeeze(pdfcheck.text(pdf, 1, 2)):
         out.append("the abstract is not in the PDF's first pages, word for word")
     return out
@@ -441,6 +446,19 @@ def script_problems(site: Path) -> list[str]:
         if re.search(r"@import|url\(", text):
             out.append(f"{css.relative_to(site).as_posix()}: loads another file")
     return out
+
+
+def home_problems(site: Path, settings: dict, records: Path = common.RECORDS) -> list[str]:
+    """The publications page links every paper's page, newest first by the record's publication date, then by the
+    record's title."""
+    home = Page((site / "index.html").read_text(encoding="utf-8"))
+    linked = [u for tag, u in home.refs if tag == "a" and u.startswith("/papers/")]
+    papers = []
+    for entry in settings["papers"]:
+        md = common.load_json(common.Stored.of(entry, records).paper)["metadata"]
+        papers.append((md["publication_date"], md["title"], f"/papers/{entry['name']}/"))
+    want = [u for _, _, u in sorted(sorted(papers, key=lambda p: p[1]), key=lambda p: p[0], reverse=True)]
+    return [] if linked == want else [f"the publications page links {linked}, not {want}"]
 
 
 def noindex_problems(site: Path) -> list[str]:

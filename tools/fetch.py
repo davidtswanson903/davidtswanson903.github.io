@@ -1,13 +1,16 @@
-"""make fetch: each paper's Zenodo records and deposited PDF, then its abstract's source at the release tag.
+"""make fetch: each paper's Zenodo records and deposited PDF, then its public repository's release tag.
 
 The only step with network. It reads Zenodo's public API (https://zenodo.org/api/records/<id>) with no token and a
 generic user agent, and sends nothing else. Each record is stored as served, in Zenodo's default JSON and in its
-InvenioRDM JSON; the PDF is stored only after its md5 equals the record's. Then, where local.yaml names a local clone
-of the paper's public repository, the abstract's source file is read at the release tag with git show (nothing is
-written, checked out or fetched there) and stored with the tag's commit and the file's blob id. No date of its own
-is written anywhere.
+InvenioRDM JSON: the paper record, and the repository record where papers.yaml names one. The deposited PDF is
+stored only after its md5 and size equal the record's.
 
-    python -I tools/fetch.py
+Then, where papers.yaml gives the paper's public repository and local.yaml names a local clone of it, the clone's
+origin must equal the GitHub address, and release.json stores the tag's commit, with the abstract's source file and
+its blob id where papers.yaml names one (git show; nothing is written, checked out or fetched there). No date of
+its own is written anywhere.
+
+    python -I tools/fetch.py [NAME ...]     (every paper in papers.yaml when no name is given)
 """
 from __future__ import annotations
 
@@ -40,10 +43,10 @@ def get(url: str, accept: str) -> bytes:
 def fetch_records(paper: dict, stored: common.Stored) -> None:
     stored.folder.mkdir(parents=True, exist_ok=True)
     served = {}
-    for doi, default_path, rdm_path in (
-        (paper["record"], stored.paper, stored.paper_rdm),
-        (paper["repository_record"], stored.repository, stored.repository_rdm),
-    ):
+    records = [(paper["record"], stored.paper, stored.paper_rdm)]
+    if paper.get("repository_record"):
+        records.append((paper["repository_record"], stored.repository, stored.repository_rdm))
+    for doi, default_path, rdm_path in records:
         url = API + common.record_id(doi)
         for accept, path in ((DEFAULT_JSON, default_path), (RDM_JSON, rdm_path)):
             body = get(url, accept)
@@ -72,34 +75,45 @@ def git(clone: str, *args: str) -> bytes:
                           check=True).stdout
 
 
-def fetch_source(paper: dict, stored: common.Stored, clone: str | None) -> None:
-    source = paper["source"]
+def fetch_release(paper: dict, stored: common.Stored, clone: str | None) -> None:
+    if not paper.get("github"):
+        return
     if not clone:
-        print(f"{paper['name']}: no local clone in local.yaml; the stored source is kept")
+        print(f"{paper['name']}: no local clone in local.yaml; the stored release is kept")
         return
     origin = git(clone, "config", "--get", "remote.origin.url").decode().strip()
-    if origin.removesuffix(".git") != source["repository"]:
-        raise SystemExit(f"{clone}: its origin is {origin}, not {source['repository']}")
-    commit = git(clone, "rev-parse", "--verify", f"{source['tag']}^{{commit}}").decode().strip()
-    blob = git(clone, "rev-parse", "--verify", f"{source['tag']}:{source['file']}").decode().strip()
-    data = git(clone, "cat-file", "blob", blob)
-    if common.git_blob_id(data) != blob:
-        raise SystemExit(f"{source['file']}: the bytes read are not blob {blob}")
-    stored.source.parent.mkdir(parents=True, exist_ok=True)
-    stored.source.write_bytes(data)
-    ids = {"repository": source["repository"], "tag": source["tag"], "commit": commit, "file": source["file"],
-           "blob": blob}
-    stored.source_ids.write_text(json.dumps(ids, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f"{paper['name']}: {source['file']} at {source['tag']} (commit {commit[:7]}, blob {blob[:7]})")
+    if origin.removesuffix(".git") != paper["github"]:
+        raise SystemExit(f"{paper['name']}: the clone's origin is {origin}, not {paper['github']}")
+    tag = paper["tag"]
+    commit = git(clone, "rev-parse", "--verify", f"{tag}^{{commit}}").decode().strip()
+    ids = {"repository": paper["github"], "tag": tag, "commit": commit}
+    source = paper.get("source")
+    if source:
+        blob = git(clone, "rev-parse", "--verify", f"{tag}:{source['file']}").decode().strip()
+        data = git(clone, "cat-file", "blob", blob)
+        if common.git_blob_id(data) != blob:
+            raise SystemExit(f"{source['file']}: the bytes read are not blob {blob}")
+        stored.source.parent.mkdir(parents=True, exist_ok=True)
+        stored.source.write_bytes(data)
+        ids |= {"file": source["file"], "blob": blob}
+    stored.release.write_text(json.dumps(ids, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"{paper['name']}: {paper['github']} at {tag} (commit {commit[:7]})"
+          + (f", {source['file']} (blob {ids['blob'][:7]})" if source else ""))
 
 
 def main() -> None:
     settings = common.config()
     clones = common.local_settings().get("clones", {})
+    names = sys.argv[1:]
+    unknown = set(names) - {p["name"] for p in settings["papers"]}
+    if unknown:
+        raise SystemExit(f"not in papers.yaml: {', '.join(sorted(unknown))}")
     for paper in settings["papers"]:
+        if names and paper["name"] not in names:
+            continue
         stored = common.Stored.of(paper)
         fetch_records(paper, stored)
-        fetch_source(paper, stored, clones.get(paper["name"]))
+        fetch_release(paper, stored, clones.get(paper["name"]))
 
 
 if __name__ == "__main__":

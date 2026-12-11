@@ -40,12 +40,14 @@ class Stored:
     """Where make fetch keeps a paper's files: records/<name>/."""
 
     folder: Path
+    name: str
     file: str
-    source_file: str
+    source_file: str | None
 
     @classmethod
     def of(cls, paper: dict, records: Path = RECORDS) -> "Stored":
-        return cls(records / paper["name"], paper["file"], paper["source"]["file"])
+        source = paper.get("source")
+        return cls(records / paper["name"], paper["name"], paper["file"], source["file"] if source else None)
 
     # Each record twice, as Zenodo serves it: its default JSON, and the InvenioRDM JSON, which alone carries the
     # licence's title and address and the creators' given and family names.
@@ -70,13 +72,16 @@ class Stored:
         return self.folder / self.file
 
     @property
-    def source(self) -> Path:
-        """The abstract's source file, at its path in the paper's repository."""
-        return self.folder / "source" / self.source_file
+    def release(self) -> Path:
+        """The public repository's address, the release tag and its commit, and the source file's blob if any."""
+        return self.folder / "release.json"
 
     @property
-    def source_ids(self) -> Path:
-        return self.folder / "source.json"
+    def source(self) -> Path:
+        """The abstract's source file, at its path in the paper's repository."""
+        if not self.source_file:
+            raise ValueError(f"{self.name}: papers.yaml names no source file")
+        return self.folder / "source" / self.source_file
 
 
 def load_json(path: Path) -> dict:
@@ -92,12 +97,18 @@ def git_blob_id(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def record_md5(record: dict, key: str) -> str:
-    """The md5 the record states for its file `key`."""
+def record_file(record: dict, key: str) -> dict:
+    """The record's entry for its file `key`."""
     for entry in record["files"]:
         if entry["key"] == key:
-            algorithm, _, value = entry["checksum"].partition(":")
-            if algorithm != "md5":
-                raise ValueError(f"{key}: checksum is {algorithm}, not md5")
-            return value
+            return entry
     raise KeyError(f"the record has no file {key}")
+
+
+def record_md5(record: dict, key: str) -> str:
+    """The md5 the record states for its file `key`."""
+    entry = record_file(record, key)
+    algorithm, _, value = entry["checksum"].partition(":")
+    if algorithm != "md5":
+        raise ValueError(f"{key}: checksum is {algorithm}, not md5")
+    return value

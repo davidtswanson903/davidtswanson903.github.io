@@ -5,7 +5,7 @@
 - The paper record (InvenioRDM JSON): the creators' given and family names and ORCID iDs, the resource type, the
   licence's title and address, and the abstract (its description of type abstract).
 - The repository record (both JSONs): its title, DOI, version and licence.
-- source.json, written by make fetch: the GitHub address, checked there against the local clone's origin.
+- release.json, written by make fetch: the GitHub address, checked there against the local clone's origin.
 
 Where two serializations carry the same field, they must agree, or the build stops.
 """
@@ -187,14 +187,16 @@ def _agree(field: str, *values: object) -> None:
 def load(paper: dict, stored: common.Stored) -> Paper:
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
     repo, repo_rdm = common.load_json(stored.repository), common.load_json(stored.repository_rdm)
-    ids = common.load_json(stored.source_ids)
+    ids = common.load_json(stored.release)
     _agree("paper's DOI", paper["record"], record["doi"], rdm["pids"]["doi"]["identifier"])
     _agree("repository's DOI", paper["repository_record"], repo["doi"], repo_rdm["pids"]["doi"]["identifier"])
     _agree("title", record["metadata"]["title"], rdm["metadata"]["title"])
     _agree("date", record["metadata"]["publication_date"], rdm["metadata"]["publication_date"])
     _agree("licence", record["metadata"]["license"]["id"], _licence(rdm).id)
-    _agree("GitHub address", paper["source"]["repository"], ids["repository"])
-    _agree("release tag", paper["source"]["tag"], ids["tag"])
+    _agree("GitHub address", paper["github"], ids["repository"])
+    _agree("release tag", paper["tag"], ids["tag"])
+    if paper["abstract"]["from"] != "record":
+        raise ValueError(f"{paper['name']}: no abstract from {paper['abstract']['from']}")
     paragraphs = abstract_paragraphs(record_abstract(rdm))
     repository = Repository(
         title=repo["metadata"]["title"],

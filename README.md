@@ -11,7 +11,7 @@ repository at its release tag, and the deposited PDF. The site's own words are i
 
 ```
 make env      # once: the environment from uv.lock (Python 3.14, PyYAML, pytest)
-make fetch    # network: the Zenodo records and PDFs, and the abstracts' sources, into records/
+make fetch    # network: the Zenodo records and PDFs, and the release tags, into records/ (NAME=<name>: one paper)
 make build    # offline: site/ from papers.yaml and records/
 make check    # offline: every rule below, with a planted fault for each check
 make serve    # site/ on http://127.0.0.1:8000/
@@ -78,11 +78,13 @@ Each check is shown to fail on a planted fault and to pass restored.
 ## Layout
 
 - `papers.yaml`: each paper's public name, its Zenodo records by DOI, its deposited file, its PDF's route and title
-  ratio, and its abstract's source (repository, tag, file).
+  ratio, its public repository and release tag, and where its abstract comes from (with the source file, where one
+  is read).
 - `records/<name>/`: what `make fetch` stored:
   - each record as Zenodo served it, in its default and InvenioRDM JSON;
   - the deposited PDF;
-  - the source file at the release tag, and `source.json` with the tag's commit and the file's blob.
+  - `release.json`: the public repository's address, the release tag and its commit, and the source file's path
+    and blob where one is stored, under `source/` at its path in the repository.
 - `tools/`:
   - `fetch.py` and `build.py`;
   - `sources.py`, the build's reading of the records;
