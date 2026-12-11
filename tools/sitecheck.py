@@ -41,6 +41,7 @@ class Page(HTMLParser):
         self.abstract = ""
         self.paragraphs: list[str] = []  # the abstract's paragraphs
         self.type_line = ""  # the article's <p class="meta">
+        self.related: list[tuple[str, list[str]]] = []  # each <p class="related">: its text and its links
         self._in: str | None = None
         self._script: tuple[str | None, str | None] | None = None
         self._script_text: list[str] = []
@@ -49,6 +50,7 @@ class Page(HTMLParser):
         self.close()
         self.abstract = re.sub(r"\s+", " ", self.abstract).strip()
         self.paragraphs = [re.sub(r"\s+", " ", t).strip() for t in self.paragraphs]
+        self.related = [(re.sub(r"\s+", " ", t).strip(), links) for t, links in self.related]
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: (v or "") for k, v in attrs}
@@ -66,6 +68,11 @@ class Page(HTMLParser):
             self._in = tag
         if tag == "p" and a.get("class") == "meta" and not self.type_line:
             self._in = "type_line"
+        if tag == "p" and a.get("class") == "related":
+            self._in = "related"
+            self.related.append(("", []))
+        if tag == "a" and self._in == "related":
+            self.related[-1][1].append(a.get("href", ""))
         if self._abstract_depth:
             if tag not in VOID:
                 self._abstract_depth += 1
@@ -78,7 +85,7 @@ class Page(HTMLParser):
         if tag == "script" and self._script is not None:
             self.scripts.append((*self._script, "".join(self._script_text)))
             self._script = None
-        if tag == self._in or (tag == "p" and self._in == "type_line"):
+        if tag == self._in or (tag == "p" and self._in in ("type_line", "related")):
             self._in = None
         if self._abstract_depth and tag not in VOID:
             self._abstract_depth -= 1
@@ -92,6 +99,8 @@ class Page(HTMLParser):
             self.h1 += data
         elif self._in == "type_line":
             self.type_line += data
+        elif self._in == "related":
+            self.related[-1] = (self.related[-1][0] + data, self.related[-1][1])
         if self._abstract_depth:
             self.abstract += data
             if self.paragraphs:
@@ -324,7 +333,33 @@ def page_problems(site: Path, entry: dict, stored: common.Stored, base: str, own
     elif page.abstract != record_abstract_text(stored):
         out.append("the page's abstract is not the record's abstract")
     out += jsonld_problems(page, entry, stored, base)
+    out += related_problems(page, entry, stored)
     out += noindex(page)
+    return out
+
+
+def related_problems(page: Page, entry: dict, stored: common.Stored) -> list[str]:
+    """The page shows each relation of its record (Zenodo's default JSON) to another paper of the site, by that
+    paper's DOI or concept DOI, in the record's order: the relation's words, the paper's title linking its page, and
+    the DOI as the record names it. A relation to a paper of the site that no page shows is a problem."""
+    papers = {}
+    for path in sorted(stored.folder.parent.glob("*/paper.json")):
+        other = common.load_json(path)
+        for doi in (other["doi"], other["conceptdoi"]):
+            papers[doi.lower()] = (path.parent.name, other["metadata"]["title"])
+    want, out = [], []
+    for r in common.load_json(stored.paper)["metadata"].get("related_identifiers", []):
+        other = papers.get(r["identifier"].lower()) if r["scheme"] == "doi" else None
+        if other is None or other[0] == entry["name"]:
+            continue
+        label = sources.RELATIONS.get(r["relation"].lower())
+        if label is None:
+            out.append(f"the record relates {other[0]} as {r['relation']}, which no page shows")
+            continue
+        want.append((f"{label} {other[1]} · DOI {r['identifier']}",
+                     [f"/papers/{other[0]}/", f"https://doi.org/{r['identifier']}"]))
+    if page.related != want:
+        out.append(f"the page's related works {page.related!r} are not the record's {want!r}")
     return out
 
 

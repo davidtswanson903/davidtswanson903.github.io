@@ -14,7 +14,7 @@ h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.75rem; }
 h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 p { margin: 0 0 0.75rem; }
 a { color: #1a4f8b; }
-.byline, .meta, .links, .note { margin: 0.25rem 0; }
+.byline, .meta, .links, .note, .related { margin: 0.25rem 0; }
 .keywords { font-size: 0.95rem; }
 ul.papers { list-style: none; margin: 0; padding: 0; }
 ul.papers li { margin: 0 0 1.25rem; }

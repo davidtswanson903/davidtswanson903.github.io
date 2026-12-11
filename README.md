@@ -40,6 +40,8 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
     larger, linking the record that holds the deposited file;
   - the abstract and the keywords: the record's own abstract, or, where the record carries none, the one page 1 of
     the PDF prints;
+  - related works: each other paper of the site that the record relates the paper to, by that paper's DOI or
+    concept DOI, with the relation ("Supplemented by", "Supplement to"), a link to its page and the DOI;
   - the repository, where the paper has one, with its DOI, its GitHub address and its licence; for a paper inside
     a software deposit, the deposit itself;
   - the paper's licence: its record's, or, where the record is a deposit under another licence, the paper's own,
@@ -86,6 +88,8 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
     paragraph; either is found in the PDF's text;
   - the JSON-LD parses and each property equals its source;
   - the type line is the record's resource type, or "Paper in a software deposit", with the publication date;
+  - the related works are the record's relations to the site's other papers, in its order, and a relation to one
+    of them that no page shows is refused;
   - there is no `noindex`.
 - **The site:**
   - every internal link resolves;

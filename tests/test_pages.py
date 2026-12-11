@@ -7,6 +7,7 @@ import pytest
 
 import common
 import sitecheck
+import sources
 from plant import IDS, PAPERS, has, planted
 
 
@@ -94,3 +95,29 @@ def test_plant_page_deposit(site_copy, base, owner):
         with planted(page, old, new):
             assert has(check(), phrase), check()
     assert check() == []
+
+
+def test_plant_related(site_copy, records_copy, base, owner):
+    """Related works: a line missing, a link to another page, the relation in other words, and a record relating
+    another paper of the site in a way no page shows each fail, and pass restored; the build stops on the last."""
+    entry = next(e for e in PAPERS if e["name"] == "failure-that-did-not-happen")
+    stored = common.Stored.of(entry)
+    page = site_copy / "papers" / entry["name"] / "index.html"
+    check = lambda s=stored: sitecheck.page_problems(site_copy, entry, s, base, owner)  # noqa: E731
+    line = next(t for t in page.read_text(encoding="utf-8").splitlines() if t.startswith('<p class="related">'))
+    assert check() == []
+    for old, new in ((line + "\n", ""),
+                     ('<a href="/papers/failure-that-did-not-happen-companion/">', '<a href="/">'),
+                     ('<p class="related">Supplemented by', '<p class="related">Supplement to')):
+        with planted(page, old, new):
+            assert has(check(), "the page's related works"), check()
+    other = common.Stored.of(entry, records_copy)
+    assert check(other) == []
+    with planted(other.paper, '"relation": "isSupplementedBy"', '"relation": "isVersionOf"'):
+        assert has(check(other), "as isVersionOf, which no page shows"), check(other)
+    with planted(other.paper_rdm, '"id": "issupplementedby"', '"id": "isversionof"'):
+        settings = common.config()
+        dois = sources.site_dois(settings, records_copy)
+        with pytest.raises(ValueError, match="which no page shows"):
+            sources.related(entry, common.load_json(other.paper_rdm), dois)
+    assert check(other) == []

@@ -12,6 +12,8 @@
 - The paper's licence: its record's, or, where papers.yaml gives a paper_licence (a deposit whose licence is not the
   paper's), the title and address of a stored record carrying that licence id.
 - release.json, written by make fetch: the GitHub address, checked there against the local clone's origin.
+- The other papers' records: the relations of the paper record (InvenioRDM JSON) whose identifier is another paper
+  of the site's DOI or concept DOI, with that paper's name and title.
 
 Where two serializations carry the same field, they must agree, or the build stops.
 """
@@ -31,6 +33,9 @@ LANGUAGES = {"eng": "en"}
 # The type line of a paper whose record is not a publication but a deposit the paper is published inside, by the
 # record's resource type; any other record gives its own resource type's title.
 DEPOSIT_KINDS = {"software": "Paper in a software deposit"}
+# The relations a page shows between its paper and another paper of the site, by the InvenioRDM relation id, with
+# the words the page gives them. A record relating another paper of the site in any other way stops the build.
+RELATIONS = {"issupplementedby": "Supplemented by", "issupplementto": "Supplement to"}
 DESCRIPTION_MAX = 160
 
 
@@ -69,6 +74,14 @@ class Repository:
 
 
 @dataclass(frozen=True)
+class Related:
+    label: str  # the relation, in the words RELATIONS gives it
+    doi: str  # the other paper's DOI or concept DOI, as the record names it
+    name: str  # the other paper's name on the site
+    title: str
+
+
+@dataclass(frozen=True)
 class Paper:
     name: str
     route: str
@@ -85,6 +98,7 @@ class Paper:
     abstract_html: tuple[str, ...]  # one string per paragraph, inline markup kept
     abstract_text: tuple[str, ...]  # the same paragraphs as plain text
     repository: Repository | None
+    related: tuple[Related, ...]
 
     @property
     def scholar_date(self) -> str:
@@ -190,6 +204,34 @@ def licences(settings: dict, records: Path = common.RECORDS) -> dict[str, Licenc
     return out
 
 
+def site_dois(settings: dict, records: Path = common.RECORDS) -> dict[str, tuple[str, str]]:
+    """Every DOI that names a paper of the site, its own and its concept DOI (the record's parent), lower-cased, to
+    the paper's name and title; the two serializations must agree on the concept DOI."""
+    out: dict[str, tuple[str, str]] = {}
+    for entry in settings["papers"]:
+        stored = common.Stored.of(entry, records)
+        record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+        _agree("concept DOI", record["conceptdoi"], rdm["parent"]["pids"]["doi"]["identifier"])
+        for doi in (record["doi"], record["conceptdoi"]):
+            out[doi.lower()] = (entry["name"], record["metadata"]["title"])
+    return out
+
+
+def related(paper: dict, rdm: dict, dois: dict[str, tuple[str, str]]) -> tuple[Related, ...]:
+    """The record's relations to other papers of the site, by DOI or concept DOI, in the record's order; a relation
+    RELATIONS does not name stops the build."""
+    out = []
+    for r in rdm["metadata"].get("related_identifiers", []):
+        other = dois.get(r["identifier"].lower()) if r["scheme"] == "doi" else None
+        if other is None or other[0] == paper["name"]:
+            continue
+        kind = r["relation_type"]["id"]
+        if kind not in RELATIONS:
+            raise ValueError(f"{paper['name']}: its record relates {other[0]} as {kind}, which no page shows")
+        out.append(Related(RELATIONS[kind], r["identifier"], *other))
+    return tuple(out)
+
+
 def _creators(record: dict, rdm: dict) -> tuple[Person, ...]:
     people = []
     for plain, full in zip(record["metadata"]["creators"], rdm["metadata"]["creators"], strict=True):
@@ -242,8 +284,9 @@ def pdf_abstract(page_text: str, firsts: list[str], last: str) -> list[str]:
     return paragraphs
 
 
-def load(paper: dict, stored: common.Stored, known: dict[str, Licence]) -> Paper:
-    """The paper as its page shows it; `known` is every licence the stored records carry (`licences`)."""
+def load(paper: dict, stored: common.Stored, known: dict[str, Licence], dois: dict[str, tuple[str, str]]) -> Paper:
+    """The paper as its page shows it; `known` is every licence the stored records carry (`licences`), and `dois`
+    every DOI that names a paper of the site (`site_dois`)."""
     record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
     _agree("paper's DOI", paper["record"], record["doi"], rdm["pids"]["doi"]["identifier"])
     _agree("title", record["metadata"]["title"], rdm["metadata"]["title"])
@@ -312,4 +355,5 @@ def load(paper: dict, stored: common.Stored, known: dict[str, Licence]) -> Paper
         abstract_html=tuple(h for h, _ in paragraphs),
         abstract_text=tuple(t for _, t in paragraphs),
         repository=repository,
+        related=related(paper, rdm, dois),
     )

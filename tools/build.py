@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import sources  # noqa: E402
-from sources import Paper, Person, Repository  # noqa: E402
+from sources import Paper, Person, Related, Repository  # noqa: E402
 
 STYLE = """\
 :root { color-scheme: light dark; }
@@ -39,7 +39,7 @@ h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.75rem; }
 h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 p { margin: 0 0 0.75rem; }
 a { color: #1a4f8b; }
-.byline, .meta, .links, .note { margin: 0.25rem 0; }
+.byline, .meta, .links, .note, .related { margin: 0.25rem 0; }
 .keywords { font-size: 0.95rem; }
 ul.papers { list-style: none; margin: 0; padding: 0; }
 ul.papers li { margin: 0 0 1.25rem; }
@@ -136,6 +136,16 @@ def repository_section(r: Repository | None) -> list[str]:
     return ["<h2>Repository</h2>", f"<p>{line}</p>", f'<p class="links">{" · ".join(links)}</p>']
 
 
+def related_section(related: tuple[Related, ...]) -> list[str]:
+    """The other papers of the site the record relates the paper to: the relation, the paper's page and the DOI
+    the record names; nothing where there are none."""
+    if not related:
+        return []
+    return ["<h2>Related works</h2>"] + [
+        f'<p class="related">{escape(r.label, quote=False)} {a(f"/papers/{r.name}/", r.title)} · DOI '
+        f'{a(f"https://doi.org/{r.doi}", r.doi)}</p>' for r in related]
+
+
 def paper_page(p: Paper, base: str, owner: Person) -> str:
     url = f"{base}papers/{p.name}/"
     pdf = f"{p.name}.pdf"
@@ -180,6 +190,7 @@ def paper_page(p: Paper, base: str, owner: Person) -> str:
         "</div>",
         "<h2>Keywords</h2>",
         f'<p class="keywords">{escape("; ".join(p.keywords), quote=False)}</p>',
+        *related_section(p.related),
         *repository_section(p.repository),
         "<h2>Licence</h2>",
         f"<p>{a(p.licence.url, p.licence.title)}</p>",
@@ -247,10 +258,10 @@ def files(settings: dict, records: Path = common.RECORDS) -> dict[str, bytes]:
         raise ValueError(f"the site's base {base} must be https and end with /")
     out: dict[str, bytes] = {}
     papers = []
-    known = sources.licences(settings, records)
+    known, dois = sources.licences(settings, records), sources.site_dois(settings, records)
     for entry in settings["papers"]:
         stored = common.Stored.of(entry, records)
-        papers.append(sources.load(entry, stored, known))
+        papers.append(sources.load(entry, stored, known, dois))
         if entry["route"] == "deposited":
             pdf = stored.pdf.read_bytes()
         elif entry["route"] == "scholar-copy":
