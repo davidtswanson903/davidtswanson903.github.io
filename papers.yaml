@@ -6,7 +6,7 @@ site:
   base: https://davidtswanson903.github.io/
   # Google Search Console's verification file, as Google names it (googleXXXXXXXXXXXXXXXX.html), or null. The build
   # writes it into site/ with the one line Google asks for.
-  google_verification_file: null
+  google_verification_file: google8dfe2260cde8264f.html
 
 papers:
   # name: the paper's public name; its page is papers/<name>/ and its PDF papers/<name>/<name>.pdf, one stable
