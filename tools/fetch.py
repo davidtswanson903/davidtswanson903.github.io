@@ -12,7 +12,13 @@ origin must equal the GitHub address, and release.json stores the tag's commit, 
 its blob id where papers.yaml names one (git show; nothing is written, checked out or fetched there). A zip member
 must be the tag's blob at the same path in the tree. No date of its own is written anywhere.
 
-    python -I tools/fetch.py [NAME ...]     (every paper in papers.yaml when no name is given)
+The archive check: a record papers.yaml ties to a public repository as its archive (a paper's repository record, a
+paper record that is itself the repository's deposit, or a record its code section names) must be published and
+hold the repository's zip at the ref the repository's page shows, as make fetch-code stored it (tools/repos.py);
+otherwise nothing is written. A code section's record is stored in records/code/<repo>/, in both JSONs.
+
+    python -I tools/fetch.py [NAME ...]     (every paper, then every code section entry, when no name is given;
+                                             a name is a paper's or a code section entry's)
 """
 from __future__ import annotations
 
@@ -27,6 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import repos  # noqa: E402
+import sources  # noqa: E402
 
 USER_AGENT = "scholar-site-fetch/0.1"
 API = "https://zenodo.org/api/records/"
@@ -59,6 +67,7 @@ def fetch_records(paper: dict, stored: common.Stored) -> None:
                 raise SystemExit(f"{url}: the record served is not {doi}")
             served[path] = body
     record = json.loads(served[stored.paper].decode("utf-8"))
+    check_paper_archive(paper, served, stored)
     entry = next((f for f in record["files"] if f["key"] == paper["file"]), None)
     if entry is None:
         raise SystemExit(f"{paper['record']}: no file {paper['file']}")
@@ -85,6 +94,66 @@ def fetch_records(paper: dict, stored: common.Stored) -> None:
               f"({member['size']} bytes, md5 {member['md5']})")
     stored.pdf.write_bytes(pdf)
     print(f"{paper['name']}: {len(served)} records and {stored.pdf.name} ({len(pdf)} bytes, md5 {common.md5(pdf)})")
+
+
+def code_ref(name: str) -> str | None:
+    """The ref a repository's page shows, from what make fetch-code stored; None where it stored nothing or the
+    repository has no release tag."""
+    stored = common.StoredCode.of(name)
+    if not stored.tags.is_file():
+        return None
+    chosen = repos.stored_ref(stored)
+    return chosen[0] if chosen else None
+
+
+def check_paper_archive(paper: dict, served: dict[Path, bytes], stored: common.Stored) -> None:
+    """Where the paper's public repository has a page, the record the paper ties to it as its archive (its
+    repository record, or the paper record where that is the repository's deposit) passes the archive check."""
+    account = common.github_account(common.config()["site"]["base"])
+    prefix = f"{repos.GITHUB}{account}/"
+    if not paper.get("github", "").startswith(prefix):
+        return
+    name = paper["github"][len(prefix):]
+    tag = code_ref(name)
+    if tag is None:
+        print(f"{paper['name']}: no stored ref of {name} (make fetch-code); its archive is checked when there is")
+        return
+    if paper.get("repository_record"):
+        body = served[stored.repository]
+    elif json.loads(served[stored.paper_rdm])["metadata"]["resource_type"]["id"] in sources.DEPOSIT_KINDS:
+        body = served[stored.paper]
+    else:
+        return
+    problems = repos.archive_problems(json.loads(body.decode("utf-8")), name, account, tag)
+    if problems:
+        raise SystemExit(f"{paper['name']}: {'; '.join(problems)}. Nothing written.")
+    print(f"{paper['name']}: its record of {name} holds the zip at {tag}")
+
+
+def fetch_archive(entry: dict, account: str) -> None:
+    """A code section entry's archive record, in both JSONs, into records/code/<repo>/, once it passes the archive
+    check at the ref make fetch-code stored."""
+    stored = common.StoredCode.of(entry["name"])
+    tag = code_ref(entry["name"])
+    if tag is None:
+        raise SystemExit(f"{entry['name']}: no stored ref (make fetch-code first, and a release tag)")
+    url = API + common.record_id(entry["archive"])
+    served = {}
+    for accept, path in ((DEFAULT_JSON, stored.archive), (RDM_JSON, stored.archive_rdm)):
+        body = get(url, accept)
+        record = json.loads(body.decode("utf-8"))
+        if record.get("doi", record.get("pids", {}).get("doi", {}).get("identifier")) != entry["archive"]:
+            raise SystemExit(f"{url}: the record served is not {entry['archive']}")
+        served[path] = body
+    problems = repos.archive_problems(json.loads(served[stored.archive].decode("utf-8")), entry["name"], account, tag)
+    rdm = json.loads(served[stored.archive_rdm].decode("utf-8"))
+    if rdm.get("status") != "published" or not rdm.get("is_published"):
+        problems.append(f"{entry['archive']} is not published (InvenioRDM JSON)")
+    if problems:
+        raise SystemExit(f"{entry['name']}: {'; '.join(problems)}. Nothing written.")
+    for path, body in served.items():
+        path.write_bytes(body)
+    print(f"{entry['name']}: {entry['archive']} holds the zip at {tag}; both JSONs stored")
 
 
 def read_member(data: bytes, key: str, ending: str) -> tuple[bytes, dict]:
@@ -142,7 +211,8 @@ def main() -> None:
     settings = common.config()
     clones = common.local_settings().get("clones", {})
     names = sys.argv[1:]
-    unknown = set(names) - {p["name"] for p in settings["papers"]}
+    code = settings.get("code") or []
+    unknown = set(names) - {p["name"] for p in settings["papers"]} - {c["name"] for c in code}
     if unknown:
         raise SystemExit(f"not in papers.yaml: {', '.join(sorted(unknown))}")
     for paper in settings["papers"]:
@@ -151,6 +221,10 @@ def main() -> None:
         stored = common.Stored.of(paper)
         fetch_records(paper, stored)
         fetch_release(paper, stored, clones.get(paper["name"]))
+    account = common.github_account(settings["site"]["base"])
+    for entry in code:
+        if not names or entry["name"] in names:
+            fetch_archive(entry, account)
 
 
 if __name__ == "__main__":

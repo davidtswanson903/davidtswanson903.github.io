@@ -83,3 +83,17 @@ papers:
         - This paper takes a reader
         - The theorems are in Lean 4
       last: for that purpose.
+
+# The public repositories of the GitHub account whose user site this is (the base's host, <account>.github.io) each
+# get a page, code/<repo>/, built from what make fetch-code stores under records/code/: every repository of the
+# account's public list but the site's own and any with no release tag. A page shows the repository at its ref, the
+# latest release's tag or else the highest version tag, and its archive's DOI where papers.yaml ties a Zenodo record
+# to it: a paper's repository_record or a paper record that is itself the repository's deposit (above), or the
+# record named here. make fetch checks each such record, and make check holds it, to be published and to hold the
+# repository's zip at the ref, <repo>-<ref>.zip, with or without the account's prefix; one that fails stops both
+# make fetch and make build, so no page shows a DOI that has not passed.
+# name: the repository's name on GitHub.
+# archive: its Zenodo record, by DOI, where no paper above names one; make fetch stores it in records/code/<repo>/.
+code:
+  - name: record-conditioned-gravity
+    archive: 10.5281/zenodo.23405200

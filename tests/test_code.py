@@ -1,11 +1,17 @@
-"""The public repositories' stored GitHub records: the ref rule, and make fetch-code reading GitHub's API only."""
+"""The public repositories' stored GitHub records: the ref rule, make fetch-code reading GitHub's API only, and the
+archive check on the records papers.yaml ties to a repository."""
 from __future__ import annotations
 
 import pytest
 
 import common
+import fetch
 import fetchcode
 import repos
+from plant import has, planted
+
+SETTINGS = common.config()
+ACCOUNT = common.github_account(SETTINGS["site"]["base"])
 
 
 def test_ref_rule():
@@ -40,3 +46,31 @@ def test_fetch_refuses_other_addresses():
     for path in ("/evil.example/x", "repos/../../x", "//evil.example/"):
         with pytest.raises(SystemExit, match="refused"):
             fetchcode.Client().get(path)
+
+
+@pytest.mark.parametrize("entry", SETTINGS.get("code") or [], ids=lambda e: e["name"])
+def test_code_section_archive(entry):
+    """A record the code section names is stored, and holds the repository's zip at its ref, published."""
+    stored = common.StoredCode.of(entry["name"])
+    record = common.load_json(stored.archive)
+    assert record["doi"] == entry["archive"] == common.load_json(stored.archive_rdm)["pids"]["doi"]["identifier"]
+    assert repos.archive_problems(record, entry["name"], ACCOUNT, repos.stored_ref(stored)[0]) == []
+
+
+def test_plant_archive_at_fetch(records_copy):
+    """make fetch's archive check on a paper's repository record, as served: the stored record passes, and one
+    holding another zip, or not published, stops the fetch."""
+    entry = next(e for e in SETTINGS["papers"] if e.get("repository_record"))
+    stored = common.Stored.of(entry, records_copy)
+    served = {path: path.read_bytes() for path in (stored.paper, stored.paper_rdm, stored.repository)}
+    fetch.check_paper_archive(entry, served, stored)
+    key = next(f["key"] for f in common.load_json(stored.repository)["files"])
+    for old, new, phrase in ((f'"key": "{key}"', '"key": "other.zip"', "holds no zip"),
+                             ('"status": "published"', '"status": "draft"', "is not published")):
+        with planted(stored.repository, old, new):
+            served[stored.repository] = stored.repository.read_bytes()
+            with pytest.raises(SystemExit) as stop:
+                fetch.check_paper_archive(entry, served, stored)
+            assert has([str(stop.value)], phrase)
+    served[stored.repository] = stored.repository.read_bytes()
+    fetch.check_paper_archive(entry, served, stored)
