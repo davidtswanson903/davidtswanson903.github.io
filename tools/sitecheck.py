@@ -546,7 +546,8 @@ def link_problems(site: Path, base: str) -> list[str]:
 
 
 def sitemap_problems(site: Path, base: str, dates: dict[str, str]) -> list[str]:
-    """The sitemap lists every page and nothing else; a lastmod is only ever a paper's publication date."""
+    """The sitemap lists every page and nothing else; a lastmod is only ever a paper's publication date or a
+    repository's ref date (`dates`, by page address)."""
     path = site / "sitemap.xml"
     if not path.is_file():
         return ["no sitemap.xml"]
@@ -560,7 +561,7 @@ def sitemap_problems(site: Path, base: str, dates: dict[str, str]) -> list[str]:
     out += [f"the sitemap lists {u}, which is not a page" for u in sorted(listed.keys() - want)]
     for loc, lastmod in sorted(listed.items()):
         if lastmod is not None and dates.get(loc) != lastmod:
-            out.append(f"the sitemap's lastmod {lastmod} for {loc} is not a record's publication date")
+            out.append(f"the sitemap's lastmod {lastmod} for {loc} is not its record's date")
     return out
 
 

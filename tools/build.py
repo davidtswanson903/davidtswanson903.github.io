@@ -1,10 +1,12 @@
 """make build: the site, offline, from papers.yaml and records/ only, into site/.
 
-Every field a page carries comes from tools/sources.py's reading of the stored records; the only words of the
-site's own are its labels (Abstract, Keywords, PDF, DOI, Repository, Licence, Publications, Not found, the type line
-of a paper inside a deposit) and the sentence a Scholar copy's page adds. A page's PDF is the deposited bytes, or on
-the scholar-copy route the copy make scholar-copy stored. The output is the same bytes on every run: no date but the
-records' publication dates, files written in one order with LF line ends.
+Every field a page carries comes from tools/sources.py's reading of the stored records, and a repository's page from
+tools/repos.py's reading of its stored GitHub records; the only words of the site's own are its labels (Abstract,
+Keywords, PDF, DOI, Repository, Licence, Publications, Code, Papers, Files, Not found, the type line of a paper
+inside a deposit, a repository's ref line) and the sentence a Scholar copy's page adds. A page's PDF is the deposited
+bytes, or on the scholar-copy route the copy make scholar-copy stored. The output is the same bytes on every run: no
+date but the records' publication dates and the repositories' commit dates, files written in one order with LF line
+ends.
 
     python -I tools/build.py [OUT]     (OUT defaults to site/)
 """
@@ -19,7 +21,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import repos  # noqa: E402
 import sources  # noqa: E402
+from repos import Code  # noqa: E402
 from sources import Paper, Person, Related, Repository  # noqa: E402
 
 STYLE = """\
@@ -43,6 +47,15 @@ a { color: #1a4f8b; }
 .keywords { font-size: 0.95rem; }
 ul.papers { list-style: none; margin: 0; padding: 0; }
 ul.papers li { margin: 0 0 1.25rem; }
+.lead { font-size: 1.1rem; }
+.topics, .licence, .paper, .source, .count { margin: 0.25rem 0; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+h4, h5 { font-size: 1rem; margin: 1.25rem 0 0.5rem; }
+pre { overflow-x: auto; font-size: 0.875rem; line-height: 1.45; }
+code { font-size: 0.9em; }
+table { border-collapse: collapse; display: block; overflow-x: auto; margin: 0 0 0.75rem; }
+th, td { border: 1px solid #8888; padding: 0.2rem 0.4rem; vertical-align: top; text-align: left; }
+ul.files { font-size: 0.95rem; margin: 0 0 0.75rem; padding-left: 1.25rem; }
 @media (prefers-color-scheme: dark) {
   a { color: #8ab4f8; }
 }
@@ -88,6 +101,16 @@ def person_line(people: tuple[Person, ...]) -> str:
     return "; ".join(parts)
 
 
+def person_ld(c: Person) -> dict:
+    return {"@type": "Person", "name": c.display, "givenName": c.given, "familyName": c.family,
+            **({"identifier": c.orcid_url, "sameAs": c.orcid_url} if c.orcid_url else {})}
+
+
+def script_ld(data: dict) -> str:
+    body = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
 def json_ld(p: Paper, url: str, pdf_url: str) -> str:
     article = {
         "@context": "https://schema.org",
@@ -97,11 +120,7 @@ def json_ld(p: Paper, url: str, pdf_url: str) -> str:
         "name": p.title,
         "headline": p.title,
         "abstract": "\n\n".join(p.abstract_text),
-        "author": [
-            {"@type": "Person", "name": c.display, "givenName": c.given, "familyName": c.family,
-             **({"identifier": c.orcid_url, "sameAs": c.orcid_url} if c.orcid_url else {})}
-            for c in p.creators
-        ],
+        "author": [person_ld(c) for c in p.creators],
         "datePublished": p.date,
         "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": p.doi, "url": p.doi_url},
         "sameAs": p.record_url,
@@ -121,18 +140,19 @@ def json_ld(p: Paper, url: str, pdf_url: str) -> str:
             "license": r.licence.url,
             **({"version": r.version} if r.version else {}),
         }
-    body = json.dumps(article, ensure_ascii=False, indent=2).replace("</", "<\\/")
-    return f'<script type="application/ld+json">\n{body}\n</script>'
+    return script_ld(article)
 
 
-def repository_section(r: Repository | None) -> list[str]:
-    """The paper's repository: its title and version, its GitHub address, its DOI and its licence; nothing where
-    the paper has none."""
+def repository_section(r: Repository | None, code: str | None = None) -> list[str]:
+    """The paper's repository: its title and version, its GitHub address, its DOI and its licence, and its page on
+    this site where it has one (`code`, the repository's name); nothing where the paper has none."""
     if r is None:
         return []
     line = escape(r.title, quote=False) + (f", version {escape(r.version, quote=False)}" if r.version else "")
     links = ([a(r.github, r.github)] if r.github else []) + [f"DOI {a(r.doi_url, r.doi)}",
                                                              f"Licence {a(r.licence.url, r.licence.title)}"]
+    if code:
+        links.append(a(f"/code/{code}/", "Files and README"))
     return ["<h2>Repository</h2>", f"<p>{line}</p>", f'<p class="links">{" · ".join(links)}</p>']
 
 
@@ -146,7 +166,7 @@ def related_section(related: tuple[Related, ...]) -> list[str]:
         f'{a(f"https://doi.org/{r.doi}", r.doi)}</p>' for r in related]
 
 
-def paper_page(p: Paper, base: str, owner: Person) -> str:
+def paper_page(p: Paper, base: str, owner: Person, code: str | None = None) -> str:
     url = f"{base}papers/{p.name}/"
     pdf = f"{p.name}.pdf"
     tags = [meta("description", p.description), meta("citation_title", p.title)]
@@ -191,7 +211,7 @@ def paper_page(p: Paper, base: str, owner: Person) -> str:
         "<h2>Keywords</h2>",
         f'<p class="keywords">{escape("; ".join(p.keywords), quote=False)}</p>',
         *related_section(p.related),
-        *repository_section(p.repository),
+        *repository_section(p.repository, code),
         "<h2>Licence</h2>",
         f"<p>{a(p.licence.url, p.licence.title)}</p>",
         "</article>",
@@ -202,13 +222,18 @@ def paper_page(p: Paper, base: str, owner: Person) -> str:
     return "\n".join(head(p.title, url, tags) + body) + "\n"
 
 
-def publications(papers: list[Paper], base: str, owner: Person) -> str:
-    """The publications page: one entry per paper, newest first, then by title."""
+def publications(papers: list[Paper], base: str, owner: Person, code: list[Code] | None = None) -> str:
+    """The publications page: one entry per paper, newest first, then by title; then one entry per repository with a
+    page, in name order, with its description."""
     items = []
     for p in sorted(sorted(papers, key=lambda p: p.title), key=lambda p: p.date, reverse=True):
         items.append(f"<li>{a(f'/papers/{p.name}/', p.title)}<br>"
                      f'<span class="meta">{escape(p.resource_type, quote=False)}, {escape(p.date, quote=False)}'
                      "</span></li>")
+    repositories = []
+    for c in sorted(code or [], key=lambda c: c.name):
+        about = f'<br><span class="meta">{escape(c.description, quote=False)}</span>' if c.description else ""
+        repositories.append(f"<li>{a(f'/code/{c.name}/', c.name)}{about}</li>")
     orcid = f"<p>ORCID {a(owner.orcid_url, owner.orcid_url)}</p>" if owner.orcid_url else ""
     body = [
         "<body>",
@@ -219,11 +244,114 @@ def publications(papers: list[Paper], base: str, owner: Person) -> str:
         '<ul class="papers">',
         *items,
         "</ul>",
+        *(["<h2>Code</h2>", '<ul class="papers">', *repositories, "</ul>"] if repositories else []),
         "</main>",
         "</body>",
         "</html>",
     ]
     return "\n".join(head(owner.display, base, []) + body) + "\n"
+
+
+# A repository's ref line, by the kind of ref its page shows.
+REF_KINDS = {"release": "Release", "tag": "Tag"}
+
+
+def code_papers(c: Code) -> list[tuple[str, str]]:
+    """The site's papers a repository's page links, in order, once each: each paper whose repository it is, then
+    that paper's related works; as (name, title)."""
+    out: list[tuple[str, str]] = []
+    for p in c.papers:
+        for name, title in [(p.name, p.title)] + [(r.name, r.title) for r in p.related]:
+            if (name, title) not in out:
+                out.append((name, title))
+    return out
+
+
+def code_json_ld(c: Code, url: str, base: str, owner: Person) -> str:
+    """A schema.org SoftwareSourceCode: the repository at its ref, its author the site's owner, and the papers it
+    supports as subjectOf."""
+    data: dict = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "@id": url, "url": url,
+                  "name": c.name}
+    if c.description:
+        data["description"] = c.description
+    data["codeRepository"] = c.github
+    if c.licence and c.licence.url:
+        data["license"] = c.licence.url
+    data["version"] = c.ref
+    data["dateModified"] = c.date
+    if c.topics:
+        data["keywords"] = list(c.topics)
+    data["author"] = [person_ld(owner)]
+    if c.archive:
+        data["identifier"] = {"@type": "PropertyValue", "propertyID": "DOI", "value": c.archive.doi,
+                              "url": c.archive.doi_url}
+    papers = code_papers(c)
+    if papers:
+        data["subjectOf"] = [{"@type": "ScholarlyArticle", "@id": f"{base}papers/{n}/", "url": f"{base}papers/{n}/",
+                              "name": t} for n, t in papers]
+    return script_ld(data)
+
+
+def file_lists(c: Code) -> list[str]:
+    """Every file at the ref, linking its GitHub address there: the top folder's files first, then each folder's
+    under its name, each list sorted by path."""
+    groups: dict[str, list[repos.File]] = {}
+    for f in c.files:
+        groups.setdefault(f.path.split("/", 1)[0] + "/" if "/" in f.path else "", []).append(f)
+    out = []
+    for folder in sorted(groups):
+        if folder:
+            out.append(f"<h3>{escape(folder, quote=False)}</h3>")
+        out += ['<ul class="files">', *[f"<li>{a(f.url, f.path)}</li>" for f in sorted(groups[folder],
+                                                                                   key=lambda f: f.path)], "</ul>"]
+    return out
+
+
+def code_page(c: Code, base: str, owner: Person) -> str:
+    url = f"{base}code/{c.name}/"
+    tags = [meta("description", c.meta_description)] if c.meta_description else []
+    tags += [meta("og:type", "website", "property"), meta("og:title", c.name, "property")]
+    tags += [meta("og:description", c.meta_description, "property")] if c.meta_description else []
+    tags += [meta("og:url", url, "property"), meta("og:site_name", owner.display, "property"),
+             code_json_ld(c, url, base, owner)]
+    ref = escape(c.ref, quote=False)
+    links = [a(c.tree_url, f"GitHub at {c.ref}")] + ([f"DOI {a(c.archive.doi_url, c.archive.doi)}"]
+                                                     if c.archive else [])
+    licence = ""
+    if c.licence:
+        name = a(c.licence.url, c.licence.name) if c.licence.url else escape(c.licence.name, quote=False)
+        licence = f'<p class="licence">Licence {name} ({escape(c.licence.spdx, quote=False)})</p>'
+    papers = []
+    for p in c.papers:
+        related = "".join(f" · {escape(r.label, quote=False)} {a(f'/papers/{r.name}/', r.title)}" for r in p.related)
+        papers.append(f'<p class="paper">{a(f"/papers/{p.name}/", p.title)}{related}</p>')
+    body = [
+        "<body>",
+        f"<header>{a('/', owner.display)}</header>",
+        "<main>",
+        "<article>",
+        f"<h1>{escape(c.name, quote=False)}</h1>",
+        *([f'<p class="lead">{escape(c.description, quote=False)}</p>'] if c.description else []),
+        f'<p class="meta">{REF_KINDS[c.kind]} {ref}, committed {escape(c.date, quote=False)}</p>',
+        f'<p class="links">{" · ".join(links)}</p>',
+        *([f'<p class="topics">Topics {escape("; ".join(c.topics), quote=False)}</p>'] if c.topics else []),
+        *([licence] if licence else []),
+        *(["<h2>Papers</h2>", *papers] if papers else []),
+        f'<p class="source">README {a(c.readme_url, c.readme_path)} at {ref}</p>',
+        '<div id="readme">',
+        c.readme_html,
+        "</div>",
+        "<h2>Files</h2>",
+        f'<p class="count">{len(c.files)} files at {ref}</p>',
+        '<div id="files">',
+        *file_lists(c),
+        "</div>",
+        "</article>",
+        "</main>",
+        "</body>",
+        "</html>",
+    ]
+    return "\n".join(head(c.name, url, tags) + body) + "\n"
 
 
 def not_found(owner: Person) -> str:
@@ -232,10 +360,12 @@ def not_found(owner: Person) -> str:
     return "\n".join(head("Not found", None, []) + body) + "\n"
 
 
-def sitemap(papers: list[Paper], base: str) -> str:
+def sitemap(papers: list[Paper], base: str, code: list[Code] | None = None) -> str:
     urls = [f"<url><loc>{escape(base)}</loc></url>"]
     for p in sorted(papers, key=lambda p: p.name):
         urls.append(f"<url><loc>{escape(base)}papers/{escape(p.name)}/</loc><lastmod>{p.date}</lastmod></url>")
+    for c in sorted(code or [], key=lambda c: c.name):
+        urls.append(f"<url><loc>{escape(base)}code/{escape(c.name)}/</loc><lastmod>{c.date}</lastmod></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
@@ -270,16 +400,20 @@ def files(settings: dict, records: Path = common.RECORDS) -> dict[str, bytes]:
             raise ValueError(f"{entry['name']}: no route {entry['route']}")
         out[f"papers/{entry['name']}/{entry['name']}.pdf"] = pdf
     owner = site_owner(papers)
-    for p in papers:
-        out[f"papers/{p.name}/index.html"] = paper_page(p, base, owner).encode()
+    code = repos.load_all(settings, papers, records)
+    paged = {c.github: c.name for c in code}
+    for entry, p in zip(settings["papers"], papers, strict=True):
+        out[f"papers/{p.name}/index.html"] = paper_page(p, base, owner, paged.get(entry.get("github"))).encode()
+    for c in code:
+        out[f"code/{c.name}/index.html"] = code_page(c, base, owner).encode()
     google = settings["site"].get("google_verification_file")
     if google:
         if not (google.startswith("google") and google.endswith(".html") and google[6:-5].isalnum()):
             raise ValueError(f"not a Google verification file name: {google}")
         out[google] = f"google-site-verification: {google}".encode()
-    out["index.html"] = publications(papers, base, owner).encode()
+    out["index.html"] = publications(papers, base, owner, code).encode()
     out["404.html"] = not_found(owner).encode()
-    out["sitemap.xml"] = sitemap(papers, base).encode()
+    out["sitemap.xml"] = sitemap(papers, base, code).encode()
     out["robots.txt"] = ROBOTS.format(base=base).encode()
     out["style.css"] = STYLE.encode()
     out[".nojekyll"] = b""
@@ -300,6 +434,8 @@ def main() -> None:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else common.SITE
     build(out)
     print(f"built {out}")
+    for name, reason in sorted(repos.unpaged(common.config()).items()):
+        print(f"not paged: {name} ({reason})")
 
 
 if __name__ == "__main__":

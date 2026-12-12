@@ -18,6 +18,15 @@ a { color: #1a4f8b; }
 .keywords { font-size: 0.95rem; }
 ul.papers { list-style: none; margin: 0; padding: 0; }
 ul.papers li { margin: 0 0 1.25rem; }
+.lead { font-size: 1.1rem; }
+.topics, .licence, .paper, .source, .count { margin: 0.25rem 0; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+h4, h5 { font-size: 1rem; margin: 1.25rem 0 0.5rem; }
+pre { overflow-x: auto; font-size: 0.875rem; line-height: 1.45; }
+code { font-size: 0.9em; }
+table { border-collapse: collapse; display: block; overflow-x: auto; margin: 0 0 0.75rem; }
+th, td { border: 1px solid #8888; padding: 0.2rem 0.4rem; vertical-align: top; text-align: left; }
+ul.files { font-size: 0.95rem; margin: 0 0 0.75rem; padding-left: 1.25rem; }
 @media (prefers-color-scheme: dark) {
   a { color: #8ab4f8; }
 }

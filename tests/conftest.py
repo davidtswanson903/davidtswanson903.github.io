@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 import common
+import repocheck
 import sitecheck
 
 
@@ -26,9 +27,10 @@ def owner(settings) -> str:
 
 @pytest.fixture(scope="session")
 def dates(settings, base) -> dict[str, str]:
-    """Each paper page's address and its record's publication date."""
-    return {f"{base}papers/{e['name']}/": common.load_json(common.Stored.of(e).paper)["metadata"]["publication_date"]
-            for e in settings["papers"]}
+    """Each paper page's address and its record's publication date; each repository page's and its ref's date."""
+    papers = {f"{base}papers/{e['name']}/": common.load_json(common.Stored.of(e).paper)["metadata"]["publication_date"]
+              for e in settings["papers"]}
+    return papers | repocheck.code_dates(settings, base)
 
 
 @pytest.fixture

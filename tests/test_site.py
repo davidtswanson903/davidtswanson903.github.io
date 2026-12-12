@@ -75,9 +75,9 @@ def test_plant_page_not_in_sitemap(site_copy, base, dates):
 
 def test_plant_lastmod_not_a_record_date(site_copy, base, dates):
     with planted(site_copy / "sitemap.xml", "<lastmod>", "<lastmod>1"):
-        assert has(sitecheck.sitemap_problems(site_copy, base, dates), "is not a record's publication date")
+        assert has(sitecheck.sitemap_problems(site_copy, base, dates), "is not its record's date")
     with planted(site_copy / "sitemap.xml", f"<loc>{base}</loc>", f"<loc>{base}</loc><lastmod>2026-12-11</lastmod>"):
-        assert has(sitecheck.sitemap_problems(site_copy, base, dates), "is not a record's publication date")
+        assert has(sitecheck.sitemap_problems(site_copy, base, dates), "is not its record's date")
     assert sitecheck.sitemap_problems(site_copy, base, dates) == []
 
 

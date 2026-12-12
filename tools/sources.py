@@ -172,8 +172,8 @@ def first_sentence(text: str) -> str:
 
 
 def description(text: str) -> str:
-    """The meta description: the abstract's first sentence verbatim, cut at a word boundary with an ellipsis past
-    DESCRIPTION_MAX characters."""
+    """The meta description: the first sentence of a paper's abstract, or of a repository's GitHub description,
+    verbatim, cut at a word boundary with an ellipsis past DESCRIPTION_MAX characters."""
     sentence = first_sentence(text)
     if len(sentence) <= DESCRIPTION_MAX:
         return sentence
