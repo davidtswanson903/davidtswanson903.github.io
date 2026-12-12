@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations</title>
+<meta name="description" content="From six hypotheses stated in advance, the paper derives Einstein&#x27;s, Maxwell&#x27;s and Schrödinger&#x27;s equations and the Schrödinger–Newton equation, every step worked in full." />
+<link rel="canonical" href="https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/" />
+<meta name="author" content="David T. Swanson" />
+<link rel="author" href="https://orcid.org/0009-0003-0580-6476" />
+<link rel="license" href="https://spdx.org/licenses/MIT.html" />
+<meta name="keywords" content="general relativity, ADM formalism, Maxwell&#x27;s equations, Schrödinger equation, Madelung equations, Schrödinger–Newton equation, Lean 4" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../style.css" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations" />
+<meta property="og:description" content="From six hypotheses stated in advance, the paper derives Einstein&#x27;s, Maxwell&#x27;s and Schrödinger&#x27;s equations and the Schrödinger–Newton equation, every step worked in full." />
+<meta property="og:url" content="https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/" />
+<meta property="og:site_name" content="The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations" />
+<meta name="twitter:description" content="From six hypotheses stated in advance, the paper derives Einstein&#x27;s, Maxwell&#x27;s and Schrödinger&#x27;s equations and the Schrödinger–Newton equation, every step worked in full." />
+<meta name="citation_title" content="The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations" />
+<meta name="citation_author" content="Swanson, David T." />
+<meta name="citation_publication_date" content="2026/12/11" />
+<meta name="citation_pdf_url" content="https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/nested-flow-equations-deposit.pdf" />
+<meta name="citation_abstract" content="This paper states the nested-flow equations and derives from them, under six stated hypotheses, Einstein&#x27;s equations, Maxwell&#x27;s equations, Schrödinger&#x27;s equation and the Schrödinger–Newton equation that couples them. The equations couple a filtered fluid, whose unresolved stress is left open, to one symmetric strain that responds, with one coefficient, to the fluid&#x27;s own stress-energy: its density, momentum and momentum flux. Among all local strain equations that are second order in the motion and carry no length, with a one-parameter family of static sectors, the requirement that no change of time slicing enter selects one member: static parameter ξ = 1 and coefficients (α, β, c₁, c₂, c₃, c₄, c₅, c₆) = (1, −1, 1, −2, 0, 0, 0, 0), Einstein&#x27;s equations in 3 + 1 form. For the fluid, a weight on histories that is local and first order, sees only the metric&#x27;s value, and is blind to how a history&#x27;s time is labeled is the exponential of proper length; in the Newtonian limit it is Wiener measure at diffusivity λ/2 with the Feynman–Kac factor of the Newtonian potential. Reweighted at two ends, it gives a pair of real heat equations which, continued to real time, give Madelung&#x27;s fluid, an Euler–Korteweg fluid whose unresolved stress closes as the stress τ_c of a potential Q, ∇·τ_c = n ∇Q, τ_c = (λ²/4)((∇n ∇n)/n − I ∇²n), Q = −(λ²/2) (∇²√n/√n). Where its phase is single-valued, ψ = √n e^{iS/λ} obeys Schrödinger&#x27;s equation, iλ ∂ₜψ = −(λ²/2) ∇²ψ + Vψ, λ = ħ/m, and |ψ|² is the product of the pair. Requiring that no change of that phase enter couples the fluid to a connection, and the conditions that select Einstein&#x27;s equations select Maxwell&#x27;s for it, whose identity conserves the fluid&#x27;s charge. Einstein&#x27;s tensor is divergence-free, so that stress-energy is conserved, and in the Newtonian limit its conservation is the fluid&#x27;s equation with its coupling to the depth, which is therefore derived rather than assumed. With the fluid as the strain&#x27;s content, the whole is an Einstein–Euler–Korteweg system, and its Newtonian limit closes on the Schrödinger–Newton equation, the Euler–Korteweg–Poisson system in Madelung&#x27;s variables. Each argument is known; one system carries them all. Every step is worked symbolically and checked in SymPy, and the quantum half&#x27;s identities and the selection&#x27;s algebraic core are proved in Lean 4." />
+<meta name="citation_keywords" content="general relativity; ADM formalism; Maxwell&#x27;s equations; Schrödinger equation; Madelung equations; Schrödinger–Newton equation; Lean 4" />
+<meta name="citation_language" content="en" />
+<meta name="citation_doi" content="10.5281/zenodo.25112521" />
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<meta name="DC.title" content="The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations" />
+<meta name="DC.creator" content="Swanson, David T." />
+<meta name="DC.date" content="2026-12-11" />
+<meta name="DC.language" content="en" />
+<meta name="DC.rights" content="https://spdx.org/licenses/MIT.html" />
+<meta name="DC.type" content="Text" />
+<meta name="DC.identifier" content="https://doi.org/10.5281/zenodo.25112521" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://davidtswanson903.github.io/nested-flow-equations-deposit/#paper",
+   "headline": "The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations",
+   "name": "The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "David T. Swanson",
+     "givenName": "David T.",
+     "familyName": "Swanson",
+     "identifier": "https://orcid.org/0009-0003-0580-6476",
+     "sameAs": "https://orcid.org/0009-0003-0580-6476"
+    }
+   ],
+   "abstract": "This paper states the nested-flow equations and derives from them, under six stated hypotheses, Einstein's equations, Maxwell's equations, Schrödinger's equation and the Schrödinger–Newton equation that couples them. The equations couple a filtered fluid, whose unresolved stress is left open, to one symmetric strain that responds, with one coefficient, to the fluid's own stress-energy: its density, momentum and momentum flux. Among all local strain equations that are second order in the motion and carry no length, with a one-parameter family of static sectors, the requirement that no change of time slicing enter selects one member: static parameter ξ = 1 and coefficients (α, β, c₁, c₂, c₃, c₄, c₅, c₆) = (1, −1, 1, −2, 0, 0, 0, 0), Einstein's equations in 3 + 1 form. For the fluid, a weight on histories that is local and first order, sees only the metric's value, and is blind to how a history's time is labeled is the exponential of proper length; in the Newtonian limit it is Wiener measure at diffusivity λ/2 with the Feynman–Kac factor of the Newtonian potential. Reweighted at two ends, it gives a pair of real heat equations which, continued to real time, give Madelung's fluid, an Euler–Korteweg fluid whose unresolved stress closes as the stress τ_c of a potential Q, ∇·τ_c = n ∇Q, τ_c = (λ²/4)((∇n ∇n)/n − I ∇²n), Q = −(λ²/2) (∇²√n/√n). Where its phase is single-valued, ψ = √n e^{iS/λ} obeys Schrödinger's equation, iλ ∂ₜψ = −(λ²/2) ∇²ψ + Vψ, λ = ħ/m, and |ψ|² is the product of the pair. Requiring that no change of that phase enter couples the fluid to a connection, and the conditions that select Einstein's equations select Maxwell's for it, whose identity conserves the fluid's charge. Einstein's tensor is divergence-free, so that stress-energy is conserved, and in the Newtonian limit its conservation is the fluid's equation with its coupling to the depth, which is therefore derived rather than assumed. With the fluid as the strain's content, the whole is an Einstein–Euler–Korteweg system, and its Newtonian limit closes on the Schrödinger–Newton equation, the Euler–Korteweg–Poisson system in Madelung's variables. Each argument is known; one system carries them all. Every step is worked symbolically and checked in SymPy, and the quantum half's identities and the selection's algebraic core are proved in Lean 4.",
+   "keywords": [
+    "general relativity",
+    "ADM formalism",
+    "Maxwell's equations",
+    "Schrödinger equation",
+    "Madelung equations",
+    "Schrödinger–Newton equation",
+    "Lean 4"
+   ],
+   "inLanguage": "en",
+   "license": "https://spdx.org/licenses/MIT.html",
+   "url": "https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/",
+   "isBasedOn": {
+    "@id": "https://davidtswanson903.github.io/nested-flow-equations-deposit/#repository"
+   },
+   "datePublished": "2026-12-11",
+   "identifier": "https://doi.org/10.5281/zenodo.25112521"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<h1>The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations</h1>
+<p class="byline">David T. Swanson (<a href="https://orcid.org/0009-0003-0580-6476">ORCID</a>)</p>
+<p>Published on Zenodo, 11 December 2026.</p>
+<h2>Abstract</h2>
+<p>This paper states the nested-flow equations and derives from them, under six stated hypotheses, Einstein's equations, Maxwell's equations, Schrödinger's equation and the Schrödinger–Newton equation that couples them. The equations couple a filtered fluid, whose unresolved stress is left open, to one symmetric strain that responds, with one coefficient, to the fluid's own stress-energy: its density, momentum and momentum flux. Among all local strain equations that are second order in the motion and carry no length, with a one-parameter family of static sectors, the requirement that no change of time slicing enter selects one member: static parameter ξ = 1 and coefficients (α, β, c₁, c₂, c₃, c₄, c₅, c₆) = (1, −1, 1, −2, 0, 0, 0, 0), Einstein's equations in 3 + 1 form. For the fluid, a weight on histories that is local and first order, sees only the metric's value, and is blind to how a history's time is labeled is the exponential of proper length; in the Newtonian limit it is Wiener measure at diffusivity λ/2 with the Feynman–Kac factor of the Newtonian potential. Reweighted at two ends, it gives a pair of real heat equations which, continued to real time, give Madelung's fluid, an Euler–Korteweg fluid whose unresolved stress closes as the stress τ<sub>c</sub> of a potential Q, ∇·τ<sub>c</sub> = n ∇Q, τ<sub>c</sub> = (λ²/4)((∇n ∇n)/n − I ∇²n), Q = −(λ²/2) (∇²√n/√n). Where its phase is single-valued, ψ = √n e<sup>iS/λ</sup> obeys Schrödinger's equation, iλ ∂ₜψ = −(λ²/2) ∇²ψ + Vψ, λ = ħ/m, and |ψ|² is the product of the pair. Requiring that no change of that phase enter couples the fluid to a connection, and the conditions that select Einstein's equations select Maxwell's for it, whose identity conserves the fluid's charge. Einstein's tensor is divergence-free, so that stress-energy is conserved, and in the Newtonian limit its conservation is the fluid's equation with its coupling to the depth, which is therefore derived rather than assumed. With the fluid as the strain's content, the whole is an Einstein–Euler–Korteweg system, and its Newtonian limit closes on the Schrödinger–Newton equation, the Euler–Korteweg–Poisson system in Madelung's variables. Each argument is known; one system carries them all. Every step is worked symbolically and checked in SymPy, and the quantum half's identities and the selection's algebraic core are proved in Lean 4.</p>
+<p><span class="label">Keywords:</span> general relativity; ADM formalism; Maxwell&#x27;s equations; Schrödinger equation; Madelung equations; Schrödinger–Newton equation; Lean 4</p>
+<ul class="links">
+<li><a href="nested-flow-equations-deposit.pdf">The paper as a PDF</a></li>
+<li>The paper: <a href="https://doi.org/10.5281/zenodo.25112521">https://doi.org/10.5281/zenodo.25112521</a></li>
+<li><a href="../blueprint/">The blueprint, on the web</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit">The repository on GitHub</a></li>
+<li><a href="../">The paper, its blueprint and its repository, together</a></li>
+</ul>
+</body>
+</html>

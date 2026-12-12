@@ -17,8 +17,15 @@ paper record that is itself the repository's deposit, or a record its code secti
 hold the repository's zip at the ref the repository's page shows, as make fetch-code stored it (tools/repos.py);
 otherwise nothing is written. A code section's record is stored in records/code/<repo>/, in both JSONs.
 
-    python -I tools/fetch.py [NAME ...]     (every paper, then every code section entry, when no name is given;
-                                             a name is a paper's or a code section entry's)
+A paper whose page lives on a site of its own (papers.yaml's own_sites section): its record, in both JSONs, and its
+page and its site's sitemap, each as served, into records/own_sites/<name>/. The page and the sitemap are read from
+this site's own host only (the base's), under the paper's site, with a GET, the generic user agent and no redirect
+followed; any other address is refused. Nothing is written unless the page's canonical link is its address, its
+citation_doi the record's DOI and its citation_title the record's title, and the sitemap lists the page
+(sources.own_site_problems).
+
+    python -I tools/fetch.py [NAME ...]     (every paper, then every code section entry, then every paper on its own
+                                             site, when no name is given; a name is any of theirs)
 """
 from __future__ import annotations
 
@@ -26,9 +33,11 @@ import io
 import json
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -50,6 +59,34 @@ def get(url: str, accept: str) -> bytes:
         if response.status != 200:
             raise SystemExit(f"{url}: HTTP {response.status}")
         return response.read()
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
+        raise SystemExit(f"refused: {req.full_url} redirects ({code}) to {newurl}")
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def get_own(url: str, entry: dict, base: str) -> bytes:
+    """A GET of a paper's own site's page or sitemap: on this site's own host, under the paper's site, which is
+    under the base; no query, no . or .. and no empty segment; no redirect followed."""
+    host = urlsplit(base).netloc
+    parts = urlsplit(url)
+    segments = parts.path.split("/")[1:]
+    if (parts.scheme, parts.netloc) != ("https", host) or not entry["site"].startswith(base) \
+            or not url.startswith(entry["site"]) or parts.query or parts.fragment or "#" in url or "?" in url \
+            or any(s in (".", "..") for s in segments) or "" in segments[:-1]:
+        raise SystemExit(f"refused: {url} is not under {entry['site']} on this site's host {host}")
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
+    try:
+        with _OPENER.open(request, timeout=120) as response:
+            if response.status != 200:
+                raise SystemExit(f"{url}: HTTP {response.status}. Nothing written.")
+            return response.read()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"{url}: HTTP {e.code}. Nothing written.") from None
 
 
 def fetch_records(paper: dict, stored: common.Stored) -> None:
@@ -156,6 +193,35 @@ def fetch_archive(entry: dict, account: str) -> None:
     print(f"{entry['name']}: {entry['archive']} holds the zip at {tag}; both JSONs stored")
 
 
+def fetch_own_site(entry: dict, base: str) -> None:
+    """A paper on its own site: its record in both JSONs from Zenodo, and its page and its site's sitemap from this
+    site's own host, into records/own_sites/<name>/, once they tie (sources.own_site_problems)."""
+    problems = sources.own_site_entry_problems(entry, base)
+    if problems:
+        raise SystemExit(f"{'; '.join(problems)}. Nothing written.")
+    stored = common.StoredOwnSite.of(entry["name"])
+    url = API + common.record_id(entry["record"])
+    served = {}
+    for accept, path in ((DEFAULT_JSON, stored.paper), (RDM_JSON, stored.paper_rdm)):
+        body = get(url, accept)
+        record = json.loads(body.decode("utf-8"))
+        if record.get("doi", record.get("pids", {}).get("doi", {}).get("identifier")) != entry["record"]:
+            raise SystemExit(f"{url}: the record served is not {entry['record']}")
+        served[path] = body
+    page, sitemap = sources.own_site_urls(entry)
+    served[stored.page] = get_own(page, entry, base)
+    served[stored.sitemap] = get_own(sitemap, entry, base)
+    problems = sources.own_site_problems(entry, json.loads(served[stored.paper].decode("utf-8")),
+                                         served[stored.page].decode("utf-8"), served[stored.sitemap])
+    if problems:
+        raise SystemExit(f"{'; '.join(problems)}. Nothing written.")
+    stored.folder.mkdir(parents=True, exist_ok=True)
+    for path, body in served.items():
+        path.write_bytes(body)
+    print(f"{entry['name']}: {entry['record']} in both JSONs; {page} ({len(served[stored.page])} bytes) and "
+          f"{sitemap} ({len(served[stored.sitemap])} bytes), tied")
+
+
 def read_member(data: bytes, key: str, ending: str) -> tuple[bytes, dict]:
     """The one member of the zip whose path ends with `ending`, read as data (zipfile checks its CRC-32)."""
     with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -212,7 +278,9 @@ def main() -> None:
     clones = common.local_settings().get("clones", {})
     names = sys.argv[1:]
     code = settings.get("code") or []
-    unknown = set(names) - {p["name"] for p in settings["papers"]} - {c["name"] for c in code}
+    own = settings.get("own_sites") or []
+    unknown = set(names) - {p["name"] for p in settings["papers"]} - {c["name"] for c in code} - \
+        {o["name"] for o in own}
     if unknown:
         raise SystemExit(f"not in papers.yaml: {', '.join(sorted(unknown))}")
     for paper in settings["papers"]:
@@ -225,6 +293,9 @@ def main() -> None:
     for entry in code:
         if not names or entry["name"] in names:
             fetch_archive(entry, account)
+    for entry in own:
+        if not names or entry["name"] in names:
+            fetch_own_site(entry, settings["site"]["base"])
 
 
 if __name__ == "__main__":

@@ -196,6 +196,38 @@ class StoredCode:
         return (self.repository, self.releases, self.tags, self.commit, self.tree, self.readme)
 
 
+@dataclass(frozen=True)
+class StoredOwnSite:
+    """Where make fetch keeps a paper whose page lives on a site of its own (papers.yaml's own_sites section),
+    records/own_sites/<name>/: its Zenodo record, in both JSONs, and the paper page and the sitemap as that site
+    serves them, each byte for byte."""
+
+    folder: Path
+    name: str
+
+    @classmethod
+    def of(cls, name: str, records: Path = RECORDS) -> "StoredOwnSite":
+        return cls(records / "own_sites" / name, name)
+
+    @property
+    def paper(self) -> Path:
+        return self.folder / "paper.json"
+
+    @property
+    def paper_rdm(self) -> Path:
+        return self.folder / "paper.rdm.json"
+
+    @property
+    def page(self) -> Path:
+        """The paper page, as its site serves it."""
+        return self.folder / "page.html"
+
+    @property
+    def sitemap(self) -> Path:
+        """Its site's sitemap, as served."""
+        return self.folder / "sitemap.xml"
+
+
 def load_json(path: Path) -> dict:
     return json.loads(path.read_bytes().decode("utf-8"))
 

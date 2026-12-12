@@ -514,9 +514,21 @@ def page_url(site: Path, path: Path, base: str) -> str:
     return base + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
 
 
-def _target(site: Path, page: Path, url: str, base: str) -> Path | None:
-    """The file a link names, or None for a link off the site."""
+def own_sites(settings: dict) -> list[dict]:
+    """papers.yaml's papers whose page lives on a site of their own, in name order."""
+    return sorted(settings.get("own_sites") or [], key=lambda e: e["name"])
+
+
+def elsewhere(settings: dict) -> tuple[str, ...]:
+    """The addresses under this site's base that are not this site's: each paper's own site."""
+    return tuple(e["site"] for e in own_sites(settings))
+
+
+def _target(site: Path, page: Path, url: str, base: str, others: tuple[str, ...] = ()) -> Path | None:
+    """The file a link names, or None for a link off the site, a paper's own site (`others`) included."""
     url = url.split("#")[0].split("?")[0]
+    if others and url.startswith(others):
+        return None
     if url.startswith(base):
         path = "/" + url[len(base):]
     elif url.startswith("//") or re.match(r"^[a-z][a-z0-9+.-]*:", url, re.I):
@@ -532,14 +544,15 @@ def _target(site: Path, page: Path, url: str, base: str) -> Path | None:
     return target
 
 
-def link_problems(site: Path, base: str) -> list[str]:
-    """Every link within the site names a file that exists: href and src, and the meta tags' addresses on it."""
+def link_problems(site: Path, base: str, others: tuple[str, ...] = ()) -> list[str]:
+    """Every link within the site names a file that exists: href and src, and the meta tags' addresses on it. A
+    link to a paper's own site (`others`, the sites under the base that are not this one) leaves the site."""
     out = []
     for path in sorted(site.rglob("*.html")):
         page = Page(path.read_text(encoding="utf-8"))
         urls = [u for _, u in page.refs] + [v for _, v in page.metas if v.startswith(base)]
         for url in urls:
-            target = _target(site, path, url, base)
+            target = _target(site, path, url, base, others)
             if target is not None and not target.is_file():
                 out.append(f"{path.relative_to(site).as_posix()}: {url} names no file")
     return out
@@ -565,8 +578,9 @@ def sitemap_problems(site: Path, base: str, dates: dict[str, str]) -> list[str]:
     return out
 
 
-def robots_problems(site: Path, base: str) -> list[str]:
-    """robots.txt lets Googlebot reach every page and names the sitemap."""
+def robots_problems(site: Path, base: str, own: tuple[str, ...] | list[str] = ()) -> list[str]:
+    """robots.txt lets Googlebot reach every page and names the sitemap: this site's, then each paper's own site's
+    (`own`, in name order), and no other."""
     path = site / "robots.txt"
     if not path.is_file():
         return ["no robots.txt"]
@@ -592,9 +606,18 @@ def robots_problems(site: Path, base: str) -> list[str]:
                         break
         elif key == "sitemap":
             sitemaps.append(value)
-    if f"{base}sitemap.xml" not in sitemaps:
-        out.append(f"robots.txt does not name {base}sitemap.xml")
-    return out
+    want = [f"{base}sitemap.xml", *own]
+    named = [f"robots.txt does not name {url}" for url in want if url not in sitemaps]
+    named += [f"robots.txt names {url}, the sitemap of neither this site nor a paper's own site" for url in sitemaps
+              if url not in want]
+    if not named and sitemaps != want:
+        named.append(f"robots.txt names the sitemaps {sitemaps}, not {want} in that order")
+    return out + named
+
+
+def own_sitemaps(settings: dict) -> list[str]:
+    """Each paper's own site's sitemap, by address, in name order."""
+    return [e["site"] + e["sitemap"] for e in own_sites(settings)]
 
 
 def script_problems(site: Path) -> list[str]:
@@ -621,17 +644,93 @@ def script_problems(site: Path) -> list[str]:
     return out
 
 
+def _listed(default: Path, rdm: Path, href: str) -> tuple[str, str, str, str]:
+    """A publications entry as its stored record gives it: (date, title, the page's link, the type)."""
+    md, kind = common.load_json(default)["metadata"], common.load_json(rdm)["metadata"]["resource_type"]
+    return md["publication_date"], md["title"], href, sources.DEPOSIT_KINDS.get(kind["id"], kind["title"]["en"])
+
+
 def home_problems(site: Path, settings: dict, records: Path = common.RECORDS) -> list[str]:
-    """The publications page links every paper's page, newest first by the record's publication date, then by the
-    record's title."""
-    home = Page((site / "index.html").read_text(encoding="utf-8"))
-    linked = [u for tag, u in home.refs if tag == "a" and u.startswith("/papers/")]
-    papers = []
-    for entry in settings["papers"]:
-        md = common.load_json(common.Stored.of(entry, records).paper)["metadata"]
-        papers.append((md["publication_date"], md["title"], f"/papers/{entry['name']}/"))
-    want = [u for _, _, u in sorted(sorted(papers, key=lambda p: p[1]), key=lambda p: p[0], reverse=True)]
-    return [] if linked == want else [f"the publications page links {linked}, not {want}"]
+    """The publications page lists every paper, newest first by the record's publication date, then by the
+    record's title: a paper of the site linking its page here, a paper on its own site linking its page there by
+    its address; each entry the record's title, then its type and its date. No other link of the page leads to a
+    paper's page."""
+    text = (site / "index.html").read_text(encoding="utf-8")
+    entries = [_listed(common.Stored.of(e, records).paper, common.Stored.of(e, records).paper_rdm,
+                       f"/papers/{e['name']}/") for e in settings["papers"]]
+    for e in own_sites(settings):
+        stored = common.StoredOwnSite.of(e["name"], records)
+        entries.append(_listed(stored.paper, stored.paper_rdm, e["site"] + e["page"]))
+    want = [(href, title, f"{kind}, {date}") for date, title, href, kind in
+            sorted(sorted(entries, key=lambda p: p[1]), key=lambda p: p[0], reverse=True)]
+    section = text.split("<h2>Publications</h2>", 1)[1].split("</ul>", 1)[0] if "<h2>Publications</h2>" in text else ""
+    got = [(unescape(h), unescape(t), unescape(m)) for h, t, m in
+           re.findall(r'<li><a href="([^"]*)">([^<]*)</a><br><span class="meta">([^<]*)</span></li>', section)]
+    pages = tuple(e["site"] + e["page"] for e in own_sites(settings))
+    linked = [u for tag, u in Page(text).refs if tag == "a" and (u.startswith("/papers/") or u in pages)]
+    out = []
+    if got != want:
+        out.append(f"the publications page lists {got}, not {want}")
+    if linked != [h for h, _, _ in want]:
+        out.append(f"the publications page links {linked}, not {[h for h, _, _ in want]}")
+    return out
+
+
+# ----------------------------------------------------------------------------------- a paper on its own site
+def own_site_record_problems(entry: dict, settings: dict, records: Path = common.RECORDS) -> list[str]:
+    """A paper on its own site: its site is its repository's under this site's base, <base><name>/; its stored
+    record is the DOI papers.yaml names, in both JSONs; the stored page's one canonical link is the page's address,
+    its one citation_doi the record's DOI and its one citation_title the record's title, case-folded (DECISIONS row
+    17); the stored sitemap lists the page."""
+    stored = common.StoredOwnSite.of(entry["name"], records)
+    base, name = settings["site"]["base"], entry["name"]
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+    url = entry["site"] + entry["page"]
+    out = []
+    if entry["site"] != f"{base}{name}/":
+        out.append(f"{name}: its site {entry['site']} is not {base}{name}/")
+    if record["doi"] != entry["record"] or rdm["pids"]["doi"]["identifier"] != entry["record"]:
+        out.append(f"{name}: the stored record is not {entry['record']}")
+    page = Page(stored.page.read_bytes().decode("utf-8"))
+    canonical = [href for rel, href in page.links if rel == "canonical"]
+    if canonical != [url]:
+        out.append(f"{name}: the stored page's canonical link is {canonical}, not [{url}]")
+    if page.values("citation_doi") != [record["doi"]]:
+        out.append(f"{name}: the stored page's citation_doi is {page.values('citation_doi')}, not [{record['doi']}]")
+    if [t.casefold() for t in page.values("citation_title")] != [record["metadata"]["title"].casefold()]:
+        out.append(f"{name}: the stored page's citation_title {page.values('citation_title')} is not the record's "
+                   "title")
+    try:
+        root = ET.fromstring(stored.sitemap.read_bytes())
+    except ET.ParseError as e:
+        return out + [f"{name}: the stored sitemap does not parse: {e}"]
+    if url not in [(u.findtext(f"{SITEMAP_NS}loc") or "").strip() for u in root.findall(f"{SITEMAP_NS}url")]:
+        out.append(f"{name}: the stored sitemap does not list {url}")
+    return out
+
+
+def own_site_page_problems(site: Path, settings: dict, records: Path = common.RECORDS) -> list[str]:
+    """This site makes nothing of a paper on its own site: no papers/<name>/ (no page, no PDF), no PDF of its name
+    anywhere, nothing at the path its own site is served from, and no citation or Dublin Core tag of any page naming
+    its DOI or its title."""
+    out = []
+    for entry in own_sites(settings):
+        name = entry["name"]
+        record = common.load_json(common.StoredOwnSite.of(name, records).paper)
+        if (site / "papers" / name).exists():
+            out.append(f"papers/{name}/ exists, but {name} is a paper on its own site")
+        out += [f"{p.relative_to(site).as_posix()} is a PDF of {name}, a paper on its own site"
+                for p in sorted(site.rglob(f"{name}.pdf"))]
+        served = urlsplit(entry["site"]).path.strip("/")
+        if served and (site / served).exists():
+            out.append(f"{served}/ exists in this site, where {name}'s own site is served")
+        named = {record["doi"].casefold(), record["doi_url"].casefold(), record["metadata"]["title"].casefold()}
+        for path in sorted(site.rglob("*.html")):
+            for key, value in Page(path.read_text(encoding="utf-8")).metas:
+                if key.startswith(("citation_", "DC.")) and value.casefold() in named:
+                    out.append(f"{path.relative_to(site).as_posix()}: a {key} tag names {name}, a paper on its "
+                               "own site")
+    return out
 
 
 def noindex_problems(site: Path) -> list[str]:

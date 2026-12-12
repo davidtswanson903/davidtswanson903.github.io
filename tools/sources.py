@@ -15,11 +15,16 @@
 - The other papers' records: the relations of the paper record (InvenioRDM JSON) whose identifier is another paper
   of the site's DOI or concept DOI, with that paper's name and title.
 
+A paper whose page lives on a site of its own (papers.yaml's own_sites section) is read from records/own_sites/<name>/:
+its record (both JSONs) gives the title, the date, the DOI and the resource type the publications page lists, and the
+stored page and sitemap must tie to it (`own_site_problems`), or the build stops.
+
 Where two serializations carry the same field, they must agree, or the build stops.
 """
 from __future__ import annotations
 
 import re
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from html import escape
 from html.parser import HTMLParser
@@ -37,6 +42,10 @@ DEPOSIT_KINDS = {"software": "Paper in a software deposit"}
 # the words the page gives them. A record relating another paper of the site in any other way stops the build.
 RELATIONS = {"issupplementedby": "Supplemented by", "issupplementto": "Supplement to"}
 DESCRIPTION_MAX = 160
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+# A path on a paper's own site, as papers.yaml gives its page (a folder, ending in /, or empty for the site's root)
+# and its sitemap (a file): plain segments, none starting with a dot, so none is . or ..
+SITE_PATH = re.compile(r"(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9._-]*)?")
 
 
 @dataclass(frozen=True)
@@ -107,6 +116,19 @@ class Paper:
     @property
     def description(self) -> str:
         return description(" ".join(self.abstract_text))
+
+
+@dataclass(frozen=True)
+class OwnSitePaper:
+    """A paper whose page lives on a site of its own, as this site lists it: no page, PDF or tag of it here."""
+
+    name: str  # its public repository's, whose site it is
+    title: str
+    date: str  # YYYY-MM-DD
+    doi: str
+    resource_type: str
+    url: str  # its page's address on its own site
+    sitemap: str  # that site's sitemap's address
 
 
 class _Abstract(HTMLParser):
@@ -356,4 +378,94 @@ def load(paper: dict, stored: common.Stored, known: dict[str, Licence], dois: di
         abstract_text=tuple(t for _, t in paragraphs),
         repository=repository,
         related=related(paper, rdm, dois),
+    )
+
+
+# ------------------------------------------------------------------------------------- a paper on its own site
+def own_site_urls(entry: dict) -> tuple[str, str]:
+    """A paper's page on its own site and that site's sitemap, by address: the site's and the paths papers.yaml
+    gives."""
+    return entry["site"] + entry["page"], entry["site"] + entry["sitemap"]
+
+
+def own_site_entry_problems(entry: dict, base: str) -> list[str]:
+    """An own_sites entry names its repository's site under this site's base, <base><name>/, where GitHub Pages
+    serves a repository of the account, and its page (a folder) and its sitemap (a file) by plain paths there."""
+    out = []
+    if entry["site"] != f"{base}{entry['name']}/":
+        out.append(f"{entry['name']}: its site {entry['site']} is not {base}{entry['name']}/, its repository's site "
+                   "under this site's base")
+    if not SITE_PATH.fullmatch(entry["page"]) or not (entry["page"] == "" or entry["page"].endswith("/")):
+        out.append(f"{entry['name']}: its page {entry['page']!r} is not a folder's plain path on its site")
+    if not SITE_PATH.fullmatch(entry["sitemap"]) or entry["sitemap"] == "" or entry["sitemap"].endswith("/"):
+        out.append(f"{entry['name']}: its sitemap {entry['sitemap']!r} is not a file's plain path on its site")
+    return out
+
+
+class _Head(HTMLParser):
+    """A page's canonical links and named meta tags, read as data."""
+
+    def __init__(self, text: str) -> None:
+        super().__init__(convert_charrefs=True)
+        self.canonical: list[str] = []
+        self.metas: list[tuple[str, str]] = []
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        a = {k: (v or "") for k, v in attrs}
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical.append(a.get("href", ""))
+        if tag == "meta" and "name" in a:
+            self.metas.append((a["name"], a.get("content", "")))
+
+    def values(self, key: str) -> list[str]:
+        return [v for k, v in self.metas if k == key]
+
+
+def own_site_problems(entry: dict, record: dict, page: str, sitemap: bytes) -> list[str]:
+    """The tie between a paper's record (Zenodo's default JSON) and its own site, which make fetch checks before
+    writing and make build again: the page's canonical link is its address, its one citation_doi is the record's
+    DOI and its one citation_title the record's title, compared case-folded (DECISIONS row 17); its site's sitemap
+    lists the page."""
+    url, _ = own_site_urls(entry)
+    head = _Head(page)
+    name, title = entry["name"], record["metadata"]["title"]
+    out = []
+    if head.canonical != [url]:
+        out.append(f"{name}: the page's canonical link is {head.canonical}, not [{url}]")
+    if head.values("citation_doi") != [record["doi"]]:
+        out.append(f"{name}: the page's citation_doi is {head.values('citation_doi')}, not [{record['doi']}]")
+    if [t.casefold() for t in head.values("citation_title")] != [title.casefold()]:
+        out.append(f"{name}: the page's citation_title is {head.values('citation_title')}, not the record's title")
+    try:
+        root = ET.fromstring(sitemap)
+    except ET.ParseError as e:
+        return out + [f"{name}: its site's sitemap does not parse: {e}"]
+    if url not in [(u.findtext(f"{SITEMAP_NS}loc") or "").strip() for u in root.iter(f"{SITEMAP_NS}url")]:
+        out.append(f"{name}: its site's sitemap does not list {url}")
+    return out
+
+
+def load_own_site(entry: dict, base: str, stored: common.StoredOwnSite) -> OwnSitePaper:
+    """A paper on its own site as the publications page lists it, from its stored record; the record, the page and
+    the sitemap must tie (`own_site_problems`), or the build stops."""
+    record, rdm = common.load_json(stored.paper), common.load_json(stored.paper_rdm)
+    _agree(f"{entry['name']}'s DOI", entry["record"], record["doi"], rdm["pids"]["doi"]["identifier"])
+    _agree(f"{entry['name']}'s title", record["metadata"]["title"], rdm["metadata"]["title"])
+    _agree(f"{entry['name']}'s date", record["metadata"]["publication_date"], rdm["metadata"]["publication_date"])
+    problems = own_site_entry_problems(entry, base) + own_site_problems(
+        entry, record, stored.page.read_bytes().decode("utf-8"), stored.sitemap.read_bytes())
+    if problems:
+        raise ValueError("; ".join(problems))
+    kind = rdm["metadata"]["resource_type"]
+    url, sitemap = own_site_urls(entry)
+    return OwnSitePaper(
+        name=entry["name"],
+        title=record["metadata"]["title"],
+        date=record["metadata"]["publication_date"],
+        doi=record["doi"],
+        resource_type=DEPOSIT_KINDS.get(kind["id"], kind["title"]["en"]),
+        url=url,
+        sitemap=sitemap,
     )

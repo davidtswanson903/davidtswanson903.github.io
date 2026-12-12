@@ -8,16 +8,16 @@ import sitecheck
 from plant import PAPERS, has, planted
 
 
-def test_links(base):
-    assert sitecheck.link_problems(common.SITE, base) == []
+def test_links(base, others):
+    assert sitecheck.link_problems(common.SITE, base, others) == []
 
 
 def test_sitemap(base, dates):
     assert sitecheck.sitemap_problems(common.SITE, base, dates) == []
 
 
-def test_robots(base):
-    assert sitecheck.robots_problems(common.SITE, base) == []
+def test_robots(base, own_sitemaps):
+    assert sitecheck.robots_problems(common.SITE, base, own_sitemaps) == []
 
 
 def test_no_script():
@@ -45,13 +45,15 @@ def test_two_builds_identical(tmp_path):
     assert sitecheck.tree_differences(tmp_path / "one", tmp_path / "two") == []
 
 
-def test_plant_dead_link(site_copy, base):
+def test_plant_dead_link(site_copy, base, others):
     name = PAPERS[0]["name"]
     with planted(site_copy / "index.html", f'href="/papers/{name}/"', 'href="/papers/missing/"'):
-        assert has(sitecheck.link_problems(site_copy, base), "/papers/missing/ names no file")
+        assert has(sitecheck.link_problems(site_copy, base, others), "/papers/missing/ names no file")
     with planted(site_copy / "papers" / name / "index.html", f'href="{name}.pdf"', 'href="missing.pdf"'):
-        assert has(sitecheck.link_problems(site_copy, base), "missing.pdf names no file")
-    assert sitecheck.link_problems(site_copy, base) == []
+        assert has(sitecheck.link_problems(site_copy, base, others), "missing.pdf names no file")
+    with planted(site_copy / "index.html", f'href="/papers/{name}/"', f'href="{base}missing/"'):
+        assert has(sitecheck.link_problems(site_copy, base, others), f"{base}missing/ names no file")
+    assert sitecheck.link_problems(site_copy, base, others) == []
 
 
 def test_plant_home_order(site_copy, settings):
@@ -81,15 +83,16 @@ def test_plant_lastmod_not_a_record_date(site_copy, base, dates):
     assert sitecheck.sitemap_problems(site_copy, base, dates) == []
 
 
-def test_plant_robots(site_copy, base):
+def test_plant_robots(site_copy, base, own_sitemaps):
     robots = site_copy / "robots.txt"
+    check = lambda: sitecheck.robots_problems(site_copy, base, own_sitemaps)  # noqa: E731
     with planted(robots, "Allow: /", "Disallow: /"):
-        assert has(sitecheck.robots_problems(site_copy, base), "disallows /")
+        assert has(check(), "disallows /")
     with planted(robots, "User-agent: *\nAllow: /", "User-agent: Googlebot\nDisallow: /papers/"):
-        assert has(sitecheck.robots_problems(site_copy, base), "disallows /papers/")
-    with planted(robots, f"Sitemap: {base}sitemap.xml", ""):
-        assert has(sitecheck.robots_problems(site_copy, base), "does not name")
-    assert sitecheck.robots_problems(site_copy, base) == []
+        assert has(check(), "disallows /papers/")
+    with planted(robots, f"Sitemap: {base}sitemap.xml\n", ""):
+        assert has(check(), f"does not name {base}sitemap.xml"), check()
+    assert check() == []
 
 
 def test_plant_script(site_copy):

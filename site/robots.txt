@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://davidtswanson903.github.io/sitemap.xml
+Sitemap: https://davidtswanson903.github.io/nested-flow-equations-deposit/sitemap.xml

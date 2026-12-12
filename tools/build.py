@@ -4,9 +4,11 @@ Every field a page carries comes from tools/sources.py's reading of the stored r
 tools/repos.py's reading of its stored GitHub records; the only words of the site's own are its labels (Abstract,
 Keywords, PDF, DOI, Repository, Licence, Publications, Code, Papers, Files, Not found, the type line of a paper
 inside a deposit, a repository's ref line) and the sentence a Scholar copy's page adds. A page's PDF is the deposited
-bytes, or on the scholar-copy route the copy make scholar-copy stored. The output is the same bytes on every run: no
-date but the records' publication dates and the repositories' commit dates, files written in one order with LF line
-ends.
+bytes, or on the scholar-copy route the copy make scholar-copy stored. A paper whose page lives on a site of its own
+(papers.yaml's own_sites) gets no page, PDF or tag here: the publications page lists it, linking its page there, its
+repository's page links it, and robots.txt names its site's sitemap after this site's. The output is the same bytes
+on every run: no date but the records' publication dates and the repositories' commit dates, files written in one
+order with LF line ends.
 
     python -I tools/build.py [OUT]     (OUT defaults to site/)
 """
@@ -24,7 +26,7 @@ import common  # noqa: E402
 import repos  # noqa: E402
 import sources  # noqa: E402
 from repos import Code  # noqa: E402
-from sources import Paper, Person, Related, Repository  # noqa: E402
+from sources import OwnSitePaper, Paper, Person, Related, Repository  # noqa: E402
 
 STYLE = """\
 :root { color-scheme: light dark; }
@@ -222,13 +224,16 @@ def paper_page(p: Paper, base: str, owner: Person, code: str | None = None) -> s
     return "\n".join(head(p.title, url, tags) + body) + "\n"
 
 
-def publications(papers: list[Paper], base: str, owner: Person, code: list[Code] | None = None) -> str:
-    """The publications page: one entry per paper, newest first, then by title; then one entry per repository with a
-    page, in name order, with its description."""
+def publications(papers: list[Paper], base: str, owner: Person, code: list[Code] | None = None,
+                 own: list[OwnSitePaper] | None = None) -> str:
+    """The publications page: one entry per paper, newest first, then by title, a paper on its own site linking its
+    page there; then one entry per repository with a page, in name order, with its description."""
+    entries = [(p.date, p.title, f"/papers/{p.name}/", p.resource_type) for p in papers]
+    entries += [(o.date, o.title, o.url, o.resource_type) for o in own or []]
     items = []
-    for p in sorted(sorted(papers, key=lambda p: p.title), key=lambda p: p.date, reverse=True):
-        items.append(f"<li>{a(f'/papers/{p.name}/', p.title)}<br>"
-                     f'<span class="meta">{escape(p.resource_type, quote=False)}, {escape(p.date, quote=False)}'
+    for date, title, href, kind in sorted(sorted(entries, key=lambda e: e[1]), key=lambda e: e[0], reverse=True):
+        items.append(f"<li>{a(href, title)}<br>"
+                     f'<span class="meta">{escape(kind, quote=False)}, {escape(date, quote=False)}'
                      "</span></li>")
     repositories = []
     for c in sorted(code or [], key=lambda c: c.name):
@@ -257,14 +262,19 @@ REF_KINDS = {"release": "Release", "tag": "Tag"}
 
 
 def code_papers(c: Code) -> list[tuple[str, str]]:
-    """The site's papers a repository's page links, in order, once each: each paper whose repository it is, then
-    that paper's related works; as (name, title)."""
+    """The papers a repository's page links, in order, once each: each paper whose repository it is, then that
+    paper's related works, then the paper on the repository's own site; as (the page's link, title)."""
     out: list[tuple[str, str]] = []
     for p in c.papers:
-        for name, title in [(p.name, p.title)] + [(r.name, r.title) for r in p.related]:
-            if (name, title) not in out:
-                out.append((name, title))
+        for href, title in [(p.href, p.title)] + [(f"/papers/{r.name}/", r.title) for r in p.related]:
+            if (href, title) not in out:
+                out.append((href, title))
     return out
+
+
+def absolute(href: str, base: str) -> str:
+    """A page's address from its link: a path on this site under the base; an absolute address as it is."""
+    return base + href[1:] if href.startswith("/") else href
 
 
 def code_json_ld(c: Code, url: str, base: str, owner: Person) -> str:
@@ -287,8 +297,8 @@ def code_json_ld(c: Code, url: str, base: str, owner: Person) -> str:
                               "url": c.archive.doi_url}
     papers = code_papers(c)
     if papers:
-        data["subjectOf"] = [{"@type": "ScholarlyArticle", "@id": f"{base}papers/{n}/", "url": f"{base}papers/{n}/",
-                              "name": t} for n, t in papers]
+        data["subjectOf"] = [{"@type": "ScholarlyArticle", "@id": absolute(h, base), "url": absolute(h, base),
+                              "name": t} for h, t in papers]
     return script_ld(data)
 
 
@@ -324,7 +334,7 @@ def code_page(c: Code, base: str, owner: Person) -> str:
     papers = []
     for p in c.papers:
         related = "".join(f" · {escape(r.label, quote=False)} {a(f'/papers/{r.name}/', r.title)}" for r in p.related)
-        papers.append(f'<p class="paper">{a(f"/papers/{p.name}/", p.title)}{related}</p>')
+        papers.append(f'<p class="paper">{a(p.href, p.title)}{related}</p>')
     body = [
         "<body>",
         f"<header>{a('/', owner.display)}</header>",
@@ -370,6 +380,12 @@ def sitemap(papers: list[Paper], base: str, code: list[Code] | None = None) -> s
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
 
+def robots(base: str, own: list[OwnSitePaper] | None = None) -> str:
+    """robots.txt: every agent allowed, this site's sitemap named, then each paper's own site's, in name order."""
+    return ROBOTS.format(base=base) + "".join(f"Sitemap: {o.sitemap}\n" for o in sorted(own or [],
+                                                                                      key=lambda o: o.name))
+
+
 def site_owner(papers: list[Paper]) -> Person:
     """The one creator every paper shares, by ORCID iD: the person whose site this is."""
     shared = None
@@ -400,7 +416,12 @@ def files(settings: dict, records: Path = common.RECORDS) -> dict[str, bytes]:
             raise ValueError(f"{entry['name']}: no route {entry['route']}")
         out[f"papers/{entry['name']}/{entry['name']}.pdf"] = pdf
     owner = site_owner(papers)
-    code = repos.load_all(settings, papers, records)
+    own = [sources.load_own_site(e, base, common.StoredOwnSite.of(e["name"], records))
+           for e in settings.get("own_sites") or []]
+    clashes = {o.name for o in own} & {p.name for p in papers}
+    if clashes:
+        raise ValueError(f"papers.yaml lists {', '.join(sorted(clashes))} both as a paper and on its own site")
+    code = repos.load_all(settings, papers, records, own)
     paged = {c.github: c.name for c in code}
     for entry, p in zip(settings["papers"], papers, strict=True):
         out[f"papers/{p.name}/index.html"] = paper_page(p, base, owner, paged.get(entry.get("github"))).encode()
@@ -411,12 +432,16 @@ def files(settings: dict, records: Path = common.RECORDS) -> dict[str, bytes]:
         if not (google.startswith("google") and google.endswith(".html") and google[6:-5].isalnum()):
             raise ValueError(f"not a Google verification file name: {google}")
         out[google] = f"google-site-verification: {google}".encode()
-    out["index.html"] = publications(papers, base, owner, code).encode()
+    out["index.html"] = publications(papers, base, owner, code, own).encode()
     out["404.html"] = not_found(owner).encode()
     out["sitemap.xml"] = sitemap(papers, base, code).encode()
-    out["robots.txt"] = ROBOTS.format(base=base).encode()
+    out["robots.txt"] = robots(base, own).encode()
     out["style.css"] = STYLE.encode()
     out[".nojekyll"] = b""
+    for o in own:
+        # The own site is served at <base><name>/; this site writes nothing there.
+        if any(path.startswith(f"{o.name}/") for path in out):
+            raise ValueError(f"the site would write under {o.name}/, where {o.name}'s own site is served")
     return out
 
 

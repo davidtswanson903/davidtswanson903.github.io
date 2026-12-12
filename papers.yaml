@@ -95,5 +95,26 @@ papers:
 # name: the repository's name on GitHub.
 # archive: its Zenodo record, by DOI, where no paper above names one; make fetch stores it in records/code/<repo>/.
 code:
+  - name: nested-flow-equations-deposit
+    archive: 10.5281/zenodo.25112507
   - name: record-conditioned-gravity
     archive: 10.5281/zenodo.23405200
+
+# Papers whose page lives on a site of their own: a public repository's GitHub Pages site under this site's base,
+# <base><repo>/, which carries the paper's page and its citation tags. This site makes no page, PDF or tag for such a
+# paper: the publications page lists it by its record's title, type and date, linking its page there; its
+# repository's page lists it under Papers; robots.txt names its site's sitemap after this site's own; this site's
+# sitemap does not list it. make fetch stores in records/own_sites/<name>/ its record, in both JSONs, and its page
+# and its site's sitemap as that site serves them, read from this site's own host only; the page's canonical link
+# must be its address, its citation_doi the record's DOI and its citation_title the record's title (case-folded),
+# and the sitemap must list the page, or make fetch and make build stop.
+# name: the paper's public repository, whose site it is.
+# record: the paper's Zenodo record, by DOI.
+# site: the site's address, <base><name>/.
+# page, sitemap: the paper page's path on the site (a folder) and the sitemap's (a file).
+own_sites:
+  - name: nested-flow-equations-deposit
+    record: 10.5281/zenodo.25112521
+    site: https://davidtswanson903.github.io/nested-flow-equations-deposit/
+    page: paper/
+    sitemap: sitemap.xml

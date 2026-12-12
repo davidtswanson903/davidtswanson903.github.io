@@ -12,7 +12,9 @@
 - The archive: the Zenodo record that papers.yaml ties to the repository, which must be published and hold the
   repository's zip at the ref (`archive_problems`): a paper's repository record, a paper record that is itself the
   repository's deposit, or the record papers.yaml's code section names.
-- The papers: each paper of the site whose public repository it is, with that paper's related works.
+- The papers: each paper of the site whose public repository it is, with that paper's related works; then the paper
+  whose page lives on the repository's own site (papers.yaml's own_sites entry of the repository's name), linking
+  that page.
 
 Where two records carry the same field, they must agree, or the build stops.
 """
@@ -81,6 +83,7 @@ class PaperLink:
     name: str
     title: str
     related: tuple[sources.Related, ...]  # the paper's related works, as its own page shows them
+    href: str  # its page: /papers/<name>/ here, or its address on a site of its own
 
 
 @dataclass(frozen=True)
@@ -341,8 +344,10 @@ def unpaged(settings: dict, records: Path = common.RECORDS) -> dict[str, str]:
     return out
 
 
-def load(name: str, settings: dict, papers: list[sources.Paper], records: Path = common.RECORDS) -> Code:
-    """A paged repository as its page shows it; `papers` are the site's papers as the build read them."""
+def load(name: str, settings: dict, papers: list[sources.Paper], records: Path = common.RECORDS,
+         own: list[sources.OwnSitePaper] | None = None) -> Code:
+    """A paged repository as its page shows it; `papers` are the site's papers as the build read them, and `own`
+    the papers on sites of their own."""
     account = common.github_account(settings["site"]["base"])
     stored = common.StoredCode.of(name, records)
     repository = common.load_json(stored.repository)
@@ -388,8 +393,9 @@ def load(name: str, settings: dict, papers: list[sources.Paper], records: Path =
             raise ValueError(f"{name}: {'; '.join(problems)}")
         archive = Archive(record["doi"], record["doi_url"])
     by_name = {p.name: p for p in papers}
-    links = tuple(PaperLink(e["name"], by_name[e["name"]].title, by_name[e["name"]].related)
+    links = tuple(PaperLink(e["name"], by_name[e["name"]].title, by_name[e["name"]].related, f"/papers/{e['name']}/")
                   for e in settings["papers"] if e.get("github") == github)
+    links += tuple(PaperLink(o.name, o.title, (), o.url) for o in own or [] if o.name == name)
     return Code(
         name=name,
         github=github,
@@ -408,7 +414,8 @@ def load(name: str, settings: dict, papers: list[sources.Paper], records: Path =
     )
 
 
-def load_all(settings: dict, papers: list[sources.Paper], records: Path = common.RECORDS) -> list[Code]:
+def load_all(settings: dict, papers: list[sources.Paper], records: Path = common.RECORDS,
+             own: list[sources.OwnSitePaper] | None = None) -> list[Code]:
     """Every paged repository of the stored list, in name order; a code section entry for a repository not in the
     list stops the build."""
     names = {r["name"] for r in listing(records)}
@@ -416,4 +423,4 @@ def load_all(settings: dict, papers: list[sources.Paper], records: Path = common
     if strays:
         raise ValueError(f"papers.yaml's code section names {', '.join(sorted(strays))}, not in the stored list")
     skip = unpaged(settings, records)
-    return [load(n, settings, papers, records) for n in sorted(names) if n not in skip]
+    return [load(n, settings, papers, records, own) for n in sorted(names) if n not in skip]

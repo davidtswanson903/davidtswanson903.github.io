@@ -21,6 +21,18 @@ def base(settings) -> str:
 
 
 @pytest.fixture(scope="session")
+def others(settings) -> tuple[str, ...]:
+    """The sites under the base that are not this one: each paper's own site."""
+    return sitecheck.elsewhere(settings)
+
+
+@pytest.fixture(scope="session")
+def own_sitemaps(settings) -> list[str]:
+    """The sitemaps robots.txt names after this site's: each paper's own site's, in name order."""
+    return sitecheck.own_sitemaps(settings)
+
+
+@pytest.fixture(scope="session")
 def owner(settings) -> str:
     return sitecheck.owner_display(settings, common.RECORDS)
 

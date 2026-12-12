@@ -478,7 +478,9 @@ def owner_person(settings: dict, records: Path) -> dict:
 
 def expected_papers(name: str, settings: dict, records: Path) -> list[tuple[str, list[tuple[str, str]]]]:
     """The page's paper lines: for each paper whose repository it is, the line's text and its links (the paper's
-    page, then each related work's: the record's relations to the site's other papers, in its order)."""
+    page, then each related work's: the record's relations to the site's other papers, in its order); then for the
+    paper on the repository's own site (papers.yaml's own_sites entry of its name), its record's title linking its
+    page there by its address."""
     github = f"{GITHUB}{account(settings)}/{name}"
     titles = {}
     for entry in settings["papers"]:
@@ -498,6 +500,10 @@ def expected_papers(name: str, settings: dict, records: Path) -> list[tuple[str,
                 text += f" · {label} {other[1]}"
                 links.append((f"/papers/{other[0]}/", other[1]))
         out.append((text, links))
+    for entry in settings.get("own_sites") or []:
+        if entry["name"] == name:
+            title = common.load_json(common.StoredOwnSite.of(name, records).paper)["metadata"]["title"]
+            out.append((title, [(entry["site"] + entry["page"], title)]))
     return out
 
 
@@ -597,7 +603,9 @@ def jsonld_problems(page: CodePage, name: str, settings: dict, records: Path,
     for _, links in expected_papers(name, settings, records):
         linked += [(href, title) for href, title in links if (href, title) not in linked]
     if linked:
-        want["subjectOf"] = [{"@type": "ScholarlyArticle", "@id": base + href[1:], "url": base + href[1:],
+        # A paper of the site by its page here; a paper on its own site by its page's address there.
+        address = {href: base + href[1:] if href.startswith("/") else href for href, _ in linked}
+        want["subjectOf"] = [{"@type": "ScholarlyArticle", "@id": address[href], "url": address[href],
                               "name": title} for href, title in linked]
     out = [f"{name}: JSON-LD {k} is {ld.get(k)!r}, not {v!r}" for k, v in want.items() if ld.get(k) != v]
     out += [f"{name}: JSON-LD carries {k}, which no source gives" for k in ld if k not in want]

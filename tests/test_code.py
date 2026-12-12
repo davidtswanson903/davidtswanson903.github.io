@@ -5,6 +5,8 @@ the site or of the records."""
 from __future__ import annotations
 
 import json
+import re
+from html import escape, unescape
 
 import pytest
 
@@ -21,6 +23,7 @@ ACCOUNT = common.github_account(SETTINGS["site"]["base"])
 PAGED, REASONS = repocheck.expected_paging(SETTINGS, common.RECORDS)
 NAMES = sorted(PAGED)
 WITH_IMAGE = next(n for n in NAMES if b"<img" in common.StoredCode.of(n).readme.read_bytes())
+WITH_MATH = next((n for n in NAMES if b"<math-renderer" in common.StoredCode.of(n).readme.read_bytes()), None)
 WITH_ARCHIVE = next(e["name"] for e in SETTINGS.get("code") or [])
 UNPAGED = next(n for n, reason in REASONS.items() if reason == repos.NO_RELEASE_TAG) if \
     repos.NO_RELEASE_TAG in REASONS.values() else None
@@ -164,6 +167,23 @@ def test_plant_relative_link(site_copy):
     check = lambda: repocheck.page_problems(site_copy, name, SETTINGS)  # noqa: E731
     with planted(page, absolute, f'href="{relative}"'):
         assert has(check(), f"a relative link {relative}") and has(check(), "the README's links are not"), check()
+    assert check() == []
+
+
+def test_plant_formula(site_copy):
+    """A formula's text changed on a page, the code that carries a README's math-renderer, fails the README's words
+    check, and passes restored."""
+    if WITH_MATH is None:
+        pytest.skip("no stored README holds a formula")
+    name = WITH_MATH
+    readme = common.StoredCode.of(name).readme.read_text(encoding="utf-8")
+    formula = unescape(re.search(r"<math-renderer[^>]*>([^<]*)</math-renderer>", readme).group(1))
+    check = lambda: repocheck.page_problems(site_copy, name, SETTINGS)  # noqa: E731
+    assert check() == []
+    altered = formula[:-1] + " + 2" + formula[-1]  # a term added before the closing delimiter
+    with planted(_page(site_copy, name), f"<code>{escape(formula, quote=False)}</code>",
+                 f"<code>{escape(altered, quote=False)}</code>"):
+        assert has(check(), "the README's words are not the stored README's"), check()
     assert check() == []
 
 

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nested-flow-equations-deposit</title>
+<link rel="canonical" href="https://davidtswanson903.github.io/code/nested-flow-equations-deposit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="nested-flow-equations-deposit">
+<meta property="og:url" content="https://davidtswanson903.github.io/code/nested-flow-equations-deposit/">
+<meta property="og:site_name" content="David T. Swanson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://davidtswanson903.github.io/code/nested-flow-equations-deposit/",
+  "url": "https://davidtswanson903.github.io/code/nested-flow-equations-deposit/",
+  "name": "nested-flow-equations-deposit",
+  "codeRepository": "https://github.com/davidtswanson903/nested-flow-equations-deposit",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "version": "v0.1.0",
+  "dateModified": "2026-12-12",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "David T. Swanson",
+      "givenName": "David T.",
+      "familyName": "Swanson",
+      "identifier": "https://orcid.org/0009-0003-0580-6476",
+      "sameAs": "https://orcid.org/0009-0003-0580-6476"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.25112507",
+    "url": "https://doi.org/10.5281/zenodo.25112507"
+  },
+  "subjectOf": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/",
+      "url": "https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/",
+      "name": "The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/">David T. Swanson</a></header>
+<main>
+<article>
+<h1>nested-flow-equations-deposit</h1>
+<p class="meta">Tag v0.1.0, committed 2026-12-12</p>
+<p class="links"><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/tree/v0.1.0">GitHub at v0.1.0</a> · DOI <a href="https://doi.org/10.5281/zenodo.25112507">10.5281/zenodo.25112507</a></p>
+<p class="licence">Licence <a href="https://spdx.org/licenses/MIT.html">MIT License</a> (MIT)</p>
+<h2>Papers</h2>
+<p class="paper"><a href="https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/">The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations</a></p>
+<p class="source">README <a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/README.md">README.md</a> at v0.1.0</p>
+<div id="readme">
+<h2>The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations: symbolic workings and Lean 4 proofs</h2>
+<p><strong>What it is.</strong> The reproducibility package for the paper: Lean 4 proofs against Mathlib, and a SymPy working of every step the paper takes, each reached a second way where one exists, generating every number and worked display the paper prints. It builds alone, from the packages it pins, and depends on no other repository.</p>
+<p><strong>What it proves.</strong> In Lean 4 with Mathlib, with no sorry and no added axioms: the linear independence of the residual monomials on symmetric 3×3 matrices that fixes general relativity's coefficients where no lapse term enters; Poisson solvability on the torus and the periodic lattice only at the source's mean; Germano's identity; the split of the strain into the parts the flow and the spatial metric carry; the two real heat equations giving continuity and Hamilton–Jacobi with the quantum potential, and their continuation to Madelung's equations; the quantum stress identity ∇·τ_c = n∇Q, with the osmotic velocity curl-free; Madelung's polar form, Schrödinger's equation and |ψ|² as the product of the two heat solutions; circulation in quanta of 2πħ/m; the proper length's expansion to the heat kernel at ħ/2m with the Feynman–Kac factor; the post-Newtonian coefficients at the bend family's two ends; and the light cone of the static metric with conformally flat space as that of a medium of index e^{2U}.</p>
+<p><strong>What it works symbolically.</strong> In SymPy, each with a second route where one exists: the class's residuals on flat spacetime and the momentum constraint's change on the static bend family; the completeness count under time reversal; the proper length's expansion to Wiener measure at ħ/2m with the Feynman–Kac factor; the two-ended factorization and the heat equations; the drifts, the Euclidean Newton law and the half-sum identity with the quantum potential; continuation to real time; Madelung's equations to Schrödinger's equation; the content's conservation and its Newtonian limit, riding included; the Newtonian limit's closure on the Schrödinger–Newton equation; the bend family's post-Newtonian coefficients; the phase's coupling through a connection, the connection's equations counted and selected, Maxwell's equations in a medium, and the twist's flux in three dimensions; and the trace of Einstein's static member on a closed slice.</p>
+<p><strong>What it is not.</strong> It holds no observational data and makes no forecast, and it is not a numerical-relativity code or a solver: each working checks steps the paper takes.</p>
+<p><strong>Check.</strong> <code>make lean-deps</code> fetches Mathlib's compiled files and <code>make lean</code> builds every proof in <code>lean/</code>, none with a sorry or an added axiom; <code>make workings</code> reruns every working, writing its record in <code>workings/out/</code>, the worked displays, <code>paper/numbers.tex</code> and the paper's tables; <code>make check</code> confirms, running no working, that each record is current with its sources and displays and that the tables and numbers are what the records give, and reports how many steps are reached a second way, naming those reached one way only; and <code>make blueprint</code> builds the blueprint again from its source in <code>blueprint/</code>, its PDF and its web version.</p>
+<p><strong>Relation.</strong> It supplements the paper, whose data statement cites this archive, and is the source of the paper's blueprint; each of the three records carries the others' DOIs in its related works.</p>
+<h3>The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations</h3>
+<p><strong>Question.</strong> Which equations follow from the nested-flow equations, a filtered fluid coupled to one symmetric strain, and what selects them? From hypotheses stated in advance, the paper derives general relativity's 3+1 (ADM) equations, Maxwell's equations, Schrödinger's equation, and the Schrödinger–Newton equation that couples them, with every step worked in full. Schrödinger's equation arises by coarse-graining over histories beneath the filter scale, Einstein's equations by selection among strain equations, and Maxwell's by the same selection on the fluid's phase.</p>
+<p><strong>Object.</strong> The nested-flow equations: a filtered fluid, continuity and Euler with an unresolved stress defined by Germano's identity, and one symmetric strain, the extrinsic curvature of a 3+1 split, responding to the fluid's energy, current and stress with one coefficient. Once its stress is closed, the fluid is an Euler–Korteweg fluid and the whole an Einstein–Euler–Korteweg system. Its static sector is the bend family, the static metrics ds² = −e^{−2U}c²dt² + e^{2U}g̃ᵢⱼdxⁱdxʲ with R̃ᵢⱼ = 2ξ∂ᵢU∂ⱼU and Δ̃U = 0, with the depth U minus the logarithm of the lapse, on a closed space. Six hypotheses carry everything: one strain, responding to the fluid's own stress-energy; a class of equations for the strain and the connection, local, second order in the motion, free of any length and even under time reversal; invariance under relabeling, of time's slicing and of the fluid's phase; a local weight on histories between two ends, independent of how a history's time is labeled; continuation to real time; a single-valued phase. Universal coupling to the depth is derived, as the Newtonian limit of the fluid's conservation.</p>
+<p><strong>Results.</strong> (1) Within the class, refoliation invariance selects one member, Einstein's equations in 3+1 form: on flat spacetime the residuals are monomials linearly independent on symmetric matrices, proved in Lean 4, which fix the coefficients (α, β, c₁, c₂, c₃, c₄, c₅, c₆) = (1, −1, 1, −2, 0, 0, 0, 0), and on the static bend family the momentum constraint fixes ξ = 1. (2) A weight on histories that is local and first order, sees only the metric's value, and is reparametrization invariant is the exponential of proper length, by Landau and Lifshitz's argument for the free particle's action; in the Newtonian limit it is Wiener measure at diffusivity ħ/2m with the Feynman–Kac factor of the Newtonian potential. (3) Reweighted at two ends, as in Schrödinger's problem, the Schrödinger bridge, the weight gives a pair of real heat equations, Zambrini's Euclidean quantum mechanics: the forward and backward drifts obey a Euclidean Newton law, and their mean obeys Euler's equation with the quantum potential, the quantum stress tensor's isotropic part arising from the diffusion's second-order term. (4) Continued to real time, the pair gives Madelung's quantum hydrodynamics, and where the phase is single-valued, Schrödinger's equation with ħ/m = λ, |ψ|² the product of the two heat solutions and circulation quantized as Takabayasi and Wallstrom require. (5) Requiring that no change of the fluid's phase enter couples it to a connection, and the class's conditions select Maxwell's equations for it, whose identity conserves the fluid's charge. (6) The fluid's stress-energy is the strain's source; Einstein's tensor is divergence-free, so it is conserved, and in the Newtonian limit its conservation is the fluid's equation with universal coupling to the depth, which is therefore derived. With it, the system closes in the Newtonian limit on the Schrödinger–Newton equation of Diósi and Penrose, the Euler–Korteweg–Poisson system in Madelung's variables. (7) On a closed space, Poisson's equation is solvable only for a source of zero mean, unique up to a constant, the Fredholm alternative, proved in Lean 4 on the torus and the periodic lattice. (8) Every step is worked symbolically in SymPy and checked a second way where one exists, and the quantum half's identities are proved in Lean 4 against Mathlib.</p>
+<p><strong>What it is not.</strong> It makes no forecast and compares nothing with observation: it is a result about equations. It does not derive commutators, operator ordering, many-body or spin-statistics structure, or why the whole weights its histories at all, and it does not claim the quantum stress closure is unique. Each argument has an antecedent, Hojman, Kuchař and Teitelboim, Barbour, Foster and Ó Murchadha, and Lovelock for the selection, and Madelung, Takabayasi, Nelson, Zambrini and Wallstrom for the fluid; what is new is one system carrying them all.</p>
+<p><strong>Table of contents.</strong></p>
+<ul>
+<li>I What is derived, and from what: the six hypotheses; the sources.</li>
+<li>II The nested-flow equations: the filtered fluid and Germano's identity; the one strain and its scalar, vector and tensor parts; the held form of a static metric; universal coupling; solvability on a closed space; the map to general relativity and quantum mechanics.</li>
+<li>III Slicing independence selects Einstein's equations: the class; completeness under time reversal; flat spacetime and the residual monomials; the static bend family; the post-Newtonian limit and the two polarizations.</li>
+<li>IV The weight, the static pair and Schrödinger's equation: proper length from reparametrization invariance; the Newtonian limit, Wiener measure and Feynman–Kac; Schrödinger's problem and the two heat equations; drifts, the Euclidean Newton law and the quantum potential; continuation to real time; Madelung's equations, the quantum stress tensor and single-valuedness.</li>
+<li>V Phase independence selects Maxwell's equations: the coupling; the connection's class; the charge's conservation.</li>
+<li>VI One system, and the loop: the content's conservation and riding; the Schrödinger–Newton equation.</li>
+<li>VII What the pairing amounts to, and what stays open.</li>
+<li>Appendix A The blueprint: what it holds, how each check reruns, and how each result is checked.</li>
+</ul>
+<p><strong>Terms.</strong> Depth: U = −ln N, minus the logarithm of the lapse. Rulers: the spatial metric γᵢⱼ = e^{2U}g̃ᵢⱼ. The one strain: the extrinsic curvature Kᵢⱼ. River velocity: the shift bᵢ. Bend family: the static sectors R̃ᵢⱼ = 2ξ∂ᵢU∂ⱼU. Content: the fluid's stress-energy, T^{μν} = ρu^μu^ν + τ^{μν}. Riding: universal coupling to the depth, −mc²U for every species, derived from the content's conservation. Static weight: the weight on histories in a static metric at t = −iτ. The ends: the forward and backward heat solutions η∗ and η. Static pair: the two real heat equations they solve.</p>
+<h3>Blueprint: The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations</h3>
+<p><strong>What it is.</strong> The companion to the paper "The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations": every result the paper states, given with its whole proof.</p>
+<p><strong>How it is ordered.</strong> Its chapters are the paper's seven sections, under their numbers and titles, and every item carries the name and number the paper gives it. Each theorem, lemma and proposition is followed by its proof: the steps of its symbolic working in order, each worked in SymPy and checked a second way where one exists, then its Lean 4 declarations, each with its state, then whatever is still owed. An introduction and the license come first.</p>
+<p><strong>What it holds.</strong> The paper's six hypotheses, 17 definitions and 30 cited results; its 17 theorems, lemmas and propositions, its four open items and the 20 lines of its map; 77 steps of symbolic working, 68 of them checked a second way, with the 81 displays they work; and 40 declarations in 16 Lean 4 proofs, which rest on Lean's standard axioms, Classical.choice, Quot.sound and propext, and on no other.</p>
+<p><strong>How to check it.</strong> Each step names the working that checks it, and each declaration its line, in the repository at the tag the blueprint renders, v0.1.0. There <code>make workings</code> reruns every working, <code>make check</code> confirms that each stored record is current with its sources and displays, <code>make lean</code> builds every proof, and <code>make blueprint</code> builds the blueprint again from its source in <code>blueprint/</code>, as a PDF and as a web version. The PDF's metadata carries the hash of the source it was built from.</p>
+<p><strong>What it is not.</strong> It adds no result beyond the paper's, measures nothing and forecasts nothing: it is the paper's proofs set out in full.</p>
+<p><strong>Relation.</strong> It supplements the paper, whose proofs it sets out, and links into the repository that holds the paper's checks; each of the three records carries the others' DOIs in its related works.</p>
+<h3>Abstract</h3>
+<p>This paper states the nested-flow equations and derives from them, under six stated hypotheses, Einstein's equations, Maxwell's equations, Schrödinger's equation and the Schrödinger–Newton equation that couples them. The equations couple a filtered fluid, whose unresolved stress is left open, to one symmetric strain that responds, with one coefficient, to the fluid's own stress-energy: its density, momentum and momentum flux. Among all local strain equations that are second order in the motion and carry no length, with a one-parameter family of static sectors, the requirement that no change of time slicing enter selects one member: static parameter <code>$\xi = 1$</code> and coefficients <code>$(\alpha, \beta, c_1, c_2, c_3, c_4, c_5, c_6) = \left( 1, \ -1, \ 1, \ -2, \ 0, \ 0, \ 0, \ 0\right)$</code>, Einstein's equations in <code>$3+1$</code> form. For the fluid, a weight on histories that is local and first order, sees only the metric's value, and is blind to how a history's time is labeled is the exponential of proper length; in the Newtonian limit it is Wiener measure at diffusivity <code>$\lambda/2$</code> with the Feynman–Kac factor of the Newtonian potential. Reweighted at two ends, it gives a pair of real heat equations which, continued to real time, give Madelung's fluid, an Euler–Korteweg fluid whose unresolved stress closes as the stress <code>$\tau_c$</code> of a potential <code>$Q$</code>, <code>$\nabla\cdot\tau_c = n\,\nabla Q,\qquad \tau_c = \frac{\lambda^{2}}{4}\left(\frac{\nabla n\,\nabla n}{n} - I\,\nabla^2 n\right),\qquad Q = - \frac{\lambda^{2}}{2}\,\frac{\nabla^2\sqrt n}{\sqrt n}$</code>. Where its phase is single-valued, <code>$\psi = \sqrt n\,e^{iS/\lambda}$</code> obeys Schrödinger's equation, <code>$i \lambda\,\partial_t\psi = - \frac{\lambda^{2}}{2}\,\nabla^2\psi + V\psi,\qquad \lambda = \hbar/m$</code>, and <code>$|\psi|^2$</code> is the product of the pair. Requiring that no change of that phase enter couples the fluid to a connection, and the conditions that select Einstein's equations select Maxwell's for it, whose identity conserves the fluid's charge. Einstein's tensor is divergence-free, so that stress-energy is conserved, and in the Newtonian limit its conservation is the fluid's equation with its coupling to the depth, which is therefore derived rather than assumed. With the fluid as the strain's content, the whole is an Einstein–Euler–Korteweg system, and its Newtonian limit closes on the Schrödinger–Newton equation, the Euler–Korteweg–Poisson system in Madelung's variables. Each argument is known; one system carries them all. Every step is worked symbolically and checked in SymPy, and the quantum half's identities and the selection's algebraic core are proved in Lean 4.</p>
+<h3>How to rerun each check</h3>
+<p>From this folder, once <code>make install</code> has installed the Python packages <code>pyproject.toml</code> pins, each check reruns by one target of the <code>Makefile</code>, as its header describes it; the Lean targets need the toolchain <code>lean/lean-toolchain</code> names, which elan installs, and <code>make blueprint</code> needs LuaLaTeX and the packages <code>requirements-blueprint.txt</code> pins, which its header says how to install.</p>
+<ul>
+<li><code>make check</code>: paper/links.tex with the three tables what paper/tables.json gives, every working's record current by the hashes of its sources and displays, paper/numbers.tex what the records give, then each step's routes, the report it ends on: never runs a working</li>
+<li><code>make workings</code>: run every working, all at once, each its own process on one thread (about two minutes), writing its record in workings/out/ and its displays in paper/displays/, then paper/numbers.tex and paper/links.tex with the tables</li>
+<li><code>make lean-deps</code>: fetch Mathlib's compiled files into lean/.lake (once, on a fresh checkout)</li>
+<li><code>make lean</code>: build the Lean proofs</li>
+<li><code>make blueprint</code>: build the blueprint from blueprint/, its source: BLUEPRINT.pdf by LuaLaTeX through latexmk (LATEXFLAGS passes options to lualatex), then its web version by plasTeX into build/blueprint/web/; REF= names that commit in every link out for the release tag and leaves BLUEPRINT.pdf as it is. It needs the packages requirements-blueprint.txt pins, with their hashes</li>
+</ul>
+<h3>The folders</h3>
+<ul>
+<li><code>paper/</code>: the manuscript's LaTeX source, <code>main.tex</code> with one file per section and the appendix, the worked displays in <code>paper/displays/</code>, the numbers, names and tables the workings generate, and the bibliography</li>
+<li><code>workings/</code>: the SymPy workings, each writing its record in <code>workings/out/</code> and its displays, and the scripts that write the numbers and the tables from the records</li>
+<li><code>lean/</code>: the Lean 4 project, pinned to Mathlib, its proofs in <code>lean/NestedFlow/</code></li>
+<li><code>BLUEPRINT.pdf</code>: the blueprint, every result the paper states with its whole proof</li>
+<li><code>blueprint/</code>: the blueprint's source, generated with the release in leanblueprint's form, with each Lean declaration's file and line, and <code>blueprint/build.py</code>, which builds it</li>
+<li><code>requirements-blueprint.txt</code>: the blueprint's builder, leanblueprint and the packages it needs, each pinned with its hash</li>
+<li><code>site/</code>: the website's builder, <code>site/build.py</code>, its one source, <code>site/records.json</code>, which holds the records' texts it shows, and <code>site/check.py</code>, its checks</li>
+<li><code>Makefile</code>: the targets above, each run from this folder</li>
+<li><code>pyproject.toml</code>: the Python packages the workings pin</li>
+<li><code>CHANGELOG.md</code>: the versions, each with the keys of the claims graph it adds, changes and retires</li>
+<li><code>LICENSE</code>: the MIT License, for the code and the text alike</li>
+<li><code>.zenodo.json</code>: this archive's record for Zenodo</li>
+<li><code>.github/</code>: the workflows: CI, which runs <code>make check</code> on each Python version it lists and builds the Lean proofs, and Pages, which builds the website with <code>make site</code> and deploys it</li>
+<li><code>.gitignore</code>: the builds and the environments git leaves out</li>
+<li><code>.gitattributes</code>: LF line endings on every platform, and which files are binary</li>
+</ul>
+<h3>DOIs and the site</h3>
+<ul>
+<li>This archive: <a href="https://doi.org/10.5281/zenodo.25112507">https://doi.org/10.5281/zenodo.25112507</a></li>
+<li>The paper: <a href="https://doi.org/10.5281/zenodo.25112521">https://doi.org/10.5281/zenodo.25112521</a></li>
+<li>The blueprint: <a href="https://doi.org/10.5281/zenodo.25112567">https://doi.org/10.5281/zenodo.25112567</a></li>
+<li>The site: <a href="https://davidtswanson903.github.io/nested-flow-equations-deposit/">https://davidtswanson903.github.io/nested-flow-equations-deposit/</a></li>
+</ul>
+</div>
+<h2>Files</h2>
+<p class="count">207 files at v0.1.0</p>
+<div id="files">
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/.gitattributes">.gitattributes</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/.gitignore">.gitignore</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/.zenodo.json">.zenodo.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/BLUEPRINT.pdf">BLUEPRINT.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/CHANGELOG.md">CHANGELOG.md</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/LICENSE">LICENSE</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/Makefile">Makefile</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/README.md">README.md</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/pyproject.toml">pyproject.toml</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/requirements-blueprint.txt">requirements-blueprint.txt</a></li>
+</ul>
+<h3>.github/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/.github/workflows/ci.yml">.github/workflows/ci.yml</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/.github/workflows/pages.yml">.github/workflows/pages.yml</a></li>
+</ul>
+<h3>blueprint/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/blueprint.sty">blueprint/blueprint.sty</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/build.py">blueprint/build.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/content.tex">blueprint/content.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/extra_styles.css">blueprint/extra_styles.css</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/latexmkrc">blueprint/latexmkrc</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/lean-lines.json">blueprint/lean-lines.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/macros/common.tex">blueprint/macros/common.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/macros/print.tex">blueprint/macros/print.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/macros/web.tex">blueprint/macros/web.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/plastex.cfg">blueprint/plastex.cfg</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/print.tex">blueprint/print.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/blueprint/web.tex">blueprint/web.tex</a></li>
+</ul>
+<h3>lean/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow.lean">lean/NestedFlow.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/Circulation.lean">lean/NestedFlow/Circulation.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/ClosedSpace.lean">lean/NestedFlow/ClosedSpace.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/Continuation.lean">lean/NestedFlow/Continuation.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/Filters.lean">lean/NestedFlow/Filters.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/HeatPair.lean">lean/NestedFlow/HeatPair.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/LightCone.lean">lean/NestedFlow/LightCone.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/Madelung.lean">lean/NestedFlow/Madelung.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/PostNewtonian.lean">lean/NestedFlow/PostNewtonian.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/ProperLength.lean">lean/NestedFlow/ProperLength.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/QuantumStress.lean">lean/NestedFlow/QuantumStress.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/Schrodinger.lean">lean/NestedFlow/Schrodinger.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/Selection.lean">lean/NestedFlow/Selection.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/StrainParts.lean">lean/NestedFlow/StrainParts.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/NestedFlow/TwoDrifts.lean">lean/NestedFlow/TwoDrifts.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/lake-manifest.json">lean/lake-manifest.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/lakefile.toml">lean/lakefile.toml</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/lean/lean-toolchain">lean/lean-toolchain</a></li>
+</ul>
+<h3>paper/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/appendix-blueprint.tex">paper/appendix-blueprint.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/checks.tex">paper/checks.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.closed_mean.trace.tex">paper/displays/display.closed_mean.trace.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.class_span.tex">paper/displays/display.completeness.class_span.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.content_values.tex">paper/displays/display.completeness.content_values.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.dimensions.tex">paper/displays/display.completeness.dimensions.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.flat_null.tex">paper/displays/display.completeness.flat_null.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.odd.tex">paper/displays/display.completeness.odd.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.outside.tex">paper/displays/display.completeness.outside.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.rate.tex">paper/displays/display.completeness.rate.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.rate_terms.tex">paper/displays/display.completeness.rate_terms.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.source.tex">paper/displays/display.completeness.source.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.completeness.static_fixed.tex">paper/displays/display.completeness.static_fixed.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.conservation.continuity.tex">paper/displays/display.conservation.continuity.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.conservation.euler.tex">paper/displays/display.conservation.euler.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.conservation.riding.tex">paper/displays/display.conservation.riding.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.equations.depth.tex">paper/displays/display.equations.depth.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.equations.dragging.tex">paper/displays/display.equations.dragging.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.equations.waves.tex">paper/displays/display.equations.waves.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.correlation_time.tex">paper/displays/display.flow_beneath.correlation_time.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.diffusivity.tex">paper/displays/display.flow_beneath.diffusivity.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.pole.tex">paper/displays/display.flow_beneath.pole.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.rate_line.tex">paper/displays/display.flow_beneath.rate_line.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.rate_space.tex">paper/displays/display.flow_beneath.rate_space.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.taylor.tex">paper/displays/display.flow_beneath.taylor.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.taylor_exponential.tex">paper/displays/display.flow_beneath.taylor_exponential.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.telegraph.tex">paper/displays/display.flow_beneath.telegraph.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.flow_beneath.two_stream_balance.tex">paper/displays/display.flow_beneath.two_stream_balance.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.independence.coefficients.tex">paper/displays/display.independence.coefficients.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.korteweg.capillarity.tex">paper/displays/display.korteweg.capillarity.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.loop.poisson.tex">paper/displays/display.loop.poisson.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.loop.scalar_order.tex">paper/displays/display.loop.scalar_order.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.loop.schrodinger_newton.tex">paper/displays/display.loop.schrodinger_newton.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.class_terms.tex">paper/displays/display.maxwell.class_terms.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.commutator.tex">paper/displays/display.maxwell.commutator.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.coulomb.tex">paper/displays/display.maxwell.coulomb.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.gauss.tex">paper/displays/display.maxwell.gauss.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.medium.tex">paper/displays/display.maxwell.medium.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.no_connection.tex">paper/displays/display.maxwell.no_connection.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.odd_terms.tex">paper/displays/display.maxwell.odd_terms.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.maxwell.selection.tex">paper/displays/display.maxwell.selection.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.post_newtonian.coefficients.tex">paper/displays/display.post_newtonian.coefficients.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.post_newtonian.einstein.tex">paper/displays/display.post_newtonian.einstein.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.schrodinger.closure.tex">paper/displays/display.schrodinger.closure.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.schrodinger.equation.tex">paper/displays/display.schrodinger.equation.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.bend_einstein.tex">paper/displays/display.selection.bend_einstein.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.bend_momentum.tex">paper/displays/display.selection.bend_momentum.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.bend_momentum_conformal.tex">paper/displays/display.selection.bend_momentum_conformal.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.bend_momentum_identity.tex">paper/displays/display.selection.bend_momentum_identity.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.bend_spherical.tex">paper/displays/display.selection.bend_spherical.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.bend_strain.tex">paper/displays/display.selection.bend_strain.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.coefficients.tex">paper/displays/display.selection.coefficients.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.conformal_laplacian.tex">paper/displays/display.selection.conformal_laplacian.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.conformal_ricci.tex">paper/displays/display.selection.conformal_ricci.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.flat_lapse.tex">paper/displays/display.selection.flat_lapse.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.flat_residual_balance.tex">paper/displays/display.selection.flat_residual_balance.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.flat_residual_scalar.tex">paper/displays/display.selection.flat_residual_scalar.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.flat_static_parameter.tex">paper/displays/display.selection.flat_static_parameter.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.member_momentum.tex">paper/displays/display.selection.member_momentum.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.static_einstein_nn.tex">paper/displays/display.selection.static_einstein_nn.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.static_momentum.tex">paper/displays/display.selection.static_momentum.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.static_parameter.tex">paper/displays/display.selection.static_parameter.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.static_ricci_space.tex">paper/displays/display.selection.static_ricci_space.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.selection.static_ricci_time.tex">paper/displays/display.selection.static_ricci_time.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.balance.tex">paper/displays/display.static_sector.balance.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.balance_miss.tex">paper/displays/display.static_sector.balance_miss.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.lapse_balance.tex">paper/displays/display.static_sector.lapse_balance.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.lapse_fixed.tex">paper/displays/display.static_sector.lapse_fixed.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.lapse_scalar.tex">paper/displays/display.static_sector.lapse_scalar.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.scalar.tex">paper/displays/display.static_sector.scalar.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.scalar_miss.tex">paper/displays/display.static_sector.scalar_miss.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.static_sector.scalar_reduced.tex">paper/displays/display.static_sector.scalar_reduced.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.twist_flux.hedgehog.tex">paper/displays/display.twist_flux.hedgehog.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.twist_flux.layer.tex">paper/displays/display.twist_flux.layer.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.twist_flux.line.tex">paper/displays/display.twist_flux.line.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.twist_flux.planar.tex">paper/displays/display.twist_flux.planar.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.twist_flux.two_components.tex">paper/displays/display.twist_flux.two_components.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.weight.curvature.tex">paper/displays/display.weight.curvature.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.weight.homogeneous.tex">paper/displays/display.weight.homogeneous.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.weight_limit.correction.tex">paper/displays/display.weight_limit.correction.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.weight_limit.diffusivity.tex">paper/displays/display.weight_limit.diffusivity.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.weight_limit.normalization.tex">paper/displays/display.weight_limit.normalization.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/displays/display.weight_limit.variance.tex">paper/displays/display.weight_limit.variance.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/front.tex">paper/front.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/hypotheses.tex">paper/hypotheses.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/links.tex">paper/links.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/main.tex">paper/main.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/map.tex">paper/map.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/metadata.xmp">paper/metadata.xmp</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/nested-flow-equations.tex">paper/nested-flow-equations.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/numbers.tex">paper/numbers.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/one-system.tex">paper/one-system.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/phase-independence.tex">paper/phase-independence.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/references.bib">paper/references.bib</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/searches.yaml">paper/searches.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/slicing-independence.tex">paper/slicing-independence.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/statements.tex">paper/statements.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/tables.json">paper/tables.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/weight-and-static-pair.tex">paper/weight-and-static-pair.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/what-is-derived.tex">paper/what-is-derived.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/paper/what-stays-open.tex">paper/what-stays-open.tex</a></li>
+</ul>
+<h3>site/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/site/build.py">site/build.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/site/check.py">site/check.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/site/records.json">site/records.json</a></li>
+</ul>
+<h3>workings/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/adm.py">workings/adm.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/class_count.py">workings/class_count.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/class_fields.py">workings/class_fields.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/closed_static.py">workings/closed_static.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/connection_selection.py">workings/connection_selection.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/conservation.py">workings/conservation.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/drifts.py">workings/drifts.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/drifts_direct.py">workings/drifts_direct.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/flow_beneath.py">workings/flow_beneath.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/flow_equations.py">workings/flow_equations.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/half_sum.py">workings/half_sum.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/half_sum_components.py">workings/half_sum_components.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/korteweg.py">workings/korteweg.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/lattice_chain.py">workings/lattice_chain.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/newtonian_loop.py">workings/newtonian_loop.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/class_count.json">workings/out/class_count.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/class_fields.json">workings/out/class_fields.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/closed_static.json">workings/out/closed_static.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/connection_selection.json">workings/out/connection_selection.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/conservation.json">workings/out/conservation.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/drifts.json">workings/out/drifts.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/drifts_direct.json">workings/out/drifts_direct.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/flow_beneath.json">workings/out/flow_beneath.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/flow_equations.json">workings/out/flow_equations.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/half_sum.json">workings/out/half_sum.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/half_sum_components.json">workings/out/half_sum_components.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/korteweg.json">workings/out/korteweg.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/lattice_chain.json">workings/out/lattice_chain.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/newtonian_loop.json">workings/out/newtonian_loop.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/pair_equivalence.json">workings/out/pair_equivalence.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/pair_inverse.json">workings/out/pair_inverse.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/phase_coupling.json">workings/out/phase_coupling.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/solvability.json">workings/out/solvability.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/solvability_grid.json">workings/out/solvability_grid.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/theorem1_lapse.json">workings/out/theorem1_lapse.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/theorem1_post_newtonian.json">workings/out/theorem1_post_newtonian.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/theorem1_spherical.json">workings/out/theorem1_spherical.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/theorem1_step1.json">workings/out/theorem1_step1.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/theorem1_step2.json">workings/out/theorem1_step2.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/twist_flux.json">workings/out/twist_flux.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/two_ends.json">workings/out/two_ends.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/weight_form.json">workings/out/weight_form.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/weight_kernel.json">workings/out/weight_kernel.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/out/weight_limit.json">workings/out/weight_limit.json</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/pair_equivalence.py">workings/pair_equivalence.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/pair_inverse.py">workings/pair_inverse.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/phase_coupling.py">workings/phase_coupling.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/records.py">workings/records.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/solvability.py">workings/solvability.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/solvability_grid.py">workings/solvability_grid.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/tables.py">workings/tables.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/theorem1_lapse.py">workings/theorem1_lapse.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/theorem1_post_newtonian.py">workings/theorem1_post_newtonian.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/theorem1_spherical.py">workings/theorem1_spherical.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/theorem1_step1.py">workings/theorem1_step1.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/theorem1_step2.py">workings/theorem1_step2.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/twist_flux.py">workings/twist_flux.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/two_ends.py">workings/two_ends.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/weight_form.py">workings/weight_form.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/weight_kernel.py">workings/weight_kernel.py</a></li>
+<li><a href="https://github.com/davidtswanson903/nested-flow-equations-deposit/blob/v0.1.0/workings/weight_limit.py">workings/weight_limit.py</a></li>
+</ul>
+</div>
+</article>
+</main>
+</body>
+</html>
