@@ -7,6 +7,7 @@ import json
 import zlib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -19,6 +20,7 @@ SCHOLAR = ROOT / "scholar"
 SITE = ROOT / "site"
 
 ZENODO_DOI_PREFIX = "10.5281/zenodo."
+USER_SITE_SUFFIX = ".github.io"
 
 
 def config(path: Path = PAPERS) -> dict:
@@ -118,6 +120,80 @@ class Stored:
     def copy_ids(self) -> Path:
         """How the copy was built: scholar/copy.json."""
         return self.folder / "scholar" / "copy.json"
+
+
+def github_account(base: str) -> str:
+    """The GitHub account whose user site the base is: Pages serves <account>.github.io from that account's
+    repository of the same name."""
+    host = urlsplit(base).hostname or ""
+    if not host.endswith(USER_SITE_SUFFIX) or host == USER_SITE_SUFFIX[1:]:
+        raise ValueError(f"the site's base {base} is not a GitHub Pages user site, <account>{USER_SITE_SUFFIX}")
+    return host[:-len(USER_SITE_SUFFIX)]
+
+
+def site_repository(base: str) -> str:
+    """The name of the site's own repository, <account>.github.io, which has no page of its own."""
+    return github_account(base) + USER_SITE_SUFFIX
+
+
+@dataclass(frozen=True)
+class StoredCode:
+    """Where make fetch-code keeps a public repository's GitHub records, records/code/<repo>/, each byte for byte
+    as GitHub's API served it; and where make fetch keeps the Zenodo record that papers.yaml's code section names as
+    its archive."""
+
+    folder: Path
+    name: str
+
+    @classmethod
+    def of(cls, name: str, records: Path = RECORDS) -> "StoredCode":
+        return cls(records / "code" / name, name)
+
+    @staticmethod
+    def listing(records: Path = RECORDS) -> Path:
+        """The account's public repositories, as GET /users/<account>/repos served them."""
+        return records / "code" / "repos.json"
+
+    @property
+    def repository(self) -> Path:
+        return self.folder / "repository.json"
+
+    @property
+    def releases(self) -> Path:
+        return self.folder / "releases.json"
+
+    @property
+    def tags(self) -> Path:
+        return self.folder / "tags.json"
+
+    @property
+    def commit(self) -> Path:
+        """The ref's commit (git/commits), for its date and its tree."""
+        return self.folder / "commit.json"
+
+    @property
+    def tree(self) -> Path:
+        """Every path at the ref (git/trees, recursive)."""
+        return self.folder / "tree.json"
+
+    @property
+    def readme(self) -> Path:
+        """The README at the ref, as GitHub renders it (application/vnd.github.html+json)."""
+        return self.folder / "readme.html"
+
+    @property
+    def archive(self) -> Path:
+        """The archive's Zenodo record, where papers.yaml's code section names one (make fetch)."""
+        return self.folder / "archive.json"
+
+    @property
+    def archive_rdm(self) -> Path:
+        return self.folder / "archive.rdm.json"
+
+    @property
+    def github_files(self) -> tuple[Path, ...]:
+        """The files make fetch-code writes, in the order it writes them."""
+        return (self.repository, self.releases, self.tags, self.commit, self.tree, self.readme)
 
 
 def load_json(path: Path) -> dict:

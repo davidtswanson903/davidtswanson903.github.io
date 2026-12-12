@@ -1,0 +1,250 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">The Failure That Did Not Happen: Mathematical Companion</h1><a id="user-content-the-failure-that-did-not-happen-mathematical-companion" class="anchor" aria-label="Permalink: The Failure That Did Not Happen: Mathematical Companion" href="#the-failure-that-did-not-happen-mathematical-companion"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What this is</h2><a id="user-content-what-this-is" class="anchor" aria-label="Permalink: What this is" href="#what-this-is"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The mathematics, proofs and computations behind <em>The Failure That Did Not Happen</em>. It can be read without them, and they can be checked without it.</p>
+<p dir="auto"><strong>Read the paper:</strong> <a href="paper/companion.pdf"><em>The Failure That Did Not Happen: Mathematical Companion</em></a> (PDF). It takes a reader from any claim of the book to the mathematics behind it. Each of the book's claims and definitions has an entry under the book's own number and title, which reads the claim's words as formal objects, states and proves what follows, and names the Lean declarations that check the proof. The two models the book glosses, Model S and Model A, have entries of their own, and a closing map lists every claim with its standing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What is here</h2><a id="user-content-what-is-here" class="anchor" aria-label="Permalink: What is here" href="#what-is-here"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><code>paper/companion.pdf</code>: the paper, which states the mathematics claim by claim under the book's numbers.</li>
+<li><code>lean/</code>: the Lean proofs of what the paper proves.</li>
+<li><code>figures/</code>: the scripts that compute every figure and the two models of the book's Appendix B, with the numbers and figures they write.</li>
+<li><code>notebook/models.ipynb</code>: runs the two models, Model S and Model A, from <code>compute_sieve_chain.py</code> and <code>compute_adequacy.py</code>, with their rates and registers set by the reader.</li>
+<li><code>binder/</code>: what Binder needs to run the notebook in a browser.</li>
+</ul>
+<p dir="auto">The notebook runs in a browser with nothing installed: open it <a href="https://colab.research.google.com/github/davidtswanson903/failure-that-did-not-happen-companion/blob/main/notebook/models.ipynb" rel="nofollow">in Colab</a> or <a href="https://mybinder.org/v2/gh/davidtswanson903/failure-that-did-not-happen-companion/main?labpath=notebook%2Fmodels.ipynb" rel="nofollow">in Binder</a>. In Colab its first cell fetches the scripts it draws from.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">How to rebuild</h2><a id="user-content-how-to-rebuild" class="anchor" aria-label="Permalink: How to rebuild" href="#how-to-rebuild"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">You need Python 3.14 with the packages in <code>requirements.txt</code> (<code>pip install -r requirements.txt</code>), <a href="https://github.com/leanprover/elan">elan</a>, and a TeX distribution with latexmk. Then:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="make"><pre class="notranslate"><code>make
+</code></pre></div>
+<p dir="auto">That rebuilds the figures, then the proofs, then the paper. <code>make figures</code>, <code>make lean</code> and <code>make paper</code> each rebuild one part, and <code>make sieve</code> rebuilds one script's files, by its name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Which script makes which figure</h2><a id="user-content-which-script-makes-which-figure" class="anchor" aria-label="Permalink: Which script makes which figure" href="#which-script-makes-which-figure"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Book</th>
+<th>Script</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure 2.1</td>
+<td><a href="figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td><a href="figures/toy_chain.pdf"><code>toy_chain.pdf</code></a>, <a href="figures/toy_chain.png"><code>toy_chain.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 2.2</td>
+<td><a href="figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td><a href="figures/toy_between.pdf"><code>toy_between.pdf</code></a>, <a href="figures/toy_between.png"><code>toy_between.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 2.3</td>
+<td><a href="figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td><a href="figures/toy_price.pdf"><code>toy_price.pdf</code></a>, <a href="figures/toy_price.png"><code>toy_price.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 3.1</td>
+<td><a href="figures/compute_sieve.py"><code>compute_sieve.py</code></a></td>
+<td><a href="figures/sieve.pdf"><code>sieve.pdf</code></a>, <a href="figures/sieve.png"><code>sieve.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 3.2</td>
+<td><a href="figures/compute_purpose.py"><code>compute_purpose.py</code></a></td>
+<td><a href="figures/purpose.pdf"><code>purpose.pdf</code></a>, <a href="figures/purpose.png"><code>purpose.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 3.3</td>
+<td><a href="figures/compute_drift.py"><code>compute_drift.py</code></a></td>
+<td><a href="figures/drift.pdf"><code>drift.pdf</code></a>, <a href="figures/drift.png"><code>drift.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 4.1</td>
+<td><a href="figures/compute_causes.py"><code>compute_causes.py</code></a></td>
+<td><a href="figures/causes.pdf"><code>causes.pdf</code></a>, <a href="figures/causes.png"><code>causes.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 5.1</td>
+<td><a href="figures/compute_reporting.py"><code>compute_reporting.py</code></a></td>
+<td><a href="figures/reporting.pdf"><code>reporting.pdf</code></a>, <a href="figures/reporting.png"><code>reporting.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 5.2</td>
+<td><a href="figures/compute_stack.py"><code>compute_stack.py</code></a></td>
+<td><a href="figures/stack.pdf"><code>stack.pdf</code></a>, <a href="figures/stack.png"><code>stack.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 5.3</td>
+<td><a href="figures/compute_layers.py"><code>compute_layers.py</code></a></td>
+<td><a href="figures/layers.pdf"><code>layers.pdf</code></a>, <a href="figures/layers.png"><code>layers.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 7.1</td>
+<td><a href="figures/compute_orders.py"><code>compute_orders.py</code></a></td>
+<td><a href="figures/orders.pdf"><code>orders.pdf</code></a>, <a href="figures/orders.png"><code>orders.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 8.1</td>
+<td><a href="figures/compute_exact.py"><code>compute_exact.py</code></a></td>
+<td><a href="figures/exact.pdf"><code>exact.pdf</code></a>, <a href="figures/exact.png"><code>exact.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 9.1</td>
+<td><a href="figures/compute_city.py"><code>compute_city.py</code></a></td>
+<td><a href="figures/city.pdf"><code>city.pdf</code></a>, <a href="figures/city.png"><code>city.png</code></a></td>
+</tr>
+<tr>
+<td>The table of what law set out to secure</td>
+<td><a href="figures/compute_law.py"><code>compute_law.py</code></a></td>
+<td><a href="figures/law_table.md"><code>law_table.md</code></a></td>
+</tr>
+<tr>
+<td>Figure 10.1</td>
+<td><a href="readings/compute_readings.py"><code>compute_readings.py</code></a></td>
+<td><a href="readings/readings.pdf"><code>readings.pdf</code></a>, <a href="readings/readings.png"><code>readings.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 12.1</td>
+<td><a href="figures/compute_anxious.py"><code>compute_anxious.py</code></a></td>
+<td><a href="figures/anxious.pdf"><code>anxious.pdf</code></a>, <a href="figures/anxious.png"><code>anxious.png</code></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What each computation does</h2><a id="user-content-what-each-computation-does" class="anchor" aria-label="Permalink: What each computation does" href="#what-each-computation-does"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Figure, table or model</th>
+<th>Script</th>
+<th>Claims</th>
+<th>Rules</th>
+<th>Size</th>
+<th>Checked by assertion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1–2.3</td>
+<td><a href="figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td>3, 4, 9, 11</td>
+<td>registers as sets of facts kept</td>
+<td>8 and 16 states</td>
+<td>balance; no recovery along the chain</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td><a href="figures/compute_sieve.py"><code>compute_sieve.py</code></a></td>
+<td>10, 13</td>
+<td>capacities cut in tight years unless held; holders lapse</td>
+<td>2,000 capacities, 30 years, 200 runs</td>
+<td>an unheld capacity worth nine times a held one is cut first</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td><a href="figures/compute_purpose.py"><code>compute_purpose.py</code></a></td>
+<td>14, 15</td>
+<td>damage the register drops; a correction that lasts while held</td>
+<td>400 bridges, 40 years, 300 runs</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><a href="figures/compute_drift.py"><code>compute_drift.py</code></a></td>
+<td>11, 16</td>
+<td>kept facts lapse free; facts added only when paid for</td>
+<td>64 states, 3,000 changes, 300 runs a budget</td>
+<td>balance on every change; no shrinking unpaid</td>
+</tr>
+<tr>
+<td>4.1</td>
+<td><a href="figures/compute_causes.py"><code>compute_causes.py</code></a></td>
+<td>19, 20</td>
+<td>four causes open routes to a cut; a held lapse closes them</td>
+<td>4,000 cities, 20 years, four scenarios</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Table 5.1</td>
+<td><a href="figures/compute_law.py"><code>compute_law.py</code></a></td>
+<td>10</td>
+<td>the six things law set out to secure, coded from their sources</td>
+<td>6 rows</td>
+<td>whether a party holds the lapse sorts all five</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td><a href="figures/compute_reporting.py"><code>compute_reporting.py</code></a></td>
+<td>21, 24</td>
+<td>effort in proportion to the square of the loss held on each use</td>
+<td>1,000 offices, 8 years</td>
+<td>the three groups sort as the claim says</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td><a href="figures/compute_stack.py"><code>compute_stack.py</code></a></td>
+<td>5, 9, 25</td>
+<td>each review vetoes some proposals raising its concern; none registers homes</td>
+<td>256 projects exactly; 20,000 proposals</td>
+<td>joint prohibition, exactly</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><a href="figures/compute_layers.py"><code>compute_layers.py</code></a></td>
+<td>25</td>
+<td>as 5.2, with reviews added one at a time, up to twelve</td>
+<td>20,000 proposals</td>
+<td>each review added forbids no less</td>
+</tr>
+<tr>
+<td>7.1</td>
+<td><a href="figures/compute_orders.py"><code>compute_orders.py</code></a></td>
+<td>30–33</td>
+<td>failures bring reforms; unheld reforms cut as attention fades; what counts changes in year 40</td>
+<td>600 arrangements, 80 years after a 30-year start, 40 runs</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8.1</td>
+<td><a href="figures/compute_exact.py"><code>compute_exact.py</code></a></td>
+<td>9, 11, 35</td>
+<td>every pair of registers on five states; every rule; every refinement</td>
+<td>2,704 arrangements</td>
+<td>the between is exactly what no rule separates; no remedy costs less than it carries</td>
+</tr>
+<tr>
+<td>9.1</td>
+<td><a href="figures/compute_city.py"><code>compute_city.py</code></a></td>
+<td>14, 15, 32</td>
+<td>the city's parties; maintenance cut in tight years; damage inside the steel from year 10</td>
+<td>400 bridges, 40 years, 200 runs, six options</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12.1</td>
+<td><a href="figures/compute_anxious.py"><code>compute_anxious.py</code></a></td>
+<td>39, 40</td>
+<td>a world that moves; acting priced at what being wrong weighs; finding out only by acting</td>
+<td>1,000 arrangements, 100 years, three cases at eleven weights</td>
+<td>the heavier the weight the further out of step; learning from its own acts further out than being told; holding not finding out brings it back</td>
+</tr>
+<tr>
+<td>Model S</td>
+<td><a href="figures/compute_sieve_chain.py"><code>compute_sieve_chain.py</code></a></td>
+<td>6, 10, 13</td>
+<td>capacities held, unheld or cut, with constant yearly chances; worth through a registered signal</td>
+<td>three states, 100 years exactly; 200,000 simulated capacities</td>
+<td>the closed forms against the exact recursion and a simulation; the endpoints the book prints</td>
+</tr>
+<tr>
+<td>Model A</td>
+<td><a href="figures/compute_adequacy.py"><code>compute_adequacy.py</code></a></td>
+<td>6, 9, 11, 14, 15</td>
+<td>adequacy for a purpose; a correction kept, held or cut as in Model S</td>
+<td>4,000 random instances of up to six states; 40 years</td>
+<td>A.1 to A.7; the bridge; the closed forms against their sums and a simulation</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Each script also writes its numbers, to the <code>.json</code> file of its name, and states its rules at its head. <code>figure_style.py</code> finishes every figure the same way: labels at 9pt with an initial capital, fonts embedded.</p>
+<p dir="auto">The readings of the book's Section 10.6, unlike the computations, read public data. They are in <code>readings/</code>, one folder to a reading, each with its series, its <code>source.md</code> and its script, and <code>make readings</code> runs them from the committed series with no network.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence and citation</h2><a id="user-content-licence-and-citation" class="anchor" aria-label="Permalink: Licence and citation" href="#licence-and-citation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The scripts and the Lean are under Apache-2.0 (<code>LICENSE</code>). The paper and the figures are under CC BY 4.0 (<code>LICENSE-text</code>). To cite this deposit, use <code>CITATION.cff</code>.</p>
+</article></div>

@@ -1,0 +1,108 @@
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">record-conditioned-gravity</h1><a id="user-content-record-conditioned-gravity" class="anchor" aria-label="Permalink: record-conditioned-gravity" href="#record-conditioned-gravity"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>What this is:</strong> A semiclassical law that sources gravity by the state conditioned on every record of position that exists, checked numerically and carried to three experimental platforms, with every number generated from stored results.</p>
+<p dir="auto"><strong>What it claims or forbids:</strong> Gravity's source can follow every record of a system's position, read or not, through its reduced state alone. Two unrecorded masses develop no entanglement under the law's mean-field form, and the record a detector keeps carries no second resonance: the one frequency the law can move is the main line's.</p>
+<p dir="auto"><strong>What it is not:</strong> Unlike unconditional Schrödinger–Newton gravity, it localizes a mass's own gravity wherever a record exists, and unlike a source conditioned on an experimenter's readout, it depends on no one's choice of what to read or when.</p>
+<p dir="auto"><strong>Five-minute check:</strong> With Python 3.14 or later and <code>make</code>, in a fresh virtual environment: <code>pip install -e ".[dev]"</code>, then <code>make reproduce GRADE=paper</code>. It reruns the experiment the headline numbers come from and checks it against the stored results that hold them: the record weight on the levitated sphere, the one platform below occupation one half, 0.272; the shift of its record's one line from the bare frequency, 1.75 × 10⁻¹⁰ rad/s; and that shift over the line's width, 5.81 × 10⁻¹⁶.</p>
+<p dir="auto"><strong>Relations to other work:</strong></p>
+<ul dir="auto">
+<li><em>Builds on:</em> the osmium microdisc in a Paul trap, and the self-gravity frequency shift of a crystal's oscillator for four materials <a href="https://arxiv.org/abs/1510.01696" rel="nofollow">Grossardt2016</a>; the torsion pendulum whose measured resonance and quality factor set the torsion platform <a href="https://arxiv.org/abs/2009.09546" rel="nofollow">Westphal2021</a>; the levitated silica sphere cooled below occupation one half, the one platform cold enough for the law to predict a self-gravity shift <a href="https://arxiv.org/abs/1911.04406" rel="nofollow">Delic2020</a>; the unconditional Schrödinger-Newton equation for mechanical oscillators and its frequency shift in a crystal: the law with nothing recorded, and its rival above thermal occupation one half <a href="https://arxiv.org/abs/1210.0457" rel="nofollow">Yang2013</a>; Cauchy's functional equation, by which a continuous multiplicative weight with fixed endpoints is a power <a href="https://doi.org/10.1016/S0076-5392(09)X6011-X" rel="nofollow">Aczel1966</a>; the minimum error of telling two quantum states apart <a href="https://doi.org/10.1016/S0076-5392(08)X6017-5" rel="nofollow">Helstrom1976</a>; the record as which-path information held by an environment, from decoherence theory <a href="https://arxiv.org/abs/quant-ph/0105127" rel="nofollow">Zurek2003</a>; records copied redundantly into the environment, which make a pointer state objective <a href="https://arxiv.org/abs/0903.5082" rel="nofollow">Zurek2009</a>; the rates at which gas collisions and thermal photons record a sphere's position, which set the witness model's decoherence <a href="https://arxiv.org/abs/1110.4495" rel="nofollow">RomeroIsart2011</a>; the open-system model of the witness proposals with decoherence acting throughout, whose threshold and detectable log-negativity the witness experiment takes <a href="https://arxiv.org/abs/2012.06230" rel="nofollow">Rijavec2021</a>; the parallel layout's parameters and its witness under dephasing <a href="https://arxiv.org/abs/2101.08086" rel="nofollow">Tilly2021</a>; the witness values under dephasing the model reproduces, and a gas-collision rate at Bose et al.'s vacuum <a href="https://arxiv.org/abs/2110.14695" rel="nofollow">Schut2022</a>; the published form of Bose et al.'s witness under dephasing, and the rate below which their own witness detects entanglement <a href="https://arxiv.org/abs/2005.13922" rel="nofollow">Chevalier2020</a>; the screened layout, given by its entangling phase and sized to its decoherence <a href="https://arxiv.org/abs/2006.06931" rel="nofollow">vandeKamp2020</a>; the interference of large molecules whose coherence bounds decoherence from above, the lower side of the squeeze on classical-quantum gravity and an upper limit on the collapse rate <a href="https://doi.org/10.1038/ncomms1263" rel="nofollow">Gerlich2011</a>.</li>
+<li><em>Compares with:</em> the first torsion-balance test of semiclassical gravity, which neither finds nor excludes it <a href="https://arxiv.org/abs/2411.17817" rel="nofollow">Yan2025</a>; the pre- and post-selection measurement prescriptions of Schrödinger-Newton gravity, and their spectral signatures at the shifted frequency <a href="https://arxiv.org/abs/1612.06310" rel="nofollow">Helou2017</a>; measurement-conditioned semiclassical gravity, sourced by a continuous readout rather than by records <a href="https://arxiv.org/abs/2207.05966" rel="nofollow">Liu2023</a>; the feedback-conditioned form of measurement-conditioned gravity, whose broadband and delayed-measurement signatures are where to look next <a href="https://arxiv.org/abs/2503.11882" rel="nofollow">Miki2025</a>; gravity as a classical measurement channel, whose added noise keeps the masses unentangled <a href="https://arxiv.org/abs/1401.0946" rel="nofollow">Kafri2014</a>; semiclassical gravity sourced by what spontaneous localization makes local, the nearest form to sourcing by records <a href="https://arxiv.org/abs/1509.08705" rel="nofollow">TilloyDiosi2016</a>; classical-quantum gravity, which must trade decoherence against diffusion <a href="https://arxiv.org/abs/1811.03116" rel="nofollow">Oppenheim2023</a>; continuous spontaneous localization and its heating rate at Adler's parameters, the collapse rival <a href="https://arxiv.org/abs/1204.4325" rel="nofollow">Bassi2013</a>; the original spontaneous-localization model, which continuous spontaneous localization generalizes <a href="https://doi.org/10.1103/PhysRevD.34.470" rel="nofollow">GhirardiRiminiWeber1986</a>; Diósi's gravity-related collapse, one half of the Diósi-Penrose criterion <a href="https://doi.org/10.1103/PhysRevA.40.1165" rel="nofollow">Diosi1989</a>; Penrose's gravity-induced state reduction, the other half of the Diósi-Penrose criterion <a href="https://doi.org/10.1007/BF02105068" rel="nofollow">Penrose1996</a>; the argument that classical gravity coupled to quantum matter must break momentum conservation or the uncertainty principle, or signal faster than light, which the law answers by sourcing from the reduced state <a href="https://doi.org/10.1007/BF00715241" rel="nofollow">EppleyHannah1977</a>; the proposal to witness quantum gravity by entangling two masses, which the law predicts fails while their positions go unrecorded <a href="https://arxiv.org/abs/1707.06050" rel="nofollow">Bose2017</a>; the companion argument that gravitationally induced entanglement is evidence of quantum gravity <a href="https://arxiv.org/abs/1707.06036" rel="nofollow">MarlettoVedral2017</a>; the experiment in which a torsion balance followed source masses a registered decay placed, the law's test at its perfect-record end <a href="https://doi.org/10.1103/PhysRevLett.47.979" rel="nofollow">PageGeilker1981</a>; the trade-off between decoherence and spacetime diffusion, whose bounds constrain classical-quantum gravity and not this law <a href="https://arxiv.org/abs/2203.01982" rel="nofollow">OppenheimSparaciari2023</a>; the unconditional equation's two readings, signalling with a collapse postulate and a pointer pulled to its average position without one <a href="https://arxiv.org/abs/1407.4370" rel="nofollow">Bahrami2014</a>; the argument that Eppley and Hannah's thought experiment fails, as an argument and as a device <a href="https://arxiv.org/abs/gr-qc/0601127" rel="nofollow">Mattingly2006</a>; a classical field coupled to the local quantum state, which allows no superluminal signalling <a href="https://arxiv.org/abs/1807.08708" rel="nofollow">Kent2018</a>; the trace-free Einstein equations, in which the vacuum energy does not gravitate <a href="https://arxiv.org/abs/1008.1196" rel="nofollow">Ellis2011</a>; an effective cosmological term that records the violation of energy-momentum conservation, in unimodular gravity <a href="https://arxiv.org/abs/1604.04183" rel="nofollow">JossetPerezSudarsky2017</a>; an account of Page and Geilker's apparatus and result <a href="https://arxiv.org/abs/2205.09013" rel="nofollow">Huggett2022</a>.</li>
+</ul>
+<p dir="auto"><strong>Keywords:</strong></p>
+<ul dir="auto">
+<li><em>Gravitation:</em> semiclassical gravity; Schrödinger–Newton equation; gravitational self-interaction; source of gravity; gravitational decoherence.</li>
+<li><em>Quantum foundations:</em> decoherence; quantum measurement; records; no-signalling; reduced density matrix; collapse models.</li>
+<li><em>Experiment:</em> optomechanics; mechanical oscillator; quantum ground state; torsion balance; gravitationally induced entanglement.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">The result</h2><a id="user-content-the-result" class="anchor" aria-label="Permalink: The result" href="#the-result"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">A theorist can weigh a classical gravity that follows records: it adds no noise and passes no signal through a record once made, and pays instead in energy, in the source's local conservation and in an instant change at the other branch, while no experiment yet constrains it between its ends.</p>
+<p dir="auto">Each claim, its standing and the evidence that carries it are in <a href="CLAIMS.md">CLAIMS.md</a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">The equations in the code</h2><a id="user-content-the-equations-in-the-code" class="anchor" aria-label="Permalink: The equations in the code" href="#the-equations-in-the-code"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Equation</th>
+<th>Computed by</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eq:source</td>
+<td><a href="src/rcg/law.py#L20"><code>rcg.law.source</code></a></td>
+<td><code>test_source_is_each_rule_as_first_written</code></td>
+</tr>
+<tr>
+<td>eq:weights</td>
+<td><a href="src/rcg/law.py#L28"><code>rcg.law.weight</code></a></td>
+<td><code>test_weights_read_off_states</code></td>
+</tr>
+<tr>
+<td>eq:sequential</td>
+<td><a href="src/rcg/law.py#L50"><code>rcg.law.sequential_residual</code></a></td>
+<td><code>test_sequential_residual_is_conditioning_in_sequence</code></td>
+</tr>
+<tr>
+<td>eq:witness-phase</td>
+<td><a href="src/rcg/witness.py#L124"><code>rcg.witness.accumulated_phase</code></a></td>
+<td><code>test_phase_matches_bose_distances</code>; <code>test_reproduces_schut_and_tilly_witness_values</code></td>
+</tr>
+<tr>
+<td>eq:collisional-rate</td>
+<td><a href="src/rcg/witness.py#L186"><code>rcg.witness.collisional_rate</code></a></td>
+<td><code>test_collisional_rate_reproduces_rijavec_table_iii</code></td>
+</tr>
+<tr>
+<td>eq:witness-state</td>
+<td><a href="src/rcg/witness.py#L196"><code>rcg.witness.dephased_state</code></a></td>
+<td><code>test_state_solves_the_master_equation_with_decoherence_throughout</code>; <code>test_reproduces_schut_and_tilly_witness_values</code></td>
+</tr>
+<tr>
+<td>eq:witness-spectrum</td>
+<td><a href="src/rcg/witness.py#L208"><code>rcg.witness.partial_transpose_spectrum</code></a></td>
+<td><code>test_spectrum_matches_numerical_eigenvalues</code></td>
+</tr>
+<tr>
+<td>eq:witness-threshold</td>
+<td><a href="src/rcg/witness.py#L229"><code>rcg.witness.threshold_rate</code></a></td>
+<td><code>test_threshold_by_bisection_and_chevalier</code></td>
+</tr>
+<tr>
+<td>eq:witness-margin</td>
+<td><a href="src/rcg/witness.py#L238"><code>rcg.witness.margin_exponent</code></a></td>
+<td><code>test_margin_exponent_by_root_finding</code></td>
+</tr>
+<tr>
+<td>eq:law-rate</td>
+<td><a href="src/rcg/witness.py#L362"><code>rcg.witness.law_entangling_rate</code></a></td>
+<td><code>test_description_law_phase_is_quantized_times_one_minus_weight</code></td>
+</tr>
+<tr>
+<td>eq:law-threshold</td>
+<td><a href="src/rcg/witness.py#L381"><code>rcg.witness.law_may_entangle</code></a></td>
+<td><code>test_description_law_entangles_only_past_four_radians</code></td>
+</tr>
+<tr>
+<td>eq:channel-rate</td>
+<td><a href="src/rcg/witness.py#L395"><code>rcg.witness.classical_channel_rate</code></a></td>
+<td><code>test_classical_channel_never_entangles</code></td>
+</tr>
+<tr>
+<td>eq:eta-eff</td>
+<td><a href="src/rcg/models/gaussian.py#L83"><code>rcg.models.gaussian.overlap_from_purity</code></a></td>
+<td><code>test_overlap_from_purity</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What is not established</h2><a id="user-content-what-is-not-established" class="anchor" aria-label="Permalink: What is not established" href="#what-is-not-established"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The limits are stated once, in the paper's Limits section (<a href="paper/draft/paper.tex">paper/draft/paper.tex</a>).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Reproduce</h2><a id="user-content-reproduce" class="anchor" aria-label="Permalink: Reproduce" href="#reproduce"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="pip install -e &quot;.[dev]&quot;
+make all"><pre class="notranslate"><code>pip install -e ".[dev]"
+make all
+</code></pre></div>
+<p dir="auto"><code>make all</code> reruns every experiment, regenerates every number, table and document from <code>results/</code>, and runs the checks. <code>make check</code> runs the checks alone, and <code>make reproduce</code> reruns the experiments and compares them with the stored results without writing anything.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Code under the MIT license (<a href="LICENSE">LICENSE</a>).</p>
+</article></div>

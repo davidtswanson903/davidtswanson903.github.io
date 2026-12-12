@@ -7,6 +7,11 @@
 #                the paper's PDF taken from it. Then the paper repository's release tag, read from the local clone
 #                that local.yaml names (git, nothing written there): its commit, and the abstract's source file
 #                with its blob id where papers.yaml names one. NAME=<name> fetches one paper only
+#   make fetch-code
+#                network: the account's public repositories from GitHub's public REST API (api.github.com only,
+#                no token), into records/code/: the list, and for each repository its JSON, releases and tags, and
+#                at its release tag the commit, the tree and the README as GitHub renders it. NAME=<repo> fetches
+#                one repository only, keeping the stored list
 #   make scholar-copy NAME=<name>
 #                a paper's Scholar copy, offline, from the cached zip: the paper's source rebuilt with TeX as
 #                released, then with the flag file scholar/<name>/scholar.tex, into records/<name>/scholar/. Needs
@@ -20,7 +25,7 @@
 PY := $(if $(wildcard .venv/Scripts/python.exe),.venv/Scripts/python.exe,.venv/bin/python)
 PORT ?= 8000
 
-.PHONY: env lock fetch scholar-copy build check serve
+.PHONY: env lock fetch fetch-code scholar-copy build check serve
 
 env:
 	uv venv --python 3.14 .venv
@@ -31,6 +36,9 @@ lock:
 
 fetch:
 	$(PY) -I -X utf8 tools/fetch.py $(NAME)
+
+fetch-code:
+	$(PY) -I -X utf8 tools/fetchcode.py $(NAME)
 
 scholar-copy:
 	$(PY) -I -X utf8 tools/scholarcopy.py $(NAME)
