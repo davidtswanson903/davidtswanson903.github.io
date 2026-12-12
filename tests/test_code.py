@@ -87,6 +87,19 @@ def test_readme_links_and_images():
             link(bad)
 
 
+def test_readme_math():
+    """GitHub's math-renderer is carried as code holding its text as stored, the TeX source with its delimiters,
+    every attribute dropped; a formula holding an element the page does not carry still stops the build."""
+    link = repos.resolver("https://github.com/o/r", "v1.0.0", "README.md", {"README.md": "blob"})
+    math = '<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="1">{}</math-renderer>'
+    page = repos.reduce_readme('<div id="readme" class="md" data-path="README.md"><p dir="auto">so '
+                               + math.format("$a &lt; b^{2}$") + ", and</p></div>", link)
+    assert page == "<p>so <code>$a &lt; b^{2}$</code>, and</p>"
+    with pytest.raises(ValueError, match="<span> is not carried"):
+        repos.reduce_readme('<div id="readme" class="md" data-path="README.md"><p>'
+                            + math.format("<span>$a$</span>") + "</p></div>", link)
+
+
 def test_fetch_refuses_other_addresses():
     """make fetch-code reads https://api.github.com/ only: a path that would leave it is refused before any
     request."""

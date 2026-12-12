@@ -47,6 +47,10 @@ HEADINGS = {"h1": "h2", "h2": "h3", "h3": "h4", "h4": "h5"}
 # attribute); article: the rendered body's container; markdown-accessiblity-table (GitHub's spelling): a table's
 # wrapper for screen readers.
 UNWRAP = {"div", "article", "markdown-accessiblity-table"}
+# GitHub's elements the page carries as another whitelisted element, holding what they hold. math-renderer: a
+# formula, which GitHub's page typesets by script from the TeX source it holds as text ($...$, with its delimiters);
+# the page carries that text as it is stored, in code, and runs no script and shows no image.
+RENAME = {"math-renderer": "code"}
 # A heading's anchor: a link to the heading itself whose only content is an svg icon (and its paths); dropped whole.
 ANCHOR_CONTENT = {"svg", "path"}
 VOID = {"br", "hr", "img"}
@@ -178,9 +182,9 @@ def archive_record(name: str, settings: dict, records: Path = common.RECORDS) ->
 # ---------------------------------------------------------------------------------------------------- the README
 class _Readme(HTMLParser):
     """GitHub's rendered README reduced to KEEP: wrappers unwrapped, heading anchors dropped, headings one level
-    down, every attribute dropped but an a's href, which `link` makes absolute; an image becomes its alt text, in the
-    link it sits in or in a link of its own to the file. Any other element, an event handler, or a link the page
-    cannot carry stops the build."""
+    down, a formula carried as code (RENAME), every attribute dropped but an a's href, which `link` makes absolute;
+    an image becomes its alt text, in the link it sits in or in a link of its own to the file. Any other element, an
+    event handler, or a link the page cannot carry stops the build."""
 
     def __init__(self, link) -> None:  # noqa: ANN001
         super().__init__(convert_charrefs=True)
@@ -209,12 +213,12 @@ class _Readme(HTMLParser):
         if tag in UNWRAP or (tag == "a" and "href" not in a):
             self.stack.append((tag, ""))
             return
-        if tag not in KEEP:
+        if tag not in KEEP and tag not in RENAME:
             raise ValueError(f"the README's markup <{tag}> is not carried")
         if tag in VOID:
             self.out.append(f"<{tag}>")
             return
-        name = HEADINGS.get(tag, tag)
+        name = RENAME.get(tag) or HEADINGS.get(tag, tag)
         if tag == "a":
             self.out.append(f'<a href="{escape(self.link(a["href"]))}">')
         else:
