@@ -98,12 +98,44 @@ row 2); "Swanson" is David T. Swanson.
    - `sitemap.xml` lists the four pages with the five it listed before.
 3. **Swanson, optionally.** In Search Console, resubmit `sitemap.xml`. Google rereads it on its own, so this only
    hastens it.
-4. **Swanson, optionally.** credit-not-integrity and a-shortage-called-a-standard have no GitHub About description,
-   so their pages have no lead and no meta description. A description set on GitHub joins at the next rebuild
-   (below).
+4. **Swanson, optionally.** credit-not-integrity and a-shortage-called-a-standard had no GitHub About description,
+   so their pages had no lead and no meta description. A description set on GitHub joins at the next rebuild
+   (below). Done: both were set at Swanson's word on 11 December 2026 and joined in operation 5 (DECISIONS row 50).
 
 **Later, at each rebuild.** When a public repository gains a release tag (cut-structure, when its v1.0.3 is pushed),
 a new public repository appears, or a description or release changes: `make fetch-code`, `make build`,
 `make check`, and commit; the managing session pushes. Where papers.yaml ties the repository to an archive record,
 that record must hold the repository's zip at the new ref, or `make fetch` and `make build` stop until papers.yaml
 names the record that does.
+
+## Operation 5
+
+1. **Managing session, after verifying operation 5.** Push `main`. The workflow runs `make check` on the pushed
+   tree and, if it passes, deploys the committed `site/`. Nothing in any other repository, on Zenodo or on GitHub
+   but this repository changes.
+2. **Managing session.** Open the home page, `robots.txt` and the five repositories' pages:
+   - https://davidtswanson903.github.io/code/a-shortage-called-a-standard/
+   - https://davidtswanson903.github.io/code/credit-not-integrity/
+   - https://davidtswanson903.github.io/code/failure-that-did-not-happen-companion/
+   - https://davidtswanson903.github.io/code/nested-flow-equations-deposit/
+   - https://davidtswanson903.github.io/code/record-conditioned-gravity/
+
+   Check:
+   - each equals the committed file byte for byte, and so does `sitemap.xml`;
+   - the publications page's first entry is "The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations
+     derived from the nested-flow equations", Preprint, 2026-12-11, and its link opens
+     https://davidtswanson903.github.io/nested-flow-equations-deposit/paper/, the paper's page on its own site;
+   - `robots.txt` names https://davidtswanson903.github.io/sitemap.xml and then
+     https://davidtswanson903.github.io/nested-flow-equations-deposit/sitemap.xml;
+   - the Code section lists the five, credit-not-integrity and a-shortage-called-a-standard with their
+     descriptions, which are also their pages' leads;
+   - nested-flow-equations-deposit's page shows tag v0.1.0, the DOI 10.5281/zenodo.25112507, its paper under Papers
+     linking that page, and its README's formulas as their TeX source;
+   - https://davidtswanson903.github.io/papers/nested-flow-equations-deposit/ gives the 404 page.
+3. **Swanson.** Nothing new. Submitting the paper's own site's sitemap in Search Console is a step of that
+   repository's own release checklist.
+
+**Later.** When a paper's own site changes its page or sitemap, or another paper gets a site of its own: papers.yaml's
+`own_sites` names it, then `make fetch NAME=<name>`, `make build`, `make check`, and commit; the managing session
+pushes. The page's canonical link, `citation_doi` and `citation_title` must tie to the record and the sitemap must list
+the page, or `make fetch` and `make build` stop.

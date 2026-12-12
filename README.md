@@ -2,21 +2,23 @@
 
 The site of David T. Swanson's papers, served by GitHub Pages at https://davidtswanson903.github.io/. It has a
 publications page and one page per paper, with the paper's abstract, its full citation metadata and its PDF beside
-it, so that Google Scholar can index the paper. It also has one page per public repository, with its README and
-every file at its release tag linked, so that Google's web search can index them.
+it, so that Google Scholar can index the paper. A paper whose page lives on a site of its own, a repository's Pages
+site under this one's address, is linked from the publications page instead, with that site's sitemap named in
+`robots.txt`. It also has one page per public repository, with its README and every file at its release tag linked,
+so that Google's web search can index them.
 
 Every field a page shows or carries comes from a published source: the paper's Zenodo records, the paper's public
 repository at its release tag, and the deposited PDF; for a repository's page, its GitHub records at its release tag
-and its archive's Zenodo record. The site's own words are its headings and labels, and the one sentence a Scholar
-copy's page adds.
+and its archive's Zenodo record; for a paper on its own site, its Zenodo record, tied to the page and sitemap that
+site serves. The site's own words are its headings and labels, and the one sentence a Scholar copy's page adds.
 
 ## Build and check
 
 ```
 make env      # once: the environment from uv.lock (Python 3.14, PyYAML, pytest)
 make fetch-code   # network: the public repositories' GitHub records into records/code/ (NAME=<repo>: one)
-make fetch    # network: the Zenodo records and PDFs, and the release tags, into records/ (NAME=<name>: one paper
-              #   or code section entry)
+make fetch    # network: the Zenodo records and PDFs, the release tags, and a paper's own site's page and sitemap,
+              #   into records/ (NAME=<name>: one paper, code section entry or paper on its own site)
 make scholar-copy NAME=<name>   # offline: a paper's Scholar copy, built with TeX from the zip make fetch kept
 make build    # offline: site/ from papers.yaml and records/
 make check    # offline: every rule below, with a planted fault for each check
@@ -37,6 +39,9 @@ clones:
 `make fetch-code` reads GitHub's public REST API, https://api.github.com/ only, with no token; the unauthenticated
 limit is 60 requests an hour, and a full fetch takes about six a repository. It reads what remains first and stops
 before starting what it could not finish. Run it before `make fetch`, whose archive check reads the refs it stores.
+`make fetch` reads Zenodo's public API, https://zenodo.org/api/records/, and, for a paper on its own site, that
+site's page and sitemap from this site's own host only (https://davidtswanson903.github.io/), with a GET and no
+redirect followed.
 
 On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then deploys the committed `site/`.
 
@@ -75,13 +80,18 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
     highest version tag, with the date of its commit; links to the repository's tree at the ref and to its
     archive's DOI, where papers.yaml ties a Zenodo record to it that holds the repository's zip at the ref; its
     topics and licence;
-  - under Papers, each paper of the site whose repository it is, with that paper's related works;
+  - under Papers, each paper of the site whose repository it is, with that paper's related works, and the paper
+    whose page lives on the repository's own site, linking that page;
   - the README as GitHub renders it at the ref, reduced to a whitelist of elements, with no attribute but a link's
-    address: its headings one level down, relative links made the files' GitHub addresses at the ref, and images
-    made links with their alt text, never shown;
+    address: its headings one level down, relative links made the files' GitHub addresses at the ref, images made
+    links with their alt text, never shown, and formulas carried as code holding their TeX source;
   - every file at the ref, linked at its GitHub address there, grouped by top folder and sorted.
-- **Its head:** a canonical link, a description, Open Graph tags and a schema.org `SoftwareSourceCode` in JSON-LD;
-  no `citation_*` tag, since the page is not a paper.
+- **Its head:** a canonical link, a description, Open Graph tags and a schema.org `SoftwareSourceCode` in JSON-LD,
+  whose `subjectOf` gives its papers; no `citation_*` tag, since the page is not a paper.
+- **A paper on its own site:** the publications page lists it by its record's title, type and date, among the
+  others in their order, linking its page on its own site by its address; `robots.txt` names that site's sitemap
+  after this site's; its repository's page lists it. This site makes no page, PDF, citation or Dublin Core tag for
+  it, and its sitemap lists none of that site's pages.
 - **Around them:** the publications page, with a Code section listing the repositories' pages, `sitemap.xml`,
   `robots.txt`, `style.css`, `.nojekyll` and a 404 page. Each paper page links its repository's page. There is no
   script, no outside font or stylesheet, and no tracking.
@@ -125,11 +135,21 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
     address at the ref; and its words are the stored README's, word for word;
   - the file list is the tree's files at the ref, one link each;
   - a DOI shown has passed the archive check: its record is published and holds the repository's zip at the ref;
+  - under Papers and in `subjectOf`, its papers, a paper on the repository's own site by its page's address there;
   - the home page links every repository's page, and each paper page its repository's.
+- **A paper on its own site:**
+  - its site is its repository's under this site's address, and its stored record is the one `papers.yaml` names;
+  - the stored page's canonical link is its address, its `citation_doi` the record's DOI and its `citation_title`
+    the record's title, case-folded, and the stored sitemap lists the page; otherwise `make fetch` and `make build`
+    stop as well;
+  - this site has no `papers/<name>/`, no PDF of it, nothing where its own site is served and no tag naming it.
 - **The site:**
-  - every internal link resolves;
+  - every internal link resolves, a link to a paper's own site leaving the site;
+  - the publications page lists every paper, newest first, then by title, each with its record's title, type and
+    date;
   - the sitemap lists every page, with no date but a record's or a repository's ref's;
-  - `robots.txt` lets Googlebot in and names the sitemap;
+  - `robots.txt` lets Googlebot in and names the sitemaps: this site's, then each paper's own site's in name order,
+    and no other;
   - there is no script;
   - `site/` is what the build writes now, and two builds give the same bytes.
 - **The sources:**
@@ -147,8 +167,10 @@ Each check is shown to fail on a planted fault and to pass restored.
 
 - `papers.yaml`: each paper's public name, its Zenodo records by DOI, its deposited file (and the member of a zip),
   its PDF's route and title ratio, its public repository and release tag, its own licence where the deposit's is
-  another, and where its abstract comes from (with the source file, where one is read); and in `code`, the archive
-  record of a public repository that no paper's records name.
+  another, and where its abstract comes from (with the source file, where one is read); in `code`, the archive
+  record of a public repository that no paper's records name; and in `own_sites`, each paper whose page lives on a
+  site of its own: its repository's name, its Zenodo record, its site's address and the paths of its page and its
+  sitemap there.
 - `records/code/`: what `make fetch-code` stored, byte for byte as GitHub's API served it: `repos.json`, the
   account's public repositories; and for each, in `<repo>/`, its JSON, releases and tags, and at its ref the commit,
   the tree and the README (`readme.html`); with `archive.json` and `archive.rdm.json`, the record a `code` entry
@@ -163,6 +185,9 @@ Each check is shown to fail on a planted fault and to pass restored.
   - `scholar/`, on the `scholar-copy` route: the copy `make scholar-copy` built, and `copy.json`, with the zip, the
     flag file's sha256, the commands, the TeX engine, the creation date used, whether the plain rebuild gave the
     deposited bytes, and the copy's md5.
+- `records/own_sites/<name>/`: what `make fetch` stored for a paper on its own site: its record, in its default and
+  InvenioRDM JSON (`paper.json`, `paper.rdm.json`), and the paper page and the sitemap as its site served them
+  (`page.html`, `sitemap.xml`).
 - `scholar/<name>/scholar.tex`: a Scholar copy's flag file, the only file of the copy's source not in the release.
 - `cache/` (ignored): the zips `make fetch` kept for `make scholar-copy`.
 - `tools/`:
