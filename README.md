@@ -152,7 +152,8 @@ Each check is shown to fail on a planted fault and to pass restored.
 - `records/code/`: what `make fetch-code` stored, byte for byte as GitHub's API served it: `repos.json`, the
   account's public repositories; and for each, in `<repo>/`, its JSON, releases and tags, and at its ref the commit,
   the tree and the README (`readme.html`); with `archive.json` and `archive.rdm.json`, the record a `code` entry
-  names, as `make fetch` stored it.
+  names, as `make fetch` stored it. The commit alone is changed: its author's and committer's emails are null, and
+  `make check` finds no email address in the records or the site but GitHub's own.
 - `records/<name>/`: what `make fetch` stored:
   - each record as Zenodo served it, in its default and InvenioRDM JSON;
   - the deposited PDF, and for a zip member `member.json`: the zip's key and md5, and the member's path, size,

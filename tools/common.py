@@ -139,8 +139,8 @@ def site_repository(base: str) -> str:
 @dataclass(frozen=True)
 class StoredCode:
     """Where make fetch-code keeps a public repository's GitHub records, records/code/<repo>/, each byte for byte
-    as GitHub's API served it; and where make fetch keeps the Zenodo record that papers.yaml's code section names as
-    its archive."""
+    as GitHub's API served it but the commit, whose two emails are null; and where make fetch keeps the Zenodo record
+    that papers.yaml's code section names as its archive."""
 
     folder: Path
     name: str
@@ -168,7 +168,7 @@ class StoredCode:
 
     @property
     def commit(self) -> Path:
-        """The ref's commit (git/commits), for its date and its tree."""
+        """The ref's commit (git/commits), for its date and its tree; its author's and committer's emails null."""
         return self.folder / "commit.json"
 
     @property

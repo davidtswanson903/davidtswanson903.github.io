@@ -95,6 +95,20 @@ def test_fetch_refuses_other_addresses():
             fetchcode.Client().get(path)
 
 
+def test_no_email_stored():
+    """No stored record and no built file holds an email address but GitHub's own, and each stored commit's two
+    emails are null."""
+    assert repocheck.email_problems(common.RECORDS, common.SITE) == []
+
+
+def test_redact_nulls_the_emails_only():
+    """make fetch-code's redaction of a commit as served: its two emails become null, and every other byte stays."""
+    who = {"name": "N", "email": "someone@example.org", "date": "2026-01-01T00:00:00Z"}
+    served = json.dumps({"sha": "0" * 40, "author": who, "committer": who, "message": "café/\"x\""},
+                        ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    assert fetchcode.redact(served) == served.replace(b'"someone@example.org"', b"null")
+
+
 # --------------------------------------------------------------------------------------------- planted faults
 def _page(site, name):
     return site / "code" / name / "index.html"
@@ -250,3 +264,19 @@ def test_plant_links_elsewhere(site_copy):
         assert has(repocheck.paper_link_problems(site_copy, SETTINGS), f"{paper}: its page links")
     assert repocheck.home_problems(site_copy, SETTINGS) == []
     assert repocheck.paper_link_problems(site_copy, SETTINGS) == []
+
+
+def test_plant_email(records_copy, site_copy):
+    """An address in a stored commit, and one on a page, each fail the check, which never prints the address; each
+    passes restored."""
+    name = NAMES[0]
+    commit = common.StoredCode.of(name, records_copy).commit
+    check = lambda: repocheck.email_problems(records_copy, site_copy)  # noqa: E731
+    assert check() == []
+    with planted(commit, '"email":null', '"email":"someone@example.org"'):
+        assert has(check(), "holds 1 email address not GitHub's"), check()
+        assert has(check(), "the author's email is not null"), check()
+        assert not has(check(), "someone@example.org")
+    with planted(_page(site_copy, name), '<div id="readme">\n', '<div id="readme">\n<p>someone@example.org</p>'):
+        assert has(check(), f"site/code/{name}/index.html holds 1 email address"), check()
+    assert check() == []

@@ -181,6 +181,30 @@ def unknown_code_entries(settings: dict, records: Path = common.RECORDS) -> list
             for e in settings.get("code") or [] if e["name"] not in names]
 
 
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+GITHUB_ADDRESS = re.compile(r"git@github\.com|noreply@github\.com|[A-Za-z0-9._%+-]+@users\.noreply\.github\.com")
+
+
+def email_problems(records: Path = common.RECORDS, site: Path = common.SITE) -> list[str]:
+    """No stored record and no built file, PDFs aside, holds an email address but GitHub's own (the clone address
+    git@github.com and its noreply addresses), and every stored commit's author's and committer's emails are null.
+    A problem names the file and the count, never the address."""
+    out = []
+    for folder in (records, site):
+        for path in sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix != ".pdf"):
+            text = path.read_bytes().decode("utf-8", errors="replace")
+            found = [m for m in EMAIL.findall(text) if not GITHUB_ADDRESS.fullmatch(m)]
+            if found:
+                out.append(f"{folder.name}/{path.relative_to(folder).as_posix()} holds {len(found)} email "
+                           f"address{'es' if len(found) > 1 else ''} not GitHub's")
+    for path in sorted((records / "code").glob("*/commit.json")):
+        commit = common.load_json(path)
+        for who in ("author", "committer"):
+            if commit[who].get("email", "") is not None:
+                out.append(f"records/{path.relative_to(records).as_posix()}: the {who}'s email is not null")
+    return out
+
+
 # --------------------------------------------------------------------------------------------- reading a page
 class CodePage(HTMLParser):
     """What the checks read from a repository's page: its head, its lines by class, its README's elements, words

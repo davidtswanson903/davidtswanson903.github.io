@@ -2,7 +2,8 @@
 
 It reads https://api.github.com/ only, with no token and the site's generic user agent, and sends nothing else; any
 other address, and any redirect, is refused. The account is the one whose user site papers.yaml's base is. Each
-response is stored byte for byte as served:
+response is stored byte for byte as served, but for the ref's commit, whose author's and committer's emails are stored
+as null (redact; the site reads the commit's sha, date and tree only):
 
 - records/code/repos.json: GET /users/<account>/repos?type=owner&per_page=100, the account's public repositories;
 - for each but the site's own, records/code/<repo>/: the repository (GET /repos/<account>/<repo>), its releases and
@@ -101,6 +102,15 @@ def _list(body: bytes, what: str) -> list:
     return items
 
 
+def redact(body: bytes) -> bytes:
+    """A commit as GitHub's API served it, with its author's and committer's emails set to null, so that no stored
+    record holds anyone's address; written compact, in UTF-8 and in the served key order, as GitHub serves it."""
+    commit = json.loads(body.decode("utf-8"))
+    for who in ("author", "committer"):
+        commit[who]["email"] = None
+    return json.dumps(commit, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 def fetch_repository(client: Client, account: str, name: str) -> dict[Path, bytes]:
     """Every stored file of one repository, by path, read but not yet written."""
     stored = common.StoredCode.of(name)
@@ -122,7 +132,7 @@ def fetch_repository(client: Client, account: str, name: str) -> dict[Path, byte
     if len(found) != 1:
         raise SystemExit(f"{name}: the {kind} {tag} is not one of its tags")
     sha = found[0]["commit"]["sha"]
-    out[stored.commit] = client.get(f"{base}/git/commits/{sha}")
+    out[stored.commit] = redact(client.get(f"{base}/git/commits/{sha}"))
     commit = json.loads(out[stored.commit].decode("utf-8"))
     if commit["sha"] != sha:
         raise SystemExit(f"{name}: the commit served is not {sha}")
