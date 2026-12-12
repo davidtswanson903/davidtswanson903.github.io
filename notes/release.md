@@ -78,3 +78,32 @@ row 2); "Swanson" is David T. Swanson.
    the same address. If any is missing, read the inclusion page's troubleshooting and write to
    scholar-support@google.com with the page's address; the last resort is adding the paper to the Scholar profile
    by hand.
+
+## Operation 4
+
+1. **Managing session, after verifying operation 4.** Push `main`. The workflow runs `make check` on the pushed
+   tree and, if it passes, deploys the committed `site/`. Nothing in the paper repositories, on Zenodo or on GitHub
+   but this repository changes.
+2. **Managing session.** Open the home page and the four repositories' pages:
+   - https://davidtswanson903.github.io/code/a-shortage-called-a-standard/
+   - https://davidtswanson903.github.io/code/credit-not-integrity/
+   - https://davidtswanson903.github.io/code/failure-that-did-not-happen-companion/
+   - https://davidtswanson903.github.io/code/record-conditioned-gravity/
+
+   Check:
+   - the home page's Code section lists the four, in name order, after Publications;
+   - each page equals the committed file byte for byte, and its README, its file list and a few of its links to
+     GitHub open at the ref;
+   - each of the three paper pages with a repository links its repository's page under Repository;
+   - `sitemap.xml` lists the four pages with the five it listed before.
+3. **Swanson, optionally.** In Search Console, resubmit `sitemap.xml`. Google rereads it on its own, so this only
+   hastens it.
+4. **Swanson, optionally.** credit-not-integrity and a-shortage-called-a-standard have no GitHub About description,
+   so their pages have no lead and no meta description. A description set on GitHub joins at the next rebuild
+   (below).
+
+**Later, at each rebuild.** When a public repository gains a release tag (cut-structure, when its v1.0.3 is pushed),
+a new public repository appears, or a description or release changes: `make fetch-code`, `make build`,
+`make check`, and commit; the managing session pushes. Where papers.yaml ties the repository to an archive record,
+that record must hold the repository's zip at the new ref, or `make fetch` and `make build` stop until papers.yaml
+names the record that does.

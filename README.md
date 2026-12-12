@@ -2,17 +2,21 @@
 
 The site of David T. Swanson's papers, served by GitHub Pages at https://davidtswanson903.github.io/. It has a
 publications page and one page per paper, with the paper's abstract, its full citation metadata and its PDF beside
-it, so that Google Scholar can index the paper.
+it, so that Google Scholar can index the paper. It also has one page per public repository, with its README and
+every file at its release tag linked, so that Google's web search can index them.
 
 Every field a page shows or carries comes from a published source: the paper's Zenodo records, the paper's public
-repository at its release tag, and the deposited PDF. The site's own words are its headings and labels, and the
-one sentence a Scholar copy's page adds.
+repository at its release tag, and the deposited PDF; for a repository's page, its GitHub records at its release tag
+and its archive's Zenodo record. The site's own words are its headings and labels, and the one sentence a Scholar
+copy's page adds.
 
 ## Build and check
 
 ```
 make env      # once: the environment from uv.lock (Python 3.14, PyYAML, pytest)
-make fetch    # network: the Zenodo records and PDFs, and the release tags, into records/ (NAME=<name>: one paper)
+make fetch-code   # network: the public repositories' GitHub records into records/code/ (NAME=<repo>: one)
+make fetch    # network: the Zenodo records and PDFs, and the release tags, into records/ (NAME=<name>: one paper
+              #   or code section entry)
 make scholar-copy NAME=<name>   # offline: a paper's Scholar copy, built with TeX from the zip make fetch kept
 make build    # offline: site/ from papers.yaml and records/
 make check    # offline: every rule below, with a planted fault for each check
@@ -30,6 +34,10 @@ clones:
 
 `make scholar-copy` needs TeX (`pdflatex` and `latexmk`) as well; it is never part of `make check` or the workflow.
 
+`make fetch-code` reads GitHub's public REST API, https://api.github.com/ only, with no token; the unauthenticated
+limit is 60 requests an hour, and a full fetch takes about six a repository. It reads what remains first and stops
+before starting what it could not finish. Run it before `make fetch`, whose archive check reads the refs it stores.
+
 On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then deploys the committed `site/`.
 
 ## What a page carries
@@ -44,8 +52,8 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
     the PDF prints;
   - related works: each other paper of the site that the record relates the paper to, by that paper's DOI or
     concept DOI, with the relation ("Supplemented by", "Supplement to"), a link to its page and the DOI;
-  - the repository, where the paper has one, with its DOI, its GitHub address and its licence; for a paper inside
-    a software deposit, the deposit itself;
+  - the repository, where the paper has one, with its DOI, its GitHub address, its licence and its page on this
+    site; for a paper inside a software deposit, the deposit itself;
   - the paper's licence: its record's, or, where the record is a deposit under another licence, the paper's own,
     which the record's notes state.
 - **Its head:**
@@ -61,8 +69,22 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
   released, with the deposited PDF's creation date, and stops unless the rebuild has the deposited PDF's words; then
   it builds the source again under the flag file `scholar/<name>/scholar.tex`, which sets the title larger and
   changes nothing else.
-- **Around them:** the publications page, `sitemap.xml`, `robots.txt`, `style.css`, `.nojekyll` and a 404 page.
-  There is no script, no outside font or stylesheet, and no tracking.
+- **A repository's page**, `code/<repo>/`, for each of the account's public repositories with a release tag but the
+  site's own:
+  - the repository's name; its GitHub description, where it has one; the ref, the latest release's tag or else the
+    highest version tag, with the date of its commit; links to the repository's tree at the ref and to its
+    archive's DOI, where papers.yaml ties a Zenodo record to it that holds the repository's zip at the ref; its
+    topics and licence;
+  - under Papers, each paper of the site whose repository it is, with that paper's related works;
+  - the README as GitHub renders it at the ref, reduced to a whitelist of elements, with no attribute but a link's
+    address: its headings one level down, relative links made the files' GitHub addresses at the ref, and images
+    made links with their alt text, never shown;
+  - every file at the ref, linked at its GitHub address there, grouped by top folder and sorted.
+- **Its head:** a canonical link, a description, Open Graph tags and a schema.org `SoftwareSourceCode` in JSON-LD;
+  no `citation_*` tag, since the page is not a paper.
+- **Around them:** the publications page, with a Code section listing the repositories' pages, `sitemap.xml`,
+  `robots.txt`, `style.css`, `.nojekyll` and a 404 page. Each paper page links its repository's page. There is no
+  script, no outside font or stylesheet, and no tracking.
 
 ## What `make check` holds
 
@@ -93,9 +115,20 @@ On a push to `main`, `.github/workflows/pages.yml` runs `make check` and then de
   - the related works are the record's relations to the site's other papers, in its order, and a relation to one
     of them that no page shows is refused;
   - there is no `noindex`.
+- **A repository's page:**
+  - every public repository of the stored list but the site's own has a page, or the rule gives the reason it has
+    none ("no release tag"), and no page is for anything else;
+  - each field equals the stored records, the page has one h1 and no `citation_*` tag, and the JSON-LD's properties
+    equal their sources;
+  - the README holds only the whitelist, with no script, style, image, frame, svg, event handler or outside
+    resource; every link is absolute and leads where the stored README's link leads, a relative one to its GitHub
+    address at the ref; and its words are the stored README's, word for word;
+  - the file list is the tree's files at the ref, one link each;
+  - a DOI shown has passed the archive check: its record is published and holds the repository's zip at the ref;
+  - the home page links every repository's page, and each paper page its repository's.
 - **The site:**
   - every internal link resolves;
-  - the sitemap lists every page, with no date but a record's;
+  - the sitemap lists every page, with no date but a record's or a repository's ref's;
   - `robots.txt` lets Googlebot in and names the sitemap;
   - there is no script;
   - `site/` is what the build writes now, and two builds give the same bytes.
@@ -114,7 +147,12 @@ Each check is shown to fail on a planted fault and to pass restored.
 
 - `papers.yaml`: each paper's public name, its Zenodo records by DOI, its deposited file (and the member of a zip),
   its PDF's route and title ratio, its public repository and release tag, its own licence where the deposit's is
-  another, and where its abstract comes from (with the source file, where one is read).
+  another, and where its abstract comes from (with the source file, where one is read); and in `code`, the archive
+  record of a public repository that no paper's records name.
+- `records/code/`: what `make fetch-code` stored, byte for byte as GitHub's API served it: `repos.json`, the
+  account's public repositories; and for each, in `<repo>/`, its JSON, releases and tags, and at its ref the commit,
+  the tree and the README (`readme.html`); with `archive.json` and `archive.rdm.json`, the record a `code` entry
+  names, as `make fetch` stored it.
 - `records/<name>/`: what `make fetch` stored:
   - each record as Zenodo served it, in its default and InvenioRDM JSON;
   - the deposited PDF, and for a zip member `member.json`: the zip's key and md5, and the member's path, size,
@@ -127,9 +165,9 @@ Each check is shown to fail on a planted fault and to pass restored.
 - `scholar/<name>/scholar.tex`: a Scholar copy's flag file, the only file of the copy's source not in the release.
 - `cache/` (ignored): the zips `make fetch` kept for `make scholar-copy`.
 - `tools/`:
-  - `fetch.py`, `scholarcopy.py` and `build.py`;
-  - `sources.py`, the build's reading of the records;
-  - `pdfcheck.py` and `sitecheck.py`, the checks.
+  - `fetch.py`, `fetchcode.py`, `scholarcopy.py` and `build.py`;
+  - `sources.py` and `repos.py`, the build's reading of the records;
+  - `pdfcheck.py`, `sitecheck.py` and `repocheck.py`, the checks.
 - `tests/`: `make check`.
 - `site/`: the built site, committed; Pages serves it.
 - `plans/`, `DECISIONS.md`, `ROADMAP.md`, `notes/`: how the site is run.
@@ -137,4 +175,5 @@ Each check is shown to fail on a planted fault and to pass restored.
 ## Licences
 
 The code is under the MIT licence (`LICENSE`). Each paper's text and PDF keep the licence their Zenodo record gives,
-which the paper's page states.
+which the paper's page states. A repository's README, on its page, keeps the repository's licence, which the page
+states.
