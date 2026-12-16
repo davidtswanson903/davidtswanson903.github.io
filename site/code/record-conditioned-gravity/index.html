@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>record-conditioned-gravity</title>
+<link rel="canonical" href="https://davidtswanson903.github.io/code/record-conditioned-gravity/">
+<meta name="description" content="Semiclassical gravity whose source follows every record of a system&#x27;s position, read or not, through its reduced state alone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="record-conditioned-gravity">
+<meta property="og:description" content="Semiclassical gravity whose source follows every record of a system&#x27;s position, read or not, through its reduced state alone.">
+<meta property="og:url" content="https://davidtswanson903.github.io/code/record-conditioned-gravity/">
+<meta property="og:site_name" content="David T. Swanson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://davidtswanson903.github.io/code/record-conditioned-gravity/",
+  "url": "https://davidtswanson903.github.io/code/record-conditioned-gravity/",
+  "name": "record-conditioned-gravity",
+  "description": "Semiclassical gravity whose source follows every record of a system's position, read or not, through its reduced state alone. It adds no noise and passes no signal through a record once made, and pays in energy. Unrecorded masses never entangle, and a recorded oscillator's one line moves only below occupation one half. Paper, code, Lean proofs.",
+  "codeRepository": "https://github.com/davidtswanson903/record-conditioned-gravity",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "version": "v1.0.0",
+  "dateModified": "2026-10-15",
+  "keywords": [
+    "decoherence",
+    "gravity-mediated-entanglement",
+    "lean4",
+    "optomechanics",
+    "quantum-foundations",
+    "schrodinger-newton",
+    "semiclassical-gravity"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "David T. Swanson",
+      "givenName": "David T.",
+      "familyName": "Swanson",
+      "identifier": "https://orcid.org/0009-0003-0580-6476",
+      "sameAs": "https://orcid.org/0009-0003-0580-6476"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.23405200",
+    "url": "https://doi.org/10.5281/zenodo.23405200"
+  }
+}
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/">David T. Swanson</a></header>
+<main>
+<article>
+<h1>record-conditioned-gravity</h1>
+<p class="lead">Semiclassical gravity whose source follows every record of a system's position, read or not, through its reduced state alone. It adds no noise and passes no signal through a record once made, and pays in energy. Unrecorded masses never entangle, and a recorded oscillator's one line moves only below occupation one half. Paper, code, Lean proofs.</p>
+<p class="meta">Release v1.0.0, committed 2026-10-15</p>
+<p class="links"><a href="https://github.com/davidtswanson903/record-conditioned-gravity/tree/v1.0.0">GitHub at v1.0.0</a> · DOI <a href="https://doi.org/10.5281/zenodo.23405200">10.5281/zenodo.23405200</a></p>
+<p class="topics">Topics decoherence; gravity-mediated-entanglement; lean4; optomechanics; quantum-foundations; schrodinger-newton; semiclassical-gravity</p>
+<p class="licence">Licence <a href="https://spdx.org/licenses/MIT.html">MIT License</a> (MIT)</p>
+<p class="source">README <a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/README.md">README.md</a> at v1.0.0</p>
+<div id="readme">
+<h2>record-conditioned-gravity</h2>
+<p><strong>What this is:</strong> A semiclassical law that sources gravity by the state conditioned on every record of position that exists, checked numerically and carried to three experimental platforms, with every number generated from stored results.</p>
+<p><strong>What it claims or forbids:</strong> Gravity's source can follow every record of a system's position, read or not, through its reduced state alone. Two unrecorded masses develop no entanglement under the law's mean-field form, and the record a detector keeps carries no second resonance: the one frequency the law can move is the main line's.</p>
+<p><strong>What it is not:</strong> Unlike unconditional Schrödinger–Newton gravity, it localizes a mass's own gravity wherever a record exists, and unlike a source conditioned on an experimenter's readout, it depends on no one's choice of what to read or when.</p>
+<p><strong>Five-minute check:</strong> With Python 3.14 or later and <code>make</code>, in a fresh virtual environment: <code>pip install -e ".[dev]"</code>, then <code>make reproduce GRADE=paper</code>. It reruns the experiment the headline numbers come from and checks it against the stored results that hold them: the record weight on the levitated sphere, the one platform below occupation one half, 0.272; the shift of its record's one line from the bare frequency, 1.75 × 10⁻¹⁰ rad/s; and that shift over the line's width, 5.81 × 10⁻¹⁶.</p>
+<p><strong>Relations to other work:</strong></p>
+<ul>
+<li><em>Builds on:</em> the osmium microdisc in a Paul trap, and the self-gravity frequency shift of a crystal's oscillator for four materials <a href="https://arxiv.org/abs/1510.01696">Grossardt2016</a>; the torsion pendulum whose measured resonance and quality factor set the torsion platform <a href="https://arxiv.org/abs/2009.09546">Westphal2021</a>; the levitated silica sphere cooled below occupation one half, the one platform cold enough for the law to predict a self-gravity shift <a href="https://arxiv.org/abs/1911.04406">Delic2020</a>; the unconditional Schrödinger-Newton equation for mechanical oscillators and its frequency shift in a crystal: the law with nothing recorded, and its rival above thermal occupation one half <a href="https://arxiv.org/abs/1210.0457">Yang2013</a>; Cauchy's functional equation, by which a continuous multiplicative weight with fixed endpoints is a power <a href="https://doi.org/10.1016/S0076-5392(09)X6011-X">Aczel1966</a>; the minimum error of telling two quantum states apart <a href="https://doi.org/10.1016/S0076-5392(08)X6017-5">Helstrom1976</a>; the record as which-path information held by an environment, from decoherence theory <a href="https://arxiv.org/abs/quant-ph/0105127">Zurek2003</a>; records copied redundantly into the environment, which make a pointer state objective <a href="https://arxiv.org/abs/0903.5082">Zurek2009</a>; the rates at which gas collisions and thermal photons record a sphere's position, which set the witness model's decoherence <a href="https://arxiv.org/abs/1110.4495">RomeroIsart2011</a>; the open-system model of the witness proposals with decoherence acting throughout, whose threshold and detectable log-negativity the witness experiment takes <a href="https://arxiv.org/abs/2012.06230">Rijavec2021</a>; the parallel layout's parameters and its witness under dephasing <a href="https://arxiv.org/abs/2101.08086">Tilly2021</a>; the witness values under dephasing the model reproduces, and a gas-collision rate at Bose et al.'s vacuum <a href="https://arxiv.org/abs/2110.14695">Schut2022</a>; the published form of Bose et al.'s witness under dephasing, and the rate below which their own witness detects entanglement <a href="https://arxiv.org/abs/2005.13922">Chevalier2020</a>; the screened layout, given by its entangling phase and sized to its decoherence <a href="https://arxiv.org/abs/2006.06931">vandeKamp2020</a>; the interference of large molecules whose coherence bounds decoherence from above, the lower side of the squeeze on classical-quantum gravity and an upper limit on the collapse rate <a href="https://doi.org/10.1038/ncomms1263">Gerlich2011</a>.</li>
+<li><em>Compares with:</em> the first torsion-balance test of semiclassical gravity, which neither finds nor excludes it <a href="https://arxiv.org/abs/2411.17817">Yan2025</a>; the pre- and post-selection measurement prescriptions of Schrödinger-Newton gravity, and their spectral signatures at the shifted frequency <a href="https://arxiv.org/abs/1612.06310">Helou2017</a>; measurement-conditioned semiclassical gravity, sourced by a continuous readout rather than by records <a href="https://arxiv.org/abs/2207.05966">Liu2023</a>; the feedback-conditioned form of measurement-conditioned gravity, whose broadband and delayed-measurement signatures are where to look next <a href="https://arxiv.org/abs/2503.11882">Miki2025</a>; gravity as a classical measurement channel, whose added noise keeps the masses unentangled <a href="https://arxiv.org/abs/1401.0946">Kafri2014</a>; semiclassical gravity sourced by what spontaneous localization makes local, the nearest form to sourcing by records <a href="https://arxiv.org/abs/1509.08705">TilloyDiosi2016</a>; classical-quantum gravity, which must trade decoherence against diffusion <a href="https://arxiv.org/abs/1811.03116">Oppenheim2023</a>; continuous spontaneous localization and its heating rate at Adler's parameters, the collapse rival <a href="https://arxiv.org/abs/1204.4325">Bassi2013</a>; the original spontaneous-localization model, which continuous spontaneous localization generalizes <a href="https://doi.org/10.1103/PhysRevD.34.470">GhirardiRiminiWeber1986</a>; Diósi's gravity-related collapse, one half of the Diósi-Penrose criterion <a href="https://doi.org/10.1103/PhysRevA.40.1165">Diosi1989</a>; Penrose's gravity-induced state reduction, the other half of the Diósi-Penrose criterion <a href="https://doi.org/10.1007/BF02105068">Penrose1996</a>; the argument that classical gravity coupled to quantum matter must break momentum conservation or the uncertainty principle, or signal faster than light, which the law answers by sourcing from the reduced state <a href="https://doi.org/10.1007/BF00715241">EppleyHannah1977</a>; the proposal to witness quantum gravity by entangling two masses, which the law predicts fails while their positions go unrecorded <a href="https://arxiv.org/abs/1707.06050">Bose2017</a>; the companion argument that gravitationally induced entanglement is evidence of quantum gravity <a href="https://arxiv.org/abs/1707.06036">MarlettoVedral2017</a>; the experiment in which a torsion balance followed source masses a registered decay placed, the law's test at its perfect-record end <a href="https://doi.org/10.1103/PhysRevLett.47.979">PageGeilker1981</a>; the trade-off between decoherence and spacetime diffusion, whose bounds constrain classical-quantum gravity and not this law <a href="https://arxiv.org/abs/2203.01982">OppenheimSparaciari2023</a>; the unconditional equation's two readings, signalling with a collapse postulate and a pointer pulled to its average position without one <a href="https://arxiv.org/abs/1407.4370">Bahrami2014</a>; the argument that Eppley and Hannah's thought experiment fails, as an argument and as a device <a href="https://arxiv.org/abs/gr-qc/0601127">Mattingly2006</a>; a classical field coupled to the local quantum state, which allows no superluminal signalling <a href="https://arxiv.org/abs/1807.08708">Kent2018</a>; the trace-free Einstein equations, in which the vacuum energy does not gravitate <a href="https://arxiv.org/abs/1008.1196">Ellis2011</a>; an effective cosmological term that records the violation of energy-momentum conservation, in unimodular gravity <a href="https://arxiv.org/abs/1604.04183">JossetPerezSudarsky2017</a>; an account of Page and Geilker's apparatus and result <a href="https://arxiv.org/abs/2205.09013">Huggett2022</a>.</li>
+</ul>
+<p><strong>Keywords:</strong></p>
+<ul>
+<li><em>Gravitation:</em> semiclassical gravity; Schrödinger–Newton equation; gravitational self-interaction; source of gravity; gravitational decoherence.</li>
+<li><em>Quantum foundations:</em> decoherence; quantum measurement; records; no-signalling; reduced density matrix; collapse models.</li>
+<li><em>Experiment:</em> optomechanics; mechanical oscillator; quantum ground state; torsion balance; gravitationally induced entanglement.</li>
+</ul>
+<h3>The result</h3>
+<p>A theorist can weigh a classical gravity that follows records: it adds no noise and passes no signal through a record once made, and pays instead in energy, in the source's local conservation and in an instant change at the other branch, while no experiment yet constrains it between its ends.</p>
+<p>Each claim, its standing and the evidence that carries it are in <a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/CLAIMS.md">CLAIMS.md</a>.</p>
+<h3>The equations in the code</h3>
+<table>
+<thead>
+<tr>
+<th>Equation</th>
+<th>Computed by</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eq:source</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/law.py#L20"><code>rcg.law.source</code></a></td>
+<td><code>test_source_is_each_rule_as_first_written</code></td>
+</tr>
+<tr>
+<td>eq:weights</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/law.py#L28"><code>rcg.law.weight</code></a></td>
+<td><code>test_weights_read_off_states</code></td>
+</tr>
+<tr>
+<td>eq:sequential</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/law.py#L50"><code>rcg.law.sequential_residual</code></a></td>
+<td><code>test_sequential_residual_is_conditioning_in_sequence</code></td>
+</tr>
+<tr>
+<td>eq:witness-phase</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L124"><code>rcg.witness.accumulated_phase</code></a></td>
+<td><code>test_phase_matches_bose_distances</code>; <code>test_reproduces_schut_and_tilly_witness_values</code></td>
+</tr>
+<tr>
+<td>eq:collisional-rate</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L186"><code>rcg.witness.collisional_rate</code></a></td>
+<td><code>test_collisional_rate_reproduces_rijavec_table_iii</code></td>
+</tr>
+<tr>
+<td>eq:witness-state</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L196"><code>rcg.witness.dephased_state</code></a></td>
+<td><code>test_state_solves_the_master_equation_with_decoherence_throughout</code>; <code>test_reproduces_schut_and_tilly_witness_values</code></td>
+</tr>
+<tr>
+<td>eq:witness-spectrum</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L208"><code>rcg.witness.partial_transpose_spectrum</code></a></td>
+<td><code>test_spectrum_matches_numerical_eigenvalues</code></td>
+</tr>
+<tr>
+<td>eq:witness-threshold</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L229"><code>rcg.witness.threshold_rate</code></a></td>
+<td><code>test_threshold_by_bisection_and_chevalier</code></td>
+</tr>
+<tr>
+<td>eq:witness-margin</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L238"><code>rcg.witness.margin_exponent</code></a></td>
+<td><code>test_margin_exponent_by_root_finding</code></td>
+</tr>
+<tr>
+<td>eq:law-rate</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L362"><code>rcg.witness.law_entangling_rate</code></a></td>
+<td><code>test_description_law_phase_is_quantized_times_one_minus_weight</code></td>
+</tr>
+<tr>
+<td>eq:law-threshold</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L381"><code>rcg.witness.law_may_entangle</code></a></td>
+<td><code>test_description_law_entangles_only_past_four_radians</code></td>
+</tr>
+<tr>
+<td>eq:channel-rate</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py#L395"><code>rcg.witness.classical_channel_rate</code></a></td>
+<td><code>test_classical_channel_never_entangles</code></td>
+</tr>
+<tr>
+<td>eq:eta-eff</td>
+<td><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/models/gaussian.py#L83"><code>rcg.models.gaussian.overlap_from_purity</code></a></td>
+<td><code>test_overlap_from_purity</code></td>
+</tr>
+</tbody>
+</table>
+<h3>What is not established</h3>
+<p>The limits are stated once, in the paper's Limits section (<a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/paper/draft/paper.tex">paper/draft/paper.tex</a>).</p>
+<h3>Reproduce</h3>
+<pre><code>pip install -e ".[dev]"
+make all
+</code></pre>
+<p><code>make all</code> reruns every experiment, regenerates every number, table and document from <code>results/</code>, and runs the checks. <code>make check</code> runs the checks alone, and <code>make reproduce</code> reruns the experiments and compares them with the stored results without writing anything.</p>
+<h3>License</h3>
+<p>Code under the MIT license (<a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/LICENSE">LICENSE</a>).</p>
+</div>
+<h2>Files</h2>
+<p class="count">117 files at v1.0.0</p>
+<div id="files">
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/.gitattributes">.gitattributes</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/.gitignore">.gitignore</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/.zenodo.json">.zenodo.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/CITATION.cff">CITATION.cff</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/CLAIMS.md">CLAIMS.md</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/LICENSE">LICENSE</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/Makefile">Makefile</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/README.md">README.md</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/pyproject.toml">pyproject.toml</a></li>
+</ul>
+<h3>.github/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/.github/workflows/ci.yml">.github/workflows/ci.yml</a></li>
+</ul>
+<h3>build/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/figures/occupation.pdf">build/figures/occupation.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/figures/record.pdf">build/figures/record.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/figures/weights.pdf">build/figures/weights.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/figures/witness.pdf">build/figures/witness.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/authors.tex">build/latex/authors.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/premise-statements.tex">build/latex/premise-statements.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/premises.tex">build/latex/premises.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/presentation.tex">build/latex/presentation.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/readings.tex">build/latex/readings.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/references.bib">build/latex/references.bib</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/table-equations.tex">build/latex/table-equations.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/table-imports.tex">build/latex/table-imports.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/table-platforms.tex">build/latex/table-platforms.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/table-proposals.tex">build/latex/table-proposals.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/table-readings.tex">build/latex/table-readings.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/latex/values.tex">build/latex/values.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/build/values.json">build/values.json</a></li>
+</ul>
+<h3>data/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/data/bounds.yaml">data/bounds.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/data/claims.yaml">data/claims.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/data/datasets.yaml">data/datasets.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/data/platforms.yaml">data/platforms.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/data/predictions.yaml">data/predictions.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/data/proposals.yaml">data/proposals.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/data/registrations.yaml">data/registrations.yaml</a></li>
+</ul>
+<h3>docs/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/docs/blueprint.md">docs/blueprint.md</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/docs/method.md">docs/method.md</a></li>
+</ul>
+<h3>lean/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG.lean">lean/RCG.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Composition.lean">lean/RCG/Composition.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Family.lean">lean/RCG/Family.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Helstrom.lean">lean/RCG/Helstrom.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Law.lean">lean/RCG/Law.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Mixture.lean">lean/RCG/Mixture.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Sequential.lean">lean/RCG/Sequential.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Thermal.lean">lean/RCG/Thermal.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/RCG/Unique.lean">lean/RCG/Unique.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/lake-manifest.json">lean/lake-manifest.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/lakefile.toml">lean/lakefile.toml</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/lean/lean-toolchain">lean/lean-toolchain</a></li>
+</ul>
+<h3>paper/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/paper/draft/paper.pdf">paper/draft/paper.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/paper/draft/paper.tex">paper/draft/paper.tex</a></li>
+</ul>
+<h3>results/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/golden/check.json">results/golden/check.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/golden/proposals.json">results/golden/proposals.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/golden/realistic.json">results/golden/realistic.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/golden/witness.json">results/golden/witness.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/lean.json">results/lean.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/paper/check.json">results/paper/check.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/paper/proposals.json">results/paper/proposals.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/paper/realistic.json">results/paper/realistic.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/paper/witness.json">results/paper/witness.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/quick/check.json">results/quick/check.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/quick/proposals.json">results/quick/proposals.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/quick/realistic.json">results/quick/realistic.json</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/results/quick/witness.json">results/quick/witness.json</a></li>
+</ul>
+<h3>src/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/__init__.py">src/rcg/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/constants.py">src/rcg/constants.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/experiments/__init__.py">src/rcg/experiments/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/experiments/check.py">src/rcg/experiments/check.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/experiments/proposals.py">src/rcg/experiments/proposals.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/experiments/realistic.py">src/rcg/experiments/realistic.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/experiments/witness.py">src/rcg/experiments/witness.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/figures.py">src/rcg/figures.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/law.py">src/rcg/law.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/models/__init__.py">src/rcg/models/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/models/branches.py">src/rcg/models/branches.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/models/gaussian.py">src/rcg/models/gaussian.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/models/record.py">src/rcg/models/record.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/models/two_mass.py">src/rcg/models/two_mass.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/platforms.py">src/rcg/platforms.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/records.py">src/rcg/records.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/registration.py">src/rcg/registration.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/rivals.py">src/rcg/rivals.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/tables.py">src/rcg/tables.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/values.py">src/rcg/values.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/rcg/witness.py">src/rcg/witness.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/__init__.py">src/repokit/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/datasets.py">src/repokit/datasets.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/equations.py">src/repokit/equations.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/figures.py">src/repokit/figures.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/generate.py">src/repokit/generate.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/golden.py">src/repokit/golden.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/latex.py">src/repokit/latex.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/lean.py">src/repokit/lean.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/paths.py">src/repokit/paths.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/registrations.py">src/repokit/registrations.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/render.py">src/repokit/render.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/sources.py">src/repokit/sources.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/tables.py">src/repokit/tables.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/values.py">src/repokit/values.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/src/repokit/workers.py">src/repokit/workers.py</a></li>
+</ul>
+<h3>tests/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/conftest.py">tests/base/conftest.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_claims.py">tests/base/test_claims.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_dataset_records.py">tests/base/test_dataset_records.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_environment.py">tests/base/test_environment.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_equation_functions.py">tests/base/test_equation_functions.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_generated.py">tests/base/test_generated.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_golden.py">tests/base/test_golden.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_lean.py">tests/base/test_lean.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_registrations.py">tests/base/test_registrations.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_values.py">tests/base/test_values.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/base/test_workers.py">tests/base/test_workers.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/test_check.py">tests/test_check.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/test_figures.py">tests/test_figures.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/test_law.py">tests/test_law.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/test_proposals.py">tests/test_proposals.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/test_realistic.py">tests/test_realistic.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/test_registration.py">tests/test_registration.py</a></li>
+<li><a href="https://github.com/davidtswanson903/record-conditioned-gravity/blob/v1.0.0/tests/test_witness.py">tests/test_witness.py</a></li>
+</ul>
+</div>
+</article>
+</main>
+</body>
+</html>
