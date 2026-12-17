@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>constraint-theory</title>
+<link rel="canonical" href="https://davidtswanson903.github.io/code/constraint-theory/">
+<meta name="description" content="Every theory about reality is a constraint theory: whatever it says about reality, it says by the candidates it rejects, at the grain at which it rejects them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="constraint-theory">
+<meta property="og:description" content="Every theory about reality is a constraint theory: whatever it says about reality, it says by the candidates it rejects, at the grain at which it rejects them.">
+<meta property="og:url" content="https://davidtswanson903.github.io/code/constraint-theory/">
+<meta property="og:site_name" content="David T. Swanson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://davidtswanson903.github.io/code/constraint-theory/",
+  "url": "https://davidtswanson903.github.io/code/constraint-theory/",
+  "name": "constraint-theory",
+  "description": "Every theory about reality is a constraint theory: whatever it says about reality, it says by the candidates it rejects, at the grain at which it rejects them. Claims as records, Lean 4 proofs and exact checks.",
+  "codeRepository": "https://github.com/davidtswanson903/constraint-theory",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "version": "v1.0.0",
+  "dateModified": "2026-12-17",
+  "keywords": [
+    "admitted-class",
+    "asset-pricing",
+    "carrier",
+    "constraint-theory",
+    "decay-ledger",
+    "formal-philosophy",
+    "formal-verification",
+    "generative-grammar",
+    "lean4",
+    "mathlib",
+    "natural-selection",
+    "partition-lattice",
+    "philosophy-of-science",
+    "price-equation",
+    "reproducibility",
+    "second-law-of-thermodynamics",
+    "structural-realism",
+    "typing-disclosure"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "David T. Swanson",
+      "givenName": "David T.",
+      "familyName": "Swanson",
+      "identifier": "https://orcid.org/0009-0003-0580-6476",
+      "sameAs": "https://orcid.org/0009-0003-0580-6476"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.25323309",
+    "url": "https://doi.org/10.5281/zenodo.25323309"
+  },
+  "subjectOf": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://davidtswanson903.github.io/papers/constraint-theory/",
+      "url": "https://davidtswanson903.github.io/papers/constraint-theory/",
+      "name": "Every theory about reality is a constraint theory"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/">David T. Swanson</a></header>
+<main>
+<article>
+<h1>constraint-theory</h1>
+<p class="lead">Every theory about reality is a constraint theory: whatever it says about reality, it says by the candidates it rejects, at the grain at which it rejects them. Claims as records, Lean 4 proofs and exact checks.</p>
+<p class="meta">Tag v1.0.0, committed 2026-12-17</p>
+<p class="links"><a href="https://github.com/davidtswanson903/constraint-theory/tree/v1.0.0">GitHub at v1.0.0</a> · DOI <a href="https://doi.org/10.5281/zenodo.25323309">10.5281/zenodo.25323309</a></p>
+<p class="topics">Topics admitted-class; asset-pricing; carrier; constraint-theory; decay-ledger; formal-philosophy; formal-verification; generative-grammar; lean4; mathlib; natural-selection; partition-lattice; philosophy-of-science; price-equation; reproducibility; second-law-of-thermodynamics; structural-realism; typing-disclosure</p>
+<p class="licence">Licence <a href="https://spdx.org/licenses/MIT.html">MIT License</a> (MIT)</p>
+<h2>Papers</h2>
+<p class="paper"><a href="/papers/constraint-theory/">Every theory about reality is a constraint theory</a></p>
+<p class="source">README <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/README.md">README.md</a> at v1.0.0</p>
+<div id="readme">
+<h2>Every theory about reality is a constraint theory: the claims as records, with Lean 4 proofs and exact checks</h2>
+<p><strong>What it is.</strong> The repository that holds the paper's checks: its claims as records, their proofs, and the renders generated from both, in three layers. The records in <code>claims/</code> are the theory, one record per claim the paper displays, under the key that heads its display; each states its grade, its statement, the claims it consumes and where it comes from. Every technical word of a record is a token of the labels table in <code>labels/</code>, so a renaming edits that table alone, and the validator shows that relabeling changes the text where tokens stand and nowhere else.</p>
+<p><strong>What it proves.</strong> In Lean 4 with Mathlib, with no sorry and no added axiom, in 147 declarations: each theorem and identity the paper displays, among them the thesis, the five consequences, the minimal theory of reality's horizon, present, mediation and correction, universal carriage, the decay ledger, the sustainable holds, and Price's identity, Lewontin's principle and the fundamental theorem. <code>proofs/blueprint.md</code> links each derived claim to the declarations that prove it.</p>
+<p><strong>What it computes.</strong> Each theorem tested exactly on small cases in <code>proofs/checks/</code>, on the partition lattice the library in <code>lattice/</code> computes, the detector on the case sets in <code>cases/</code>; the validator, which runs every check a valid disclosure passes, on the records and on each disclosure, and writes <code>validator/report.md</code>; and the renders, generated, never typed or drawn: the tables in <code>tables/</code>, the figures in <code>figures/</code>, and in <code>disclosure/</code> the dependency map and each theory's disclosure, its typing and its inference.</p>
+<p><strong>Records.</strong> <code>claims/kernels.yaml</code> gives each disclosed theory its kernel, and <code>claims/ledger.yaml</code> the graph's version with every record it superseded, kept as it stood. <code>searches/</code> holds the record of each search a sentence about a literature rests on: its queries, what they returned on the day they ran, and the results examined. <code>tables/differencing.md</code> sets each part of the account beside the positions nearest it in the literature, with what the account recovers and what it adds.</p>
+<p><strong>What it is not.</strong> It holds no measurement and no experiment, so it runs none, and it is not a library or a product: each file answers a claim of the paper, and the table in its README says which. The claims hold or fail the same without it; what it settles is whether anyone has to take them on trust.</p>
+<p><strong>Check.</strong> <code>pip install -e ".[dev]"</code>, then <code>make validate</code> for the validator and <code>make check</code> for every check and test; <code>make lean</code> rebuilds the proofs with the Lean toolchain and packages that <code>proofs/lean/</code> pins.</p>
+<p><strong>Relation.</strong> It supplements the paper, whose data availability statement cites this archive, and each record carries the other's DOI in its related works.</p>
+<h3>Every theory about reality is a constraint theory</h3>
+<p><strong>Question.</strong> What does a theory about reality say about it? The paper argues that a theory says something about reality only by excluding ways reality could be, so every theory about reality is a constraint theory, and that a substance or force posited to carry a constraint is then a further claim, owing an account of its own. Six theories, from mechanics to grammar, come first, set side by side before any definition: mechanics in its action form, the second law, natural selection, asset pricing, a statute, and generative grammar.</p>
+<p><strong>Object.</strong> A formal theory: a grain on a set X of candidates, the kernel of a description d, the pairs it records alike, together with a verdict v that depends on a candidate only through its block; its admitted class is A = v⁻¹(1). The constraint a theory states is the quotient X/ker d with the relations its formalizations induce on the blocks, taken up to isomorphism, and a theory is proper, about reality, when its rejected set is not empty. What a theory's makers posited to carry its exclusion is its carrier, and how the posit has fared is its ledger. The apparatus is finite combinatorics, on the partition lattice.</p>
+<p><strong>Results.</strong> (1) Every theory about reality is a constraint theory: whatever it says about reality, it says by the candidates it rejects, at the grain at which it rejects them. (2) Five consequences, each through an exhibit: content is exclusion; a constraint over courses is registerable only by records of two times or more; the carrier is a fitted model taken as a cause; no function of a description's outputs separates two candidates the description merges, and no description checks itself; admission is never identification. (3) A minimal constraint theory of reality, situatedness and finite reach: every span has a horizon, no site fixes the present, mediation is forced and tops are coarse, and self-correction is retrospective and distributed. (4) Universal carriage: a constraint that holds in every instance of its domain admits no contrast, so no contrast method exhibits a specific carrier for it; it fails if one constraint, classed as universal independently of the search, had a specific carrier found by a contrast method, and the searches for caloric and for a medium at rest are filed from the record as having ended without one, or with one kept only by exemption. (5) The decay ledger: a claim that a substrate carries a constraint owes the substrate's rate, the constraint's drift and the match, and the constraint's drift is at most the substrate's rate; the ledger's outcomes sort the gallery. (6) The world need not single out one individuation: the sustainable holds are closed under coarsening but not, in general, under common refinement, and the smallest case without a finest one has three points. (7) The standing dispute-form "is this regularity a force or a mere summary" dissolves by level, worked end to end on the dispute over selection through Price's identity, an exact case of Lewontin's principle, and the fundamental theorem in its simplest form. (8) A field that professes checkability owes, for each theory about reality it publishes, a disclosure of its typing and of how each claim is reached, and a join on words is not invariant under relabeling. Each theorem and identity is proved in Lean 4 against Mathlib and checked exactly on small sets; each filed claim is taken from the record.</p>
+<p><strong>What it is not.</strong> It does not claim that any of the gallery's theories is wrong: every constraint is kept, and only the carrier claims are audited, so where a carrier has fared badly, the theory it was posited for has not. It takes no side on realism: it types what is kept and audits carrier claims by a ledger. Each part has an antecedent, Popper's content as what a theory forbids, the semantic view, minimal-model and constraint-based explanations, and structural realism, built on the gallery's pattern, with caloric and the aether as standard cases in the debate over the pessimistic meta-induction; none supplies checking as a set of pairs that can be counted, admission that never identifies, and a prediction that one found carrier would refute.</p>
+<p><strong>Table of contents.</strong></p>
+<ul>
+<li>I Method, declared</li>
+<li>II The gallery</li>
+<li>III The object, taught as used</li>
+<li>IV A minimal constraint theory of reality</li>
+<li>V The thesis and the qualifier</li>
+<li>VI Five consequences, each through an exhibit</li>
+<li>VII The carrier question, run back across the gallery</li>
+<li>VIII One dissolution, worked end to end</li>
+<li>IX Screening</li>
+<li>X What the thesis obliges</li>
+<li>Appendix A Proofs. Appendix B Displays and their keys. Appendix C A minimal constraint theory of selection.</li>
+</ul>
+<p><strong>Terms.</strong> Description: a map from what is available at a site to what is recorded there. Grain: a description's kernel, the pairs it records alike, whose classes are its blocks. Formal theory: a grain on a set of candidates together with a verdict that depends on a candidate only through its block. Admitted class: the candidates the verdict admits. Constraint: the quotient of the candidates by the grain, with the relations its formalizations induce on the blocks, taken up to isomorphism. Proper: a theory whose rejected set is not empty, certified only by exhibiting a candidate it rejects. Carrier: what a theory's makers posited to carry its exclusion. Ledger: how the posit has fared. Hold: a quantity stipulated invariant over a span at a grain; its rate is the number of crossings per unit of span. Sole channel: each later description factors through the one before. Cut: the standpoint from which a description registers, the site at which it is made, the grain it holds and the order in which it takes up what reaches it. Typing disclosure: a theory's candidates, its grain, the constraint it states, its admitted class and each claim's standing. Inference disclosure: which claims are derived and from what, which are filed from the record, and which are fitted to one.</p>
+<h3>Abstract</h3>
+<p>A theory says something about reality only by excluding descriptions of it, so every theory about reality types as candidates, constraints, and an admitted class. I state the typing, derive what it buys, and run it across domains: mechanics in action form, where the constraint is criticality and no carrier is owed; the second law, where the constraint is monotone loss under a sole channel and the carrier was hunted and abandoned; selection, equilibrium, statute, and grammar beside them. Three results organize the cases. A constraint carried by every substrate admits no contrast class, so a search for its specific carrier finds none, or keeps one only by exempting it from test — a retrodiction the record bears out for caloric and the aether, with a stated falsifier. A theory that fixes a constraint to a substrate owes a decay ledger — the substrate's rate against the constraint's drift — and the ledger's outcomes sort the gallery. And the standing dispute-form “is this regularity a force or a mere summary” dissolves by level, as the dispute over selection shows. What the thesis obliges closes the paper: a field that professes checkability owes, for each theory about reality it publishes, a disclosure of its typing and of how each claim is reached.</p>
+<h3>How to rerun each check</h3>
+<p>From this folder, once <code>pip install -e ".[dev]"</code> has installed the packages <code>pyproject.toml</code> names, each check reruns by one target of the <code>Makefile</code>:</p>
+<ul>
+<li><code>make validate</code>: the validator, which runs every check a valid disclosure passes, on the records and on each disclosure, the relabeling test among them, and writes <code>validator/report.md</code></li>
+<li><code>make check</code>: the generated files and the validator's report current, then the tests and the exact checks in <code>proofs/checks/</code></li>
+<li><code>make generate</code>: regenerate the generated files, the values, the tables, the figures' sources, the paper's parts, the disclosures and the report</li>
+<li><code>make lean</code>: build the Lean proofs in <code>proofs/lean/</code> with the toolchain and packages it pins, and rewrite the stored report the checks take in, <code>proofs/lean.json</code></li>
+<li><code>make paper</code>: build the paper, <code>paper/paper.pdf</code>, from <code>paper/paper.tex</code></li>
+</ul>
+<h3>The folders</h3>
+<ul>
+<li><code>claims/</code>: the records, one per claim the paper displays (<code>claims.yaml</code>), each disclosed theory's kernel (<code>kernels.yaml</code>), the theories (<code>theories.yaml</code>), the predictions (<code>predictions.yaml</code>) and the graph's version with every record it superseded (<code>ledger.yaml</code>)</li>
+<li><code>labels/</code>: the labels table, every technical word of a record as one row</li>
+<li><code>proofs/</code>: the Lean project in <code>proofs/lean/</code>, the exact checks in <code>proofs/checks/</code>, the stored report of the Lean build, and <code>proofs/blueprint.md</code>, which links each derived claim to the declarations that prove it</li>
+<li><code>lattice/</code>: the library that computes the partition lattice and the constructions the checks run on</li>
+<li><code>cases/</code>: the case sets the detector runs on</li>
+<li><code>tables/</code>: the generated tables, with <code>tables/renders.md</code> listing each render with the function that writes it</li>
+<li><code>figures/</code>: the generated figures, as TikZ source</li>
+<li><code>disclosure/</code>: the dependency map and each theory's disclosure, rendered from the records</li>
+<li><code>validator/</code>: the validator and its report, <code>validator/report.md</code></li>
+<li><code>searches/</code>: each search a sentence about a literature rests on, its queries and what they returned</li>
+<li><code>paper/</code>: the paper's source, its generated parts and the built paper</li>
+<li><code>src/</code>: the work's package, <code>ct</code>, with its values and notation, and the shared package, <code>repokit</code></li>
+<li><code>tests/</code>: the tests of the code and the generated files</li>
+<li><code>Makefile</code>, <code>pyproject.toml</code>: the targets above, and the packages at their floors</li>
+<li><code>CITATION.cff</code>, <code>.zenodo.json</code>: how to cite the paper, and this archive's record for Zenodo</li>
+<li><code>LICENSE</code>: the MIT license, for the code and the text alike</li>
+</ul>
+<h3>DOIs and the site</h3>
+<ul>
+<li>This archive: <a href="https://doi.org/10.5281/zenodo.25323309">https://doi.org/10.5281/zenodo.25323309</a></li>
+<li>The paper: <a href="https://doi.org/10.5281/zenodo.25323343">https://doi.org/10.5281/zenodo.25323343</a></li>
+</ul>
+<h3>Which file answers which claim</h3>
+<p>The disclosure of the account the paper teaches, <code>disclosure/account.md</code>, carries its typing, its inference and its formalism, and <code>disclosure/reality.md</code> and <code>disclosure/selection.md</code> carry the typing and the inference of the two minimal theories it builds. Where a sentence of the paper about what a literature holds or lacks rests on a search rather than on the works it cites, <code>searches/</code> holds the search: its queries, what they returned and the results examined. The table below gives, for each claim, the files that answer it, with the declarations in Lean that prove it and the functions that compute its display's formulas, and the disclosure that displays it; its record is in <code>claims/claims.yaml</code>. The table of equations after it gives each display whose formula the code computes, under its key, with those functions and the checks that reach the formula by another route.</p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>In the paper</th>
+<th>Lean proof</th>
+<th>Exact checks</th>
+<th>Computed by</th>
+<th>Disclosure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>term.theory</td>
+<td>stipulated, §III</td>
+<td>—</td>
+<td>—</td>
+<td>lattice/partitions.py (kernel)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.hold</td>
+<td>stipulated, §III</td>
+<td>—</td>
+<td>—</td>
+<td>lattice/holds.py (crossings, rate)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.channel</td>
+<td>stipulated, §III</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.invariance.orbit</td>
+<td>proved in full, Appendix A</td>
+<td>proofs/lean/CT/Orbit.lean (exists_equiv_comp_iff_ker_eq)</td>
+<td>proofs/checks/test_invariance.py, tests/test_disclosure.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.constraint</td>
+<td>stipulated, §III</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.redescription.detector</td>
+<td>proved in full, Appendix A</td>
+<td>proofs/lean/CT/Detector.lean (isGreatest_sSup_fixed_le_ker)</td>
+<td>proofs/checks/test_detector.py</td>
+<td>lattice/groups.py (detector, fixed_partitions, is_fixed, move_blocks); lattice/partitions.py (join, join_all)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.reach.theory</td>
+<td>stipulated, §IV</td>
+<td>—</td>
+<td>—</td>
+<td>lattice/reach.py (cones, fixes, has_finite_reach, restriction, site_distance)</td>
+<td>disclosure/reality.md</td>
+</tr>
+<tr>
+<td>identity.reach.composition</td>
+<td>unfolded beside its display, §IV</td>
+<td>proofs/lean/CT/Reach.lean (cone_subset_cone_of_reach, situated_combination)</td>
+<td>proofs/checks/test_reach.py</td>
+<td>—</td>
+<td>disclosure/reality.md</td>
+</tr>
+<tr>
+<td>theorem.reach.horizon</td>
+<td>proved in full, §IV</td>
+<td>proofs/lean/CT/Reach.lean (dist_le_of_reach)</td>
+<td>proofs/checks/test_reach.py</td>
+<td>—</td>
+<td>disclosure/reality.md</td>
+</tr>
+<tr>
+<td>theorem.reach.present</td>
+<td>proved in full, §IV</td>
+<td>proofs/lean/CT/Reach.lean (dist_le_of_fixes, not_fixes_present)</td>
+<td>proofs/checks/test_reach.py</td>
+<td>src/ct/values.py (between)</td>
+<td>disclosure/reality.md</td>
+</tr>
+<tr>
+<td>identity.regress.coarsening</td>
+<td>unfolded beside its display, §IV</td>
+<td>proofs/lean/CT/Coarsening.lean (ker_le_ker_of_eq_comp)</td>
+<td>proofs/checks/test_reach.py</td>
+<td>lattice/partitions.py (refines)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.reach.mediation</td>
+<td>proved in full, §IV</td>
+<td>proofs/lean/CT/Reach.lean (card_relays_of_chain, ker_le_ker_top_of_soleChannel)</td>
+<td>proofs/checks/test_reach.py</td>
+<td>src/ct/values.py (relay_kernels, relay_sites)</td>
+<td>disclosure/reality.md</td>
+</tr>
+<tr>
+<td>theorem.reach.correction</td>
+<td>proved in full, §IV</td>
+<td>proofs/lean/CT/Reach.lean (not_fixes_system_present, lag_of_fixes, ker_first_le_of_soleChannel)</td>
+<td>proofs/checks/test_reach.py</td>
+<td>—</td>
+<td>disclosure/reality.md</td>
+</tr>
+<tr>
+<td>theorem.reality.constraint</td>
+<td>proved in full, §V</td>
+<td>proofs/lean/CT/Thesis.lean (constraint_of_proper)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.proper</td>
+<td>stipulated, §V</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.content.exclusion</td>
+<td>proved in full, §VI</td>
+<td>proofs/lean/CT/Exclusion.lean (agree_on_records)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.record.registerable</td>
+<td>proved in full, §VI</td>
+<td>proofs/lean/CT/Registerable.lean (two_le_card_of_rejects)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.carrier.fitted</td>
+<td>proved in full, §VI</td>
+<td>proofs/lean/CT/Fitted.lean (fitted_model_unseparated)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.record.certify</td>
+<td>proved in full, §VI</td>
+<td>proofs/lean/CT/Certify.lean (comp_eq_of_merges, consistent_grains_eq_Iic, checkedPairs_props)</td>
+<td>proofs/checks/test_records.py</td>
+<td>lattice/partitions.py (checked_count, checked_pairs); src/ct/values.py (checking_values)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.model.admission</td>
+<td>proved in full, §VI</td>
+<td>proofs/lean/CT/Admission.lean (admission_not_identification)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.carrier.ledger</td>
+<td>proved in full, §VII</td>
+<td>proofs/lean/CT/Ledger.lean (crossings_subset_and_drift_le, crossings_empty_of_rate_zero, block_function_const)</td>
+<td>proofs/checks/test_holds.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.carrier.universal</td>
+<td>proved in full, §VII</td>
+<td>proofs/lean/CT/Universal.lean (no_contrast_of_universal)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>filed.carrier.searches</td>
+<td>taken from Fox (1971); Rumford (1798); Joule (1850); Michelson and Morley (1887); FitzGerald (1889); Lorentz (1904); Einstein (1905)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.hold.sustainable</td>
+<td>proved in full, Appendix A</td>
+<td>proofs/lean/CT/Sustainable.lean (sustainable_of_le, crossings_inf, exists_isLeast_iff_sInf_minimal, three_points_no_finest, exists_finest_of_small)</td>
+<td>proofs/checks/test_holds.py</td>
+<td>lattice/holds.py (sustainable, sustainable_holds); lattice/partitions.py (meet, meet_all); src/ct/values.py (course_values)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>filed.disclosure.profession</td>
+<td>taken from Royal Society (n.d.); Nosek et al. (2015)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.disclosure</td>
+<td>stipulated, §X</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.disclosure.owed</td>
+<td>proved in full, §X</td>
+<td>proofs/lean/CT/Owed.lean (owed_core)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.vocabulary.join</td>
+<td>proved in full, §X</td>
+<td>proofs/lean/CT/Join.lean (exists_renaming_changes_wordJoin)</td>
+<td>proofs/checks/test_records.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.cut</td>
+<td>stipulated, Appendix A</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.invariance.relations</td>
+<td>proved in full, Appendix A</td>
+<td>proofs/lean/CT/Relations.lean (exists_equiv_carrying_iff)</td>
+<td>proofs/checks/test_invariance.py, tests/test_disclosure.py</td>
+<td>—</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.hold.budget</td>
+<td>proved in full, Appendix A</td>
+<td>proofs/lean/CT/Budget.lean (rate_le_of_kept, crossings_subset_and_rate_le_of_le)</td>
+<td>proofs/checks/test_holds.py</td>
+<td>lattice/holds.py (kept)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>theorem.hold.free</td>
+<td>proved in full, Appendix A</td>
+<td>proofs/lean/CT/Free.lean (isFree_iff)</td>
+<td>proofs/checks/test_holds.py</td>
+<td>lattice/holds.py (free, step_partition); lattice/partitions.py (generated)</td>
+<td>disclosure/account.md</td>
+</tr>
+<tr>
+<td>term.selection.theory</td>
+<td>stipulated, Appendix C</td>
+<td>—</td>
+<td>—</td>
+<td>lattice/census.py (cov, descends, fitness, mean, offspring_sum, transmits_faithfully, var)</td>
+<td>disclosure/selection.md</td>
+</tr>
+<tr>
+<td>theorem.selection.price</td>
+<td>proved in full, Appendix C</td>
+<td>proofs/lean/CT/Selection.lean (price)</td>
+<td>proofs/checks/test_selection.py</td>
+<td>lattice/census.py (change_in_mean, price_sides, selection_term)</td>
+<td>disclosure/selection.md</td>
+</tr>
+<tr>
+<td>theorem.selection.faithful</td>
+<td>proved in full, Appendix C</td>
+<td>proofs/lean/CT/Selection.lean (lewontin)</td>
+<td>proofs/checks/test_selection.py</td>
+<td>lattice/census.py (change_in_mean, selection_term)</td>
+<td>disclosure/selection.md</td>
+</tr>
+<tr>
+<td>theorem.selection.fitness</td>
+<td>proved in full, Appendix C</td>
+<td>proofs/lean/CT/Selection.lean (fisher)</td>
+<td>proofs/checks/test_selection.py</td>
+<td>lattice/census.py (var)</td>
+<td>disclosure/selection.md</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Equation</th>
+<th>Computed by</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>term.theory</code></td>
+<td><code>lattice.partitions</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L40"><code>kernel</code></a></td>
+<td><code>test_a_kernel_is_the_pairs_a_map_records_alike</code></td>
+</tr>
+<tr>
+<td><code>term.hold</code></td>
+<td><code>lattice.holds</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py#L24"><code>crossings</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py#L31"><code>rate</code></a></td>
+<td><code>test_a_step_crosses_a_hold_exactly_where_no_block_holds_both_its_states</code></td>
+</tr>
+<tr>
+<td><code>theorem.redescription.detector</code></td>
+<td><code>lattice.groups</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/groups.py#L101"><code>detector</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/groups.py#L86"><code>fixed_partitions</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/groups.py#L79"><code>is_fixed</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/groups.py#L67"><code>move_blocks</code></a>; <code>lattice.partitions</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L116"><code>join</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L134"><code>join_all</code></a></td>
+<td><code>test_the_join_of_the_fixed_refinements_is_their_unique_coarsest</code>; <code>test_meet_and_join_are_the_bounds_the_order_gives</code></td>
+</tr>
+<tr>
+<td><code>term.reach.theory</code></td>
+<td><code>lattice.reach</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/reach.py#L20"><code>cones</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/reach.py#L78"><code>fixes</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/reach.py#L44"><code>has_finite_reach</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/reach.py#L70"><code>restriction</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/reach.py#L37"><code>site_distance</code></a></td>
+<td><code>test_no_site_fixes_the_present</code>; <code>test_cones_are_the_closure_of_the_hops</code></td>
+</tr>
+<tr>
+<td><code>theorem.reach.present</code></td>
+<td><code>values</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/values.py#L101"><code>between</code></a></td>
+<td><code>test_no_site_fixes_the_present</code></td>
+</tr>
+<tr>
+<td><code>identity.regress.coarsening</code></td>
+<td><code>lattice.partitions</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L80"><code>refines</code></a></td>
+<td><code>test_refinement_is_the_inclusion_of_relations</code></td>
+</tr>
+<tr>
+<td><code>theorem.reach.mediation</code></td>
+<td><code>values</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/values.py#L119"><code>relay_kernels</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/values.py#L111"><code>relay_sites</code></a></td>
+<td><code>test_mediation_is_forced</code>; <code>test_tops_are_coarse_along_the_sole_channel</code></td>
+</tr>
+<tr>
+<td><code>theorem.record.certify</code></td>
+<td><code>lattice.partitions</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L73"><code>checked_count</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L65"><code>checked_pairs</code></a>; <code>values</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/values.py#L62"><code>checking_values</code></a></td>
+<td><code>test_what_a_record_cannot_certify</code>; <code>test_two_lines_check_each_other_on_the_band_between_them</code></td>
+</tr>
+<tr>
+<td><code>theorem.hold.sustainable</code></td>
+<td><code>lattice.holds</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py#L61"><code>sustainable</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py#L67"><code>sustainable_holds</code></a>; <code>lattice.partitions</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L87"><code>meet</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L124"><code>meet_all</code></a>; <code>values</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/values.py#L78"><code>course_values</code></a></td>
+<td><code>test_rate_is_monotone_and_a_meet_is_crossed_where_either_member_is</code>; <code>test_the_sustainable_holds_and_the_least_element_criterion</code>; <code>test_meet_and_join_are_the_bounds_the_order_gives</code></td>
+</tr>
+<tr>
+<td><code>theorem.hold.budget</code></td>
+<td><code>lattice.holds</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py#L39"><code>kept</code></a></td>
+<td><code>test_the_bound_a_kept_hold_has_its_rate_within_the_budget</code></td>
+</tr>
+<tr>
+<td><code>theorem.hold.free</code></td>
+<td><code>lattice.holds</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py#L54"><code>free</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py#L46"><code>step_partition</code></a>; <code>lattice.partitions</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py#L109"><code>generated</code></a></td>
+<td><code>test_the_free_holds_are_the_coarsenings_of_the_step_partition</code></td>
+</tr>
+<tr>
+<td><code>term.selection.theory</code></td>
+<td><code>lattice.census</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L60"><code>cov</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L73"><code>descends</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L40"><code>fitness</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L54"><code>mean</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L46"><code>offspring_sum</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L83"><code>transmits_faithfully</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L66"><code>var</code></a></td>
+<td><code>test_census_quantities</code></td>
+</tr>
+<tr>
+<td><code>theorem.selection.price</code></td>
+<td><code>lattice.census</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L90"><code>change_in_mean</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L105"><code>price_sides</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L97"><code>selection_term</code></a></td>
+<td><code>test_prices_identity_on_every_asexual_record</code>; <code>test_prices_identity_and_lewontins_principle_on_two_parent_records</code></td>
+</tr>
+<tr>
+<td><code>theorem.selection.faithful</code></td>
+<td><code>lattice.census</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L90"><code>change_in_mean</code></a>, <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L97"><code>selection_term</code></a></td>
+<td><code>test_prices_identity_and_lewontins_principle_on_two_parent_records</code>; <code>test_lewontins_principle_on_every_faithful_asexual_record</code></td>
+</tr>
+<tr>
+<td><code>theorem.selection.fitness</code></td>
+<td><code>lattice.census</code>: <a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py#L66"><code>var</code></a></td>
+<td><code>test_the_fundamental_theorem_on_every_faithful_three_census_record</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Files</h2>
+<p class="count">135 files at v1.0.0</p>
+<div id="files">
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/.gitattributes">.gitattributes</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/.gitignore">.gitignore</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/.zenodo.json">.zenodo.json</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/CITATION.cff">CITATION.cff</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/LICENSE">LICENSE</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/Makefile">Makefile</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/README.md">README.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/pyproject.toml">pyproject.toml</a></li>
+</ul>
+<h3>cases/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/cases/detector.yaml">cases/detector.yaml</a></li>
+</ul>
+<h3>claims/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/claims/claims.yaml">claims/claims.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/claims/kernels.yaml">claims/kernels.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/claims/ledger.yaml">claims/ledger.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/claims/predictions.yaml">claims/predictions.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/claims/theories.yaml">claims/theories.yaml</a></li>
+</ul>
+<h3>disclosure/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/disclosure/__init__.py">disclosure/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/disclosure/account.md">disclosure/account.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/disclosure/dependencies.md">disclosure/dependencies.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/disclosure/reality.md">disclosure/reality.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/disclosure/selection.md">disclosure/selection.md</a></li>
+</ul>
+<h3>figures/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/figures/__init__.py">figures/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/figures/cones-relays.tex">figures/cones-relays.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/figures/two-cuts-lattice.tex">figures/two-cuts-lattice.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/figures/two-cuts.tex">figures/two-cuts.tex</a></li>
+</ul>
+<h3>labels/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/labels/__init__.py">labels/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/labels/labels.yaml">labels/labels.yaml</a></li>
+</ul>
+<h3>lattice/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/__init__.py">lattice/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/census.py">lattice/census.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/groups.py">lattice/groups.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/holds.py">lattice/holds.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/partitions.py">lattice/partitions.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/lattice/reach.py">lattice/reach.py</a></li>
+</ul>
+<h3>paper/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/deposit.tex">paper/deposit.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/generated/displays.tex">paper/generated/displays.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/generated/presentation.tex">paper/generated/presentation.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/generated/references.bib">paper/generated/references.bib</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/generated/values.json">paper/generated/values.json</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/generated/values.tex">paper/generated/values.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/paper.pdf">paper/paper.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/paper.tex">paper/paper.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/paper/scholar.tex">paper/scholar.tex</a></li>
+</ul>
+<h3>proofs/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/blueprint.md">proofs/blueprint.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/checks/test_detector.py">proofs/checks/test_detector.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/checks/test_holds.py">proofs/checks/test_holds.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/checks/test_invariance.py">proofs/checks/test_invariance.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/checks/test_reach.py">proofs/checks/test_reach.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/checks/test_records.py">proofs/checks/test_records.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/checks/test_selection.py">proofs/checks/test_selection.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean.json">proofs/lean.json</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT.lean">proofs/lean/CT.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Admission.lean">proofs/lean/CT/Admission.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Basic.lean">proofs/lean/CT/Basic.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Budget.lean">proofs/lean/CT/Budget.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Certify.lean">proofs/lean/CT/Certify.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Coarsening.lean">proofs/lean/CT/Coarsening.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Detector.lean">proofs/lean/CT/Detector.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Exclusion.lean">proofs/lean/CT/Exclusion.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Fitted.lean">proofs/lean/CT/Fitted.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Free.lean">proofs/lean/CT/Free.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Join.lean">proofs/lean/CT/Join.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Ledger.lean">proofs/lean/CT/Ledger.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Orbit.lean">proofs/lean/CT/Orbit.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Owed.lean">proofs/lean/CT/Owed.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Reach.lean">proofs/lean/CT/Reach.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Registerable.lean">proofs/lean/CT/Registerable.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Relations.lean">proofs/lean/CT/Relations.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Selection.lean">proofs/lean/CT/Selection.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Sustainable.lean">proofs/lean/CT/Sustainable.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Thesis.lean">proofs/lean/CT/Thesis.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/CT/Universal.lean">proofs/lean/CT/Universal.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/lake-manifest.json">proofs/lean/lake-manifest.json</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/lakefile.toml">proofs/lean/lakefile.toml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/proofs/lean/lean-toolchain">proofs/lean/lean-toolchain</a></li>
+</ul>
+<h3>searches/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/searches/README.md">searches/README.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/searches/results.yaml">searches/results.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/searches/searches.yaml">searches/searches.yaml</a></li>
+</ul>
+<h3>src/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/__init__.py">src/ct/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/notation.py">src/ct/notation.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/ct/values.py">src/ct/values.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/__init__.py">src/repokit/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/datasets.py">src/repokit/datasets.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/equations.py">src/repokit/equations.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/figures.py">src/repokit/figures.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/generate.py">src/repokit/generate.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/golden.py">src/repokit/golden.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/latex.py">src/repokit/latex.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/lean.py">src/repokit/lean.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/paths.py">src/repokit/paths.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/registrations.py">src/repokit/registrations.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/render.py">src/repokit/render.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/sources.py">src/repokit/sources.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/tables.py">src/repokit/tables.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/values.py">src/repokit/values.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/src/repokit/workers.py">src/repokit/workers.py</a></li>
+</ul>
+<h3>tables/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/__init__.py">tables/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/audits.md">tables/audits.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/crossings.md">tables/crossings.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/differencing.md">tables/differencing.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/differencing.yaml">tables/differencing.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/displays.md">tables/displays.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/gallery.md">tables/gallery.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/gallery.yaml">tables/gallery.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/literatures.md">tables/literatures.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/literatures.yaml">tables/literatures.yaml</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/renders.md">tables/renders.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/scope.md">tables/scope.md</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/table-displays.tex">tables/table-displays.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/table-gallery.tex">tables/table-gallery.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tables/table-literatures.tex">tables/table-literatures.tex</a></li>
+</ul>
+<h3>tests/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/conftest.py">tests/base/conftest.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_claims.py">tests/base/test_claims.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_dataset_records.py">tests/base/test_dataset_records.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_environment.py">tests/base/test_environment.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_equation_functions.py">tests/base/test_equation_functions.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_generated.py">tests/base/test_generated.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_golden.py">tests/base/test_golden.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_lean.py">tests/base/test_lean.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_places.py">tests/base/test_places.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_registrations.py">tests/base/test_registrations.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_table_captions.py">tests/base/test_table_captions.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_values.py">tests/base/test_values.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/base/test_workers.py">tests/base/test_workers.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_counts.py">tests/test_counts.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_disclosure.py">tests/test_disclosure.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_disclosures.py">tests/test_disclosures.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_displays.py">tests/test_displays.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_figures.py">tests/test_figures.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_forms.py">tests/test_forms.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_graph.py">tests/test_graph.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_labels.py">tests/test_labels.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_lattice.py">tests/test_lattice.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_notation.py">tests/test_notation.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/tests/test_tables.py">tests/test_tables.py</a></li>
+</ul>
+<h3>validator/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/validator/__init__.py">validator/__init__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/validator/__main__.py">validator/__main__.py</a></li>
+<li><a href="https://github.com/davidtswanson903/constraint-theory/blob/v1.0.0/validator/report.md">validator/report.md</a></li>
+</ul>
+</div>
+</article>
+</main>
+</body>
+</html>

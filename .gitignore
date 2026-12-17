@@ -1,0 +1,4 @@
+# Local only: the environment and Python's caches.
+.venv/
+__pycache__/
+.pytest_cache/

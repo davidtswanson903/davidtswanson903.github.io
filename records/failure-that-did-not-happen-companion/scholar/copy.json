@@ -1,0 +1,15 @@
+{
+  "zip": "davidtswanson903/failure-that-did-not-happen-companion-v1.1.0.zip",
+  "zip_md5": "b065502d8105011c77a4fbadb7f1ecbc",
+  "member": "davidtswanson903-failure-that-did-not-happen-companion-60bcd49/paper/companion.pdf",
+  "flag": "scholar/failure-that-did-not-happen-companion/scholar.tex",
+  "flag_sha256": "3f0735d4e83a3ba269c549294b6f712e40749b169d09c1600e470498e0ea0fc5",
+  "folder": "paper",
+  "source_date_epoch": 1795305600,
+  "plain": "latexmk -pdf -norc '-pdflatex=pdflatex -interaction=nonstopmode -halt-on-error -disable-installer -disable-write18 %O %S' companion.tex",
+  "copy": "latexmk -pdf -norc '-pdflatex=pdflatex -interaction=nonstopmode -halt-on-error -disable-installer -disable-write18 %O %S' -jobname=failure-that-did-not-happen-companion-scholar scholar.tex",
+  "engine": "MiKTeX pdfTeX-1.40.28",
+  "plain_rebuild_md5": "d81ecb623792e487e7e323e07d668fb0",
+  "plain_rebuild_is_deposited_bytes": true,
+  "copy_md5": "3a67a93a5c8a697f1bf8aaa71539ea1e"
+}
