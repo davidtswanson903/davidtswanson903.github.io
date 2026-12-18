@@ -1,0 +1,6 @@
+# Text is stored with LF endings. The fetched records and the built site are stored byte for byte, with no
+# line-ending conversion, so the served files are the bytes the build wrote and the records the bytes Zenodo served.
+* text=auto eol=lf
+*.pdf binary
+records/** -text
+site/** -text

@@ -1,0 +1,52 @@
+{
+  "upload_type": "software",
+  "title": "davidtswanson903.github.io: the site of David T. Swanson's papers",
+  "creators": [
+    {
+      "name": "Swanson, David T.",
+      "orcid": "0009-0003-0580-6476"
+    }
+  ],
+  "description": "<p>The site of David T. Swanson's papers, served by GitHub Pages at <a href=\"https://davidtswanson903.github.io/\">https://davidtswanson903.github.io/</a>. It has a publications page and one page per paper, with the paper's abstract, its full citation metadata and its PDF beside it, so that Google Scholar can index the paper. A paper whose page lives on a site of its own, a repository's Pages site under this one's address, is linked from the publications page instead, with that site's sitemap named in <code>robots.txt</code>. It also has one page per public repository, with its README and every file at its release tag linked, so that Google's web search can index them.</p><p>Every field a page shows or carries comes from a published source: the paper's Zenodo records, the paper's public repository at its release tag, and the deposited PDF; for a repository's page, its GitHub records at its release tag and its archive's Zenodo record; for a paper on its own site, its Zenodo record, tied to the page and sitemap that site serves. The site's own words are its headings and labels, and the one sentence a Scholar copy's page adds.</p><p>The code is under the MIT licence (<code>LICENSE</code>). Each paper's text and PDF keep the licence their Zenodo record gives, which the paper's page states. A repository's README, on its page, keeps the repository's licence, which the page states.</p><p>Papers:</p><ul><li>The Einstein, Maxwell, Schrödinger and Schrödinger–Newton equations derived from the nested-flow equations, DOI 10.5281/zenodo.25389435</li><li>Every theory about reality is a constraint theory, DOI 10.5281/zenodo.25323343</li><li>A shortage called a standard: scholarly publishing's answer to AI-assisted submissions, DOI 10.5281/zenodo.24828356</li><li>Credit, not integrity: the rules on AI and authorship in research publishing, DOI 10.5281/zenodo.24825751</li><li>The Failure That Did Not Happen: Mathematical Companion, DOI 10.5281/zenodo.24449605</li><li>The Failure That Did Not Happen: Prevention, Reform and the Limits of Institutional Response, DOI 10.5281/zenodo.24449243</li></ul>",
+  "access_right": "open",
+  "license": "mit",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25389435",
+      "relation": "documents",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25323343",
+      "relation": "documents",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24828356",
+      "relation": "documents",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24825751",
+      "relation": "documents",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24449605",
+      "relation": "documents",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24449243",
+      "relation": "documents",
+      "scheme": "doi"
+    }
+  ],
+  "keywords": [
+    "Google Scholar",
+    "scholarly metadata",
+    "citation metadata",
+    "GitHub Pages",
+    "static site"
+  ]
+}
