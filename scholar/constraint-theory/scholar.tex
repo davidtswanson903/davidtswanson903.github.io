@@ -1,0 +1,14 @@
+% The Scholar copy of the paper: paper.tex, built unchanged but for two things, which this file sets through LaTeX's
+% hooks so that the deposited PDF keeps its look. The title is set at \huge, its weight, centring and everything else
+% as REVTeX sets them; and the bibliography opens under an unnumbered section titled \refname, "References", which
+% the Physical Review D style otherwise leaves out. Both are set once the class and its style have set theirs. Build
+% it with `make scholar`, which writes paper/scholar.pdf.
+\makeatletter
+\AddToHook{class/revtex4-2/after}{%
+  \AtBeginDocument{%
+    \def\frontmatter@title@format{\huge\bfseries\centering\parskip\z@skip}%
+    \let\bibsection\rtx@bibsection
+  }%
+}
+\makeatother
+\input{paper.tex}

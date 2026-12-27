@@ -1,0 +1,20 @@
+{
+  "record": "10.5281/zenodo.25323309",
+  "zip": "constraint-theory-v1.0.0.zip",
+  "zip_md5": "cbdc82ac0afb7b389fa7c0b2cfd2b328",
+  "member": "constraint-theory-v1.0.0/paper/paper.pdf",
+  "flag": "scholar/constraint-theory/scholar.tex",
+  "flag_sha256": "a50e2fc26b2cb6562411f19fbd5946bd85afbc4119543a77d307207c5de0b53d",
+  "zip_flag": {
+    "path": "constraint-theory-v1.0.0/paper/scholar.tex",
+    "sha256": "a50e2fc26b2cb6562411f19fbd5946bd85afbc4119543a77d307207c5de0b53d"
+  },
+  "folder": "paper",
+  "source_date_epoch": 1797501754,
+  "plain": "latexmk -pdf -norc '-pdflatex=pdflatex -interaction=nonstopmode -halt-on-error -disable-installer -disable-write18 %O %S' -e '$bibtex = q/bibtex -disable-installer %O %S/' paper.tex",
+  "copy": "latexmk -pdf -norc '-pdflatex=pdflatex -interaction=nonstopmode -halt-on-error -disable-installer -disable-write18 %O %S' -e '$bibtex = q/bibtex -disable-installer %O %S/' -jobname=constraint-theory-scholar scholar.tex",
+  "engine": "MiKTeX pdfTeX-1.40.28",
+  "plain_rebuild_md5": "459b7540fa0dc01d5bc1836f2e0f0e58",
+  "plain_rebuild_is_deposited_bytes": false,
+  "copy_md5": "90fc4782cfaf4ddfa9899a362fb8493a"
+}

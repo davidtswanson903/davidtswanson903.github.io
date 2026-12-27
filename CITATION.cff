@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: 'davidtswanson903.github.io: the site of David T. Swanson''s papers'
+authors:
+- family-names: Swanson
+  given-names: David T.
+  orcid: https://orcid.org/0009-0003-0580-6476
+doi: 10.5281/zenodo.25292704
+license: MIT
+repository-code: https://github.com/davidtswanson903/davidtswanson903.github.io
+url: https://davidtswanson903.github.io/
+keywords:
+- Google Scholar
+- scholarly metadata
+- citation metadata
+- GitHub Pages
+- static site

@@ -1,0 +1,18 @@
+% The Scholar flag of "The Failure That Did Not Happen: Mathematical Companion" (Zenodo 10.5281/zenodo.24449605).
+% make scholar-copy puts this file in the paper/ folder of the deposit's public release, beside companion.tex, and
+% builds it; it inputs companion.tex unchanged. It changes one thing: the title is set at \huge, 20.74 pt in the
+% 11 pt class and about twice the body, on a 25 pt baseline, where amsart sets it at the body's size on a 14 pt one.
+% Below is amsart's own \@settitle (amsart.cls v2.20.6, 2020/05/29), with only its size and baselineskip changed;
+% the capitals, the bold weight and the centring stay. The hook applies it once amsart is loaded.
+\makeatletter
+\AddToHook{class/amsart/after}{%
+\def\@settitle{\begin{center}%
+  \huge\baselineskip25\p@\relax
+    \bfseries
+\uppercasenonmath\@title
+  \@title
+  \end{center}%
+}%
+}
+\makeatother
+\input{companion}

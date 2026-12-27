@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>failure-that-did-not-happen-companion</title>
+<link rel="canonical" href="https://davidtswanson903.github.io/code/failure-that-did-not-happen-companion/">
+<meta name="description" content="Mathematical companion to The Failure That Did Not Happen: the definitions and proofs behind each of the book&#x27;s 42 claims, machine-checked in Lean 4, the…">
+<meta property="og:type" content="website">
+<meta property="og:title" content="failure-that-did-not-happen-companion">
+<meta property="og:description" content="Mathematical companion to The Failure That Did Not Happen: the definitions and proofs behind each of the book&#x27;s 42 claims, machine-checked in Lean 4, the…">
+<meta property="og:url" content="https://davidtswanson903.github.io/code/failure-that-did-not-happen-companion/">
+<meta property="og:site_name" content="David T. Swanson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://davidtswanson903.github.io/code/failure-that-did-not-happen-companion/",
+  "url": "https://davidtswanson903.github.io/code/failure-that-did-not-happen-companion/",
+  "name": "failure-that-did-not-happen-companion",
+  "description": "Mathematical companion to The Failure That Did Not Happen: the definitions and proofs behind each of the book's 42 claims, machine-checked in Lean 4, the scripts that compute every figure, and an interactive notebook of its two closed-form models. Book: doi.org/10.5281/zenodo.24449243",
+  "codeRepository": "https://github.com/davidtswanson903/failure-that-did-not-happen-companion",
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
+  "version": "v1.1.0",
+  "dateModified": "2026-11-22",
+  "keywords": [
+    "collective-action",
+    "formal-verification",
+    "institutional-design",
+    "jupyter-notebook",
+    "lean4",
+    "mathlib",
+    "political-economy",
+    "prevention",
+    "public-policy",
+    "simulation"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "David T. Swanson",
+      "givenName": "David T.",
+      "familyName": "Swanson",
+      "identifier": "https://orcid.org/0009-0003-0580-6476",
+      "sameAs": "https://orcid.org/0009-0003-0580-6476"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24449605",
+    "url": "https://doi.org/10.5281/zenodo.24449605"
+  },
+  "subjectOf": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://davidtswanson903.github.io/papers/failure-that-did-not-happen-companion/",
+      "url": "https://davidtswanson903.github.io/papers/failure-that-did-not-happen-companion/",
+      "name": "The Failure That Did Not Happen: Mathematical Companion"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://davidtswanson903.github.io/papers/failure-that-did-not-happen/",
+      "url": "https://davidtswanson903.github.io/papers/failure-that-did-not-happen/",
+      "name": "The Failure That Did Not Happen: Prevention, Reform and the Limits of Institutional Response"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/">David T. Swanson</a></header>
+<main>
+<article>
+<h1>failure-that-did-not-happen-companion</h1>
+<p class="lead">Mathematical companion to The Failure That Did Not Happen: the definitions and proofs behind each of the book's 42 claims, machine-checked in Lean 4, the scripts that compute every figure, and an interactive notebook of its two closed-form models. Book: doi.org/10.5281/zenodo.24449243</p>
+<p class="meta">Release v1.1.0, committed 2026-11-22</p>
+<p class="links"><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/tree/v1.1.0">GitHub at v1.1.0</a> · DOI <a href="https://doi.org/10.5281/zenodo.24449605">10.5281/zenodo.24449605</a></p>
+<p class="topics">Topics collective-action; formal-verification; institutional-design; jupyter-notebook; lean4; mathlib; political-economy; prevention; public-policy; simulation</p>
+<p class="licence">Licence <a href="https://spdx.org/licenses/Apache-2.0.html">Apache License 2.0</a> (Apache-2.0)</p>
+<h2>Papers</h2>
+<p class="paper"><a href="/papers/failure-that-did-not-happen-companion/">The Failure That Did Not Happen: Mathematical Companion</a> · Supplement to <a href="/papers/failure-that-did-not-happen/">The Failure That Did Not Happen: Prevention, Reform and the Limits of Institutional Response</a></p>
+<p class="source">README <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/README.md">README.md</a> at v1.1.0</p>
+<div id="readme">
+<h2>The Failure That Did Not Happen: Mathematical Companion</h2>
+<h3>What this is</h3>
+<p>The mathematics, proofs and computations behind <em>The Failure That Did Not Happen</em>. It can be read without them, and they can be checked without it.</p>
+<p><strong>Read the paper:</strong> <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/paper/companion.pdf"><em>The Failure That Did Not Happen: Mathematical Companion</em></a> (PDF). It takes a reader from any claim of the book to the mathematics behind it. Each of the book's claims and definitions has an entry under the book's own number and title, which reads the claim's words as formal objects, states and proves what follows, and names the Lean declarations that check the proof. The two models the book glosses, Model S and Model A, have entries of their own, and a closing map lists every claim with its standing.</p>
+<h3>What is here</h3>
+<ul>
+<li><code>paper/companion.pdf</code>: the paper, which states the mathematics claim by claim under the book's numbers.</li>
+<li><code>lean/</code>: the Lean proofs of what the paper proves.</li>
+<li><code>figures/</code>: the scripts that compute every figure and the two models of the book's Appendix B, with the numbers and figures they write.</li>
+<li><code>notebook/models.ipynb</code>: runs the two models, Model S and Model A, from <code>compute_sieve_chain.py</code> and <code>compute_adequacy.py</code>, with their rates and registers set by the reader.</li>
+<li><code>binder/</code>: what Binder needs to run the notebook in a browser.</li>
+</ul>
+<p>The notebook runs in a browser with nothing installed: open it <a href="https://colab.research.google.com/github/davidtswanson903/failure-that-did-not-happen-companion/blob/main/notebook/models.ipynb">in Colab</a> or <a href="https://mybinder.org/v2/gh/davidtswanson903/failure-that-did-not-happen-companion/main?labpath=notebook%2Fmodels.ipynb">in Binder</a>. In Colab its first cell fetches the scripts it draws from.</p>
+<h3>How to rebuild</h3>
+<p>You need Python 3.14 with the packages in <code>requirements.txt</code> (<code>pip install -r requirements.txt</code>), <a href="https://github.com/leanprover/elan">elan</a>, and a TeX distribution with latexmk. Then:</p>
+<pre><code>make
+</code></pre>
+<p>That rebuilds the figures, then the proofs, then the paper. <code>make figures</code>, <code>make lean</code> and <code>make paper</code> each rebuild one part, and <code>make sieve</code> rebuilds one script's files, by its name.</p>
+<h3>Which script makes which figure</h3>
+<table>
+<thead>
+<tr>
+<th>Book</th>
+<th>Script</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure 2.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_chain.pdf"><code>toy_chain.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_chain.png"><code>toy_chain.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 2.2</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_between.pdf"><code>toy_between.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_between.png"><code>toy_between.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 2.3</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_price.pdf"><code>toy_price.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_price.png"><code>toy_price.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 3.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_sieve.py"><code>compute_sieve.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/sieve.pdf"><code>sieve.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/sieve.png"><code>sieve.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 3.2</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_purpose.py"><code>compute_purpose.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/purpose.pdf"><code>purpose.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/purpose.png"><code>purpose.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 3.3</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_drift.py"><code>compute_drift.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/drift.pdf"><code>drift.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/drift.png"><code>drift.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 4.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_causes.py"><code>compute_causes.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/causes.pdf"><code>causes.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/causes.png"><code>causes.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 5.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_reporting.py"><code>compute_reporting.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/reporting.pdf"><code>reporting.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/reporting.png"><code>reporting.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 5.2</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_stack.py"><code>compute_stack.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/stack.pdf"><code>stack.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/stack.png"><code>stack.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 5.3</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_layers.py"><code>compute_layers.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/layers.pdf"><code>layers.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/layers.png"><code>layers.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 7.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_orders.py"><code>compute_orders.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/orders.pdf"><code>orders.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/orders.png"><code>orders.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 8.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_exact.py"><code>compute_exact.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/exact.pdf"><code>exact.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/exact.png"><code>exact.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 9.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_city.py"><code>compute_city.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/city.pdf"><code>city.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/city.png"><code>city.png</code></a></td>
+</tr>
+<tr>
+<td>The table of what law set out to secure</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_law.py"><code>compute_law.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/law_table.md"><code>law_table.md</code></a></td>
+</tr>
+<tr>
+<td>Figure 10.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/compute_readings.py"><code>compute_readings.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/readings.pdf"><code>readings.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/readings.png"><code>readings.png</code></a></td>
+</tr>
+<tr>
+<td>Figure 12.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_anxious.py"><code>compute_anxious.py</code></a></td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/anxious.pdf"><code>anxious.pdf</code></a>, <a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/anxious.png"><code>anxious.png</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3>What each computation does</h3>
+<table>
+<thead>
+<tr>
+<th>Figure, table or model</th>
+<th>Script</th>
+<th>Claims</th>
+<th>Rules</th>
+<th>Size</th>
+<th>Checked by assertion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1–2.3</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_toy.py"><code>compute_toy.py</code></a></td>
+<td>3, 4, 9, 11</td>
+<td>registers as sets of facts kept</td>
+<td>8 and 16 states</td>
+<td>balance; no recovery along the chain</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_sieve.py"><code>compute_sieve.py</code></a></td>
+<td>10, 13</td>
+<td>capacities cut in tight years unless held; holders lapse</td>
+<td>2,000 capacities, 30 years, 200 runs</td>
+<td>an unheld capacity worth nine times a held one is cut first</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_purpose.py"><code>compute_purpose.py</code></a></td>
+<td>14, 15</td>
+<td>damage the register drops; a correction that lasts while held</td>
+<td>400 bridges, 40 years, 300 runs</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_drift.py"><code>compute_drift.py</code></a></td>
+<td>11, 16</td>
+<td>kept facts lapse free; facts added only when paid for</td>
+<td>64 states, 3,000 changes, 300 runs a budget</td>
+<td>balance on every change; no shrinking unpaid</td>
+</tr>
+<tr>
+<td>4.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_causes.py"><code>compute_causes.py</code></a></td>
+<td>19, 20</td>
+<td>four causes open routes to a cut; a held lapse closes them</td>
+<td>4,000 cities, 20 years, four scenarios</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Table 5.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_law.py"><code>compute_law.py</code></a></td>
+<td>10</td>
+<td>the six things law set out to secure, coded from their sources</td>
+<td>6 rows</td>
+<td>whether a party holds the lapse sorts all five</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_reporting.py"><code>compute_reporting.py</code></a></td>
+<td>21, 24</td>
+<td>effort in proportion to the square of the loss held on each use</td>
+<td>1,000 offices, 8 years</td>
+<td>the three groups sort as the claim says</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_stack.py"><code>compute_stack.py</code></a></td>
+<td>5, 9, 25</td>
+<td>each review vetoes some proposals raising its concern; none registers homes</td>
+<td>256 projects exactly; 20,000 proposals</td>
+<td>joint prohibition, exactly</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_layers.py"><code>compute_layers.py</code></a></td>
+<td>25</td>
+<td>as 5.2, with reviews added one at a time, up to twelve</td>
+<td>20,000 proposals</td>
+<td>each review added forbids no less</td>
+</tr>
+<tr>
+<td>7.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_orders.py"><code>compute_orders.py</code></a></td>
+<td>30–33</td>
+<td>failures bring reforms; unheld reforms cut as attention fades; what counts changes in year 40</td>
+<td>600 arrangements, 80 years after a 30-year start, 40 runs</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_exact.py"><code>compute_exact.py</code></a></td>
+<td>9, 11, 35</td>
+<td>every pair of registers on five states; every rule; every refinement</td>
+<td>2,704 arrangements</td>
+<td>the between is exactly what no rule separates; no remedy costs less than it carries</td>
+</tr>
+<tr>
+<td>9.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_city.py"><code>compute_city.py</code></a></td>
+<td>14, 15, 32</td>
+<td>the city's parties; maintenance cut in tight years; damage inside the steel from year 10</td>
+<td>400 bridges, 40 years, 200 runs, six options</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12.1</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_anxious.py"><code>compute_anxious.py</code></a></td>
+<td>39, 40</td>
+<td>a world that moves; acting priced at what being wrong weighs; finding out only by acting</td>
+<td>1,000 arrangements, 100 years, three cases at eleven weights</td>
+<td>the heavier the weight the further out of step; learning from its own acts further out than being told; holding not finding out brings it back</td>
+</tr>
+<tr>
+<td>Model S</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_sieve_chain.py"><code>compute_sieve_chain.py</code></a></td>
+<td>6, 10, 13</td>
+<td>capacities held, unheld or cut, with constant yearly chances; worth through a registered signal</td>
+<td>three states, 100 years exactly; 200,000 simulated capacities</td>
+<td>the closed forms against the exact recursion and a simulation; the endpoints the book prints</td>
+</tr>
+<tr>
+<td>Model A</td>
+<td><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_adequacy.py"><code>compute_adequacy.py</code></a></td>
+<td>6, 9, 11, 14, 15</td>
+<td>adequacy for a purpose; a correction kept, held or cut as in Model S</td>
+<td>4,000 random instances of up to six states; 40 years</td>
+<td>A.1 to A.7; the bridge; the closed forms against their sums and a simulation</td>
+</tr>
+</tbody>
+</table>
+<p>Each script also writes its numbers, to the <code>.json</code> file of its name, and states its rules at its head. <code>figure_style.py</code> finishes every figure the same way: labels at 9pt with an initial capital, fonts embedded.</p>
+<p>The readings of the book's Section 10.6, unlike the computations, read public data. They are in <code>readings/</code>, one folder to a reading, each with its series, its <code>source.md</code> and its script, and <code>make readings</code> runs them from the committed series with no network.</p>
+<h3>Licence and citation</h3>
+<p>The scripts and the Lean are under Apache-2.0 (<code>LICENSE</code>). The paper and the figures are under CC BY 4.0 (<code>LICENSE-text</code>). To cite this deposit, use <code>CITATION.cff</code>.</p>
+</div>
+<h2>Files</h2>
+<p class="count">117 files at v1.1.0</p>
+<div id="files">
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/.gitignore">.gitignore</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/.zenodo.json">.zenodo.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/CITATION.cff">CITATION.cff</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/LICENSE">LICENSE</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/LICENSE-text">LICENSE-text</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/Makefile">Makefile</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/README.md">README.md</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/requirements.txt">requirements.txt</a></li>
+</ul>
+<h3>binder/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/binder/requirements.txt">binder/requirements.txt</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/binder/runtime.txt">binder/runtime.txt</a></li>
+</ul>
+<h3>figures/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/adequacy.json">figures/adequacy.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/anxious.json">figures/anxious.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/anxious.pdf">figures/anxious.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/anxious.png">figures/anxious.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/causes.json">figures/causes.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/causes.pdf">figures/causes.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/causes.png">figures/causes.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/city.json">figures/city.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/city.pdf">figures/city.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/city.png">figures/city.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_adequacy.py">figures/compute_adequacy.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_anxious.py">figures/compute_anxious.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_causes.py">figures/compute_causes.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_city.py">figures/compute_city.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_drift.py">figures/compute_drift.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_exact.py">figures/compute_exact.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_law.py">figures/compute_law.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_layers.py">figures/compute_layers.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_orders.py">figures/compute_orders.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_purpose.py">figures/compute_purpose.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_reporting.py">figures/compute_reporting.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_sieve.py">figures/compute_sieve.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_sieve_chain.py">figures/compute_sieve_chain.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_stack.py">figures/compute_stack.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/compute_toy.py">figures/compute_toy.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/drift.json">figures/drift.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/drift.pdf">figures/drift.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/drift.png">figures/drift.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/exact.json">figures/exact.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/exact.pdf">figures/exact.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/exact.png">figures/exact.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/figure_style.py">figures/figure_style.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/law.json">figures/law.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/law_table.md">figures/law_table.md</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/layers.json">figures/layers.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/layers.pdf">figures/layers.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/layers.png">figures/layers.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/orders.json">figures/orders.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/orders.pdf">figures/orders.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/orders.png">figures/orders.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/purpose.json">figures/purpose.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/purpose.pdf">figures/purpose.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/purpose.png">figures/purpose.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/reporting.json">figures/reporting.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/reporting.pdf">figures/reporting.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/reporting.png">figures/reporting.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/sieve.json">figures/sieve.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/sieve.pdf">figures/sieve.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/sieve.png">figures/sieve.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/sieve_chain.json">figures/sieve_chain.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/stack.json">figures/stack.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/stack.pdf">figures/stack.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/stack.png">figures/stack.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy.json">figures/toy.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_between.pdf">figures/toy_between.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_between.png">figures/toy_between.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_chain.pdf">figures/toy_chain.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_chain.png">figures/toy_chain.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_price.pdf">figures/toy_price.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/figures/toy_price.png">figures/toy_price.png</a></li>
+</ul>
+<h3>lean/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion.lean">lean/Companion.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/AtCuts.lean">lean/Companion/AtCuts.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Basic.lean">lean/Companion/Basic.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Claims.lean">lean/Companion/Claims.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Compositions.lean">lean/Companion/Compositions.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Cuts.lean">lean/Companion/Cuts.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Dependence.lean">lean/Companion/Dependence.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Effort.lean">lean/Companion/Effort.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Invariance.lean">lean/Companion/Invariance.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Laws.lean">lean/Companion/Laws.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Levels.lean">lean/Companion/Levels.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Models.lean">lean/Companion/Models.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/OverTime.lean">lean/Companion/OverTime.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Regress.lean">lean/Companion/Regress.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Relocation.lean">lean/Companion/Relocation.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Responses.lean">lean/Companion/Responses.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Time.lean">lean/Companion/Time.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Uptake.lean">lean/Companion/Uptake.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/Companion/Witness.lean">lean/Companion/Witness.lean</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/lake-manifest.json">lean/lake-manifest.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/lakefile.toml">lean/lakefile.toml</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/lean/lean-toolchain">lean/lean-toolchain</a></li>
+</ul>
+<h3>notebook/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/notebook/models.ipynb">notebook/models.ipynb</a></li>
+</ul>
+<h3>paper/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/paper/claims.tex">paper/claims.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/paper/companion.pdf">paper/companion.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/paper/companion.tex">paper/companion.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/paper/numbers.py">paper/numbers.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/paper/numbers.tex">paper/numbers.tex</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/paper/references.bib">paper/references.bib</a></li>
+</ul>
+<h3>readings/</h3>
+<ul class="files">
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/backlog/backlog.json">readings/backlog/backlog.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/backlog/compute_backlog.py">readings/backlog/compute_backlog.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/backlog/fetch.py">readings/backlog/fetch.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/backlog/series.csv">readings/backlog/series.csv</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/backlog/source.md">readings/backlog/source.md</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/compute_readings.py">readings/compute_readings.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/permits/compute_permits.py">readings/permits/compute_permits.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/permits/fetch.py">readings/permits/fetch.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/permits/permits.json">readings/permits/permits.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/permits/series.csv">readings/permits/series.csv</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/permits/source.md">readings/permits/source.md</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/readings.pdf">readings/readings.pdf</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/readings.png">readings/readings.png</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/reserve/compute_reserve.py">readings/reserve/compute_reserve.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/reserve/fetch.py">readings/reserve/fetch.py</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/reserve/reserve.json">readings/reserve/reserve.json</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/reserve/series.csv">readings/reserve/series.csv</a></li>
+<li><a href="https://github.com/davidtswanson903/failure-that-did-not-happen-companion/blob/v1.1.0/readings/reserve/source.md">readings/reserve/source.md</a></li>
+</ul>
+</div>
+</article>
+</main>
+</body>
+</html>
